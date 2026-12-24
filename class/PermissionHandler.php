@@ -339,11 +339,12 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
     public function getPermRegistrationsView($regIp, $regSubmitter): bool
     {
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
-        if ($regSubmitter == $uidCurrent) {
-            return true;
+        if ($uidCurrent > 0) {
+            return (int)$regSubmitter === (int)$uidCurrent;
         }
-        $ipCurrent = $_SERVER['REMOTE_ADDR'];
-        return $regIp == $ipCurrent;
+        // guests share the uid 0, so they are known by their address only
+        $ipCurrent = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+        return 0 === (int)$regSubmitter && '' !== $ipCurrent && $regIp == $ipCurrent;
     }
 
     /**

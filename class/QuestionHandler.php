@@ -179,7 +179,7 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
             $crQuestion->add(new \Criteria('evid', $evId));
             $questionsCount = $this->getCount($crQuestion);
             if ($questionsCount > 0) {
-                return $this->deleteAll($crQuestion);
+                return ($this->deleteAll($crQuestion) !== false);
             }
         }
         return true;

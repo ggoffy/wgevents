@@ -67,6 +67,11 @@ switch ($op) {
         if ($regId > 0) {
             // Check permissions
             $registrationObj = $registrationHandler->get($regId);
+            if (!is_object($registrationObj) || (int)$registrationObj->getVar('evid') !== $regEvid) {
+                header('Content-Type: application/json');
+                echo json_encode(['status'=>'error','message'=>\_NOPERM]);
+                exit;
+            }
             $registrationObjOld = $registrationHandler->get($regId);
         } else {
             header('Content-Type: application/json');
@@ -144,6 +149,11 @@ switch ($op) {
         if ($regId > 0) {
             // create two objects of current registration
             $registrationObj = $registrationHandler->get($regId);
+            if (!is_object($registrationObj) || (int)$registrationObj->getVar('evid') !== $regEvid) {
+                header('Content-Type: application/json');
+                echo json_encode(['status'=>'error','message'=>\_NOPERM]);
+                exit;
+            }
             $registrationObjOld = $registrationHandler->get($regId);
             // create history
             $registrationhistHandler->createHistory($registrationObj, 'update');
@@ -204,6 +214,11 @@ switch ($op) {
         if ($regId > 0) {
             // Check permissions
             $registrationObj = $registrationHandler->get($regId);
+            if (!is_object($registrationObj) || (int)$registrationObj->getVar('evid') !== $regEvid) {
+                header('Content-Type: application/json');
+                echo json_encode(['status'=>'error','message'=>\_NOPERM]);
+                exit;
+            }
             $registrationObjOld = $registrationHandler->get($regId);
             // create history
             $registrationhistHandler->createHistory($registrationObj, 'update');

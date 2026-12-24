@@ -152,6 +152,9 @@ switch ($op) {
         }
         if ($queId > 0) {
             $questionObj = $questionHandler->get($queId);
+            if (!\is_object($questionObj) || (int)$questionObj->getVar('evid') !== $queEvid) {
+                \redirect_header('index.php?op=list', 3, \_NOPERM);
+            }
         } else {
             $questionObj = $questionHandler->create();
         }
@@ -326,6 +329,9 @@ switch ($op) {
         }
         // Get Form
         $questionObj = $questionHandler->get($queId);
+        if (!\is_object($questionObj) || (int)$questionObj->getVar('evid') !== $queEvid) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
         $questionObj->start = $start;
         $questionObj->limit = $limit;
         $form = $questionObj->getForm();
@@ -342,6 +348,10 @@ switch ($op) {
         }
         // Get Form
         $questionObjSource = $questionHandler->get($queIdSource);
+        $eventObj = \is_object($questionObjSource) ? $eventHandler->get($questionObjSource->getVar('evid')) : null;
+        if (!\is_object($eventObj) || !$permissionsHandler->getPermQuestionsAdmin($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
         $questionObj = $questionHandler->create();
         $questionObj->setVar('evid', $questionObjSource->getVar('evid'));
         $questionObj->setVar('fdid', $questionObjSource->getVar('fdid'));
@@ -365,6 +375,10 @@ switch ($op) {
             \redirect_header('question.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $questionObj = $questionHandler->get($queId);
+        $eventObj = \is_object($questionObj) ? $eventHandler->get($questionObj->getVar('evid')) : null;
+        if (!\is_object($eventObj) || !$permissionsHandler->getPermQuestionsAdmin($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
         $queEvid = $questionObj->getVar('evid');
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {

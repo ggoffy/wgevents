@@ -309,6 +309,10 @@ switch ($op) {
         if ($regId > 0) {
             // Check permissions
             $registrationObj = $registrationHandler->get($regId);
+            // the event whose rights are checked must be the event of the registration
+            if (!\is_object($registrationObj) || (int)$registrationObj->getVar('evid') !== $regEvid) {
+                \redirect_header('registration.php?op=list', 3, \_NOPERM);
+            }
             $permEdit = $permissionsHandler->getPermRegistrationsEdit($registrationObj->getVar('ip'), $registrationObj->getVar('submitter'), $evSubmitter, $evStatus);
             if (!$permEdit) {
                 // check for valid verifKey
@@ -333,6 +337,8 @@ switch ($op) {
             }
             $registrationObj = $registrationHandler->create();
         }
+        // status, payment, owner and date come from the form only for those who may approve
+        $permRegApprove = $permissionsHandler->getPermRegistrationsApprove($evSubmitter, $evStatus);
         // create item in table registrations
         $answersValueArr = [];
         $answersIdArr = Request::getArray('ans_id');
@@ -345,18 +351,28 @@ switch ($op) {
         $registrationObj->setVar('email', $regEmail);
         $registrationObj->setVar('email_send', Request::getInt('email_send'));
         $registrationObj->setVar('gdpr', Request::getInt('gdpr'));
-        $registrationObj->setVar('ip', Request::getString('ip'));
-        $regVerifkey = ('' === Request::getString('verifkey')) ? xoops_makepass() . xoops_makepass(): Request::getString('verifkey');
+        $registrationObj->setVar('ip', $permRegApprove ? Request::getString('ip') : ($regId > 0 ? $registrationObjOld->getVar('ip') : \Xmf\Request::getString('REMOTE_ADDR', '', 'SERVER')));
+        $regVerifkey = $regId > 0 && '' !== (string)$registrationObjOld->getVar('verifkey') ? (string)$registrationObjOld->getVar('verifkey') : xoops_makepass() . xoops_makepass();
         $registrationObj->setVar('verifkey', $regVerifkey);
         $regStatus = Request::getInt('status');
+        if (!$permRegApprove) {
+            $regStatus = $regId > 0 ? (int)$registrationObjOld->getVar('status')
+                : ($permissionsHandler->getPermRegistrationsVerif() ? Constants::STATUS_VERIFIED : Constants::STATUS_SUBMITTED);
+        }
         $registrationObj->setVar('status', $regStatus);
-        $registrationObj->setVar('financial', Request::getInt('financial'));
+        $regFinancial  = Request::getInt('financial');
         $regPaidamount = Utility::StringToFloat(Request::getString('paidamount'));
+        if (!$permRegApprove) {
+            $regFinancial  = $regId > 0 ? (int)$registrationObjOld->getVar('financial') : Constants::FINANCIAL_UNPAID;
+            $regPaidamount = $regId > 0 ? (float)$registrationObjOld->getVar('paidamount') : 0.0;
+        }
+        $registrationObj->setVar('financial', $regFinancial);
         $registrationObj->setVar('paidamount', $regPaidamount);
         $regListwait = 0;
-        if ($regId > 0 || $permissionsHandler->getPermRegistrationsApprove($evSubmitter, $evStatus)) {
-            //existing registration or user has perm to approve => take value of form
-            $registrationObj->setVar('listwait', Request::getInt('listwait'));
+        if ($regId > 0 || $permRegApprove) {
+            //user has perm to approve => take value of form, existing registration keeps its value
+            $regListwait = $permRegApprove ? Request::getInt('listwait') : (int)$registrationObjOld->getVar('listwait');
+            $registrationObj->setVar('listwait', $regListwait);
         } else {
             //check number of registrations
             $eventRegisterMax = (int)$eventObj->getVar('register_max');
@@ -376,7 +392,7 @@ switch ($op) {
             $registrationDatecreatedObj = \DateTime::createFromFormat(\_SHORTDATESTRING, Request::getString('datecreated'));
             $registrationObj->setVar('datecreated', $registrationDatecreatedObj->getTimestamp());
         }
-        $regSubmitter = Request::getInt('submitter');
+        $regSubmitter = $permRegApprove ? Request::getInt('submitter') : ($regId > 0 ? (int)$registrationObjOld->getVar('submitter') : $uidCurrent);
         $registrationObj->setVar('submitter', $regSubmitter);
         // Insert Data
         if ($registrationHandler->insert($registrationObj)) {
@@ -595,6 +611,11 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $eventObj = $eventHandler->get($registrationObj->getVar('evid'));
+        if (!\is_object($eventObj)
+            || !$permissionsHandler->getPermRegistrationsEdit($registrationObj->getVar('ip'), $registrationObj->getVar('submitter'), $eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+            \redirect_header('registration.php?op=list', 3, \_NOPERM);
+        }
+        $regEvid = (int)$registrationObj->getVar('evid');
 
         $mailsHandler = new MailHandler();
         $mailParams = $mailsHandler->getMailParam($eventObj, $regId);
