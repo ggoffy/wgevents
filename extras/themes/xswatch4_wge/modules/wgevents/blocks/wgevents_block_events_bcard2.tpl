@@ -8,15 +8,15 @@
                             <a href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' class='wge-block-bcard-name' title='<{$event.name}>'><{$event.name}></a>
                         </div>
                         <div class="wge-block-bcard-itemInfo">
-                            <span class="wge-block-bcard-itemInfo-date glyphicon glyphicon-calendar" title="<{$smarty.const._MA_WGEVENTS_EVENT_DATE}>"></span><{$event.datefromto_text}>
+                            <span class="wge-block-bcard-itemInfo-date glyphicon glyphicon-calendar" title="<{$smarty.const._MD_WGEVENTS_EVENT_DATE}>"></span><{$event.datefromto_text}>
                             <{if $event.location}>
-                                <br><span class="glyphicon glyphicon-map-marker" title="<{$smarty.const._MA_WGEVENTS_EVENT_LOCATION}>"></span><{$event.location}>
+                                <br><span class="glyphicon glyphicon-map-marker" title="<{$smarty.const._MD_WGEVENTS_EVENT_LOCATION}>"></span><{$event.location}>
                             <{/if}>
                             <{if $event.catname}>
-                                <br><span class="glyphicon glyphicon-tag" title="<{$smarty.const._MA_WGEVENTS_EVENT_CATID}>"></span><{$event.catname}>
+                                <br><span class="glyphicon glyphicon-tag" title="<{$smarty.const._MD_WGEVENTS_EVENT_CATID}>"></span><{$event.catname}>
                             <{/if}>
                             <{if $event.contact}>
-                                <br><span class="glyphicon glyphicon-user" title="<{$smarty.const._MA_WGEVENTS_EVENT_CONTACT}>"></span><{$event.contact}>
+                                <br><span class="glyphicon glyphicon-user" title="<{$smarty.const._MD_WGEVENTS_EVENT_CONTACT}>"></span><{$event.contact}>
                             <{/if}>
                         </div>
                     </div>
@@ -35,9 +35,9 @@
                         </div>
                     <{/if}>
                     <div class="wge-block-bcard-itemFooter col-xs-12">
-                        <a class='btn btn-success' href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}></a>
+                        <a class='btn btn-success' href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}></a>
                         <{if $block.permEdit|default:false}>
-                            <a class='btn btn-success' href='<{$wgevents_url|default:false}>/event.php?op=edit&amp;id=<{$event.id}>' title='<{$smarty.const._MA_WGEVENTS_EVENT_EDIT}>'><{$smarty.const._MA_WGEVENTS_EVENT_EDIT}></a>
+                            <a class='btn btn-success' href='<{$wgevents_url|default:false}>/event.php?op=edit&amp;id=<{$event.id}>' title='<{$smarty.const._MD_WGEVENTS_EVENT_EDIT}>'><{$smarty.const._MD_WGEVENTS_EVENT_EDIT}></a>
                         <{/if}>
                     </div>
                 </div>
@@ -51,7 +51,7 @@
     <div class="wge-block-bcard-footer center">
         <a class="btn btn-success" href="<{$wgevents_url|default:false}>/event.php?op=list"><{$smarty.const._MB_WGEVENTS_EVENT_SHOWMORE}></a>
         <{if $wgevents_permAdd|default:false}>
-            <a class='btn btn-success' href='<{$wgevents_url|default:false}>/event.php?op=new' title='<{$smarty.const._MA_WGEVENTS_EVENT_ADD}>'><{$smarty.const._MA_WGEVENTS_EVENT_ADD}></a>
+            <a class='btn btn-success' href='<{$wgevents_url|default:false}>/event.php?op=new' title='<{$smarty.const._MD_WGEVENTS_EVENT_ADD}>'><{$smarty.const._MD_WGEVENTS_EVENT_ADD}></a>
         <{/if}>
     </div>
 <{/if}>

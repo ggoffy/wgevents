@@ -24,7 +24,6 @@ table.SimpleCalendar {
     table.SimpleCalendar tbody td.SCsuffix, table.SimpleCalendar tbody td.SCprefix {
       background: white; }
     table.SimpleCalendar tbody td div.event {
-      color: #355;
       font-size: .65em;
       padding: 5px;
       line-height: 1em;

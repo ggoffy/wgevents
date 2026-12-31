@@ -15,15 +15,15 @@
                 <th class="center"><{$smarty.const._AM_WGEVENTS_FIELD_PLACEHOLDER}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_FIELD_REQUIRED}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_FIELD_DEFAULT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_PRINT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_PRINT}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_FIELD_DISPLAY_DESC}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_FIELD_DISPLAY_VALUES}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_FIELD_DISPLAY_PLACEHOLDER}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_WEIGHT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_STATUS}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
-                <th class="center width5 sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_WEIGHT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_STATUS}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
+                <th class="center width5 sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <{if $fieldCount|default:''}>

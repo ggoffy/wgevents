@@ -31,7 +31,6 @@ table.SimpleCalendar tbody td.SCsuffix, table.SimpleCalendar tbody td.SCprefix {
 table.SimpleCalendar tbody td div.event,
 table.SimpleCalendar tbody td div.addnew
 {
-  color: #355;
   font-size: .65em;
   padding: 5px;
   line-height: 1em;

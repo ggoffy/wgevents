@@ -27,7 +27,7 @@ use XoopsModules\Wgevents\ {
     Common
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $evId  = Request::getInt('id');
@@ -47,9 +47,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_EVENT, 'event.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $eventCount = $eventHandler->getCountEvents();
         $eventAll = $eventHandler->getAllEvents();
         $GLOBALS['xoopsTpl']->assign('eventCount', $eventCount);
@@ -74,9 +74,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_EVENTS, 'event.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
         // Form Create
         $eventObj = $eventHandler->create();
@@ -100,8 +100,11 @@ switch ($op) {
         $subCats = \serialize(Request::getArray('subcats'));
         $eventObj->setVar('subcats', $subCats);
         $eventObj->setVar('name', Request::getString('name'));
-        // Set Var logo
+
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+        $xoopsUploadFiles = Request::getArray('xoops_upload_file');
+
+        // Set Var logo
         $filename       = $_FILES['logo']['name'];
         $imgMimetype    = $_FILES['logo']['type'];
         $imgNameDef     = Request::getString('name');
@@ -109,11 +112,10 @@ switch ($op) {
         $uploader = new \XoopsMediaUploader($uploadPath,
                                                     $helper->getConfig('mimetypes_image'), 
                                                     $helper->getConfig('maxsize_image'), null, null);
-        if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+        if ($uploader->fetchMedia($xoopsUploadFiles[0])) {
             $extension = \preg_replace('/^.+\.([^.]+)$/sU', '', $filename);
             $imgName = \str_replace(' ', '', $imgNameDef) . '.' . $extension;
             $uploader->setPrefix($imgName);
-            $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
             if ($uploader->upload()) {
                 $savedFilename = $uploader->getSavedFileName();
                 $maxwidth  = (int)$helper->getConfig('maxwidth_image');
@@ -167,7 +169,7 @@ switch ($op) {
             $evFeeDescArr = Request::getArray('feedesc');
             $evFeeArr = [];
             foreach ($evFeeAmountArr as $key => $evFeeAmount) {
-                $evFeeArr[] = [Utility::StringToFloat($evFeeAmount), $evFeeDescArr[$key]];
+                $evFeeArr[] = [Utility::StringToFloat((string)$evFeeAmount), $evFeeDescArr[$key]];
             }
             // remove last array item, as this is from hidden group
             \array_pop($evFeeArr);
@@ -238,7 +240,7 @@ switch ($op) {
             if ('' !== $uploaderErrors) {
                 \redirect_header('event.php?op=edit&id=' . $evId, 5, $uploaderErrors);
             } else {
-                \redirect_header('event.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('event.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form
@@ -248,10 +250,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_EVENT, 'event.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_EVENTS, 'event.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
         // Get Form
         $eventObj = $eventHandler->get($evId);
@@ -262,15 +264,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $eventObj = $eventHandler->get($evId);
         $evName = $eventObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('event.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($eventHandler->delete($eventObj)) {
-                \redirect_header('event.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('event.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $eventObj->getHtmlErrors());
             }
@@ -278,10 +280,10 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $evId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $eventObj->getVar('name')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $eventObj->getVar('name')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

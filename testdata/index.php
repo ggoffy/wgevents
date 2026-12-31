@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 /**
  * You may not change or alter any portion of this comment or credits
@@ -8,29 +8,24 @@
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  *
- * @copyright       XOOPS Project (https://xoops.org)/
+ * @copyright       The XOOPS Project https://xoops.org/
  * @license         GNU GPL 2 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
- * @package
  * @since           2.5.11
  * @author          Michael Beck (aka Mamba)
  */
 
 use Xmf\Database\TableLoad;
 use Xmf\Module\Helper;
-use Xmf\Request;
 use Xmf\Yaml;
 use XoopsModules\Wgevents;
-use XoopsModules\Wgevents\{
-    Common,
-    Utility
-};
+use Xoops\ModuleTools\Common;
 
-require_once \dirname(__DIR__, 3) . '/include/cp_header.php';
+require_once dirname(__DIR__, 3) . '/include/cp_header.php';
 require \dirname(__DIR__) . '/preloads/autoloader.php';
 
 $op = \Xmf\Request::getCmd('op');
 
-$moduleDirName = \basename(\dirname(__DIR__));
+$moduleDirName      = \basename(\dirname(__DIR__));
 $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
 $helper = Wgevents\Helper::getInstance();
@@ -39,14 +34,15 @@ $helper->loadLanguage('common');
 
 switch ($op) {
     case 'load':
-        if (\Xmf\Request::hasVar('ok', 'REQUEST') && 1 === (int)$_REQUEST['ok']) {
+        if (\Xmf\Request::hasVar('ok', 'REQUEST') && 1 == $_REQUEST['ok']) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('../admin/index.php', 3, \implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             loadSampleData();
         } else {
             xoops_cp_header();
-            xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA_OK'), \constant('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM'));
+            echo '<div style="margin:20px"></div>';
+            xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('_CO_WGEVENTS_ADD_SAMPLEDATA_OK'), \constant('_CO_WGEVENTS_CONFIRM'));
             xoops_cp_footer();
         }
         break;
@@ -56,18 +52,15 @@ switch ($op) {
 }
 
 // XMF TableLoad for SAMPLE data
-/**
- * @return void
- */
-function loadSampleData()
+function loadSampleData(): void
 {
     global $xoopsConfig;
 
+    $helper             = Wgevents\Helper::getInstance();
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
-    $utility      = new Wgevents\Utility();
-    $configurator = new Common\Configurator();
+    $utility      = new Xoops\ModuleTools\Common\SysUtility();
+    $configurator = new Common\Configurator($helper->path());
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
@@ -90,115 +83,103 @@ function loadSampleData()
     loadTableFromArrayWithReplace($table, $tabledata, 'gperm_modid', $mid);
 
     //  ---  COPY test folder files ---------------
-    if (\is_array($configurator->copyTestFolders) && \count($configurator->copyTestFolders) > 0) {
+    if (\count($configurator->copyTestFolders) > 0) {
         foreach (\array_keys($configurator->copyTestFolders) as $i) {
             $src  = $configurator->copyTestFolders[$i][0];
             $dest = $configurator->copyTestFolders[$i][1];
             $utility::rcopy($src, $dest);
         }
     }
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'SAMPLEDATA_SUCCESS'));
+    \redirect_header('../admin/index.php', 1, \constant('_CO_WGEVENTS_SAMPLEDATA_SUCCESS'));
 }
 
-/**
- * @return void
- */
-function saveSampleData()
+function saveSampleData(): void
 {
     global $xoopsConfig;
 
-    $configurator = new Common\Configurator();
+    $helper             = Wgevents\Helper::getInstance();
+    $configurator = new Common\Configurator($helper->path());
 
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
     $languageFolder = __DIR__ . '/' . $xoopsConfig['language'];
     if (!\file_exists($languageFolder . '/')) {
-        Utility::createFolder($languageFolder . '/');
+        Xoops\ModuleTools\Common\SysUtility::createFolder($languageFolder . '/');
     }
     $exportFolder = $languageFolder . '/Exports-' . date('Y-m-d-H-i-s') . '/';
-    Utility::createFolder($exportFolder);
+    Xoops\ModuleTools\Common\SysUtility::createFolder($exportFolder);
 
     // save module tables
-    $tablesNoData = ['wgevents_account'];
     foreach ($tables as $table) {
-        if (in_array($table, $tablesNoData)) {
-            \file_put_contents($exportFolder . '/' . $table . '.yml', '{}');
-        } else {
-            TableLoad::saveTableToYamlFile($table, $exportFolder . $table . '.yml');
-        }
+        TableLoad::saveTableToYamlFile($table, $exportFolder . $table . '.yml');
     }
 
     // save permissions
     $skipColumns = [];
-    $criteria = new \CriteriaCompo();
+    $criteria    = new \CriteriaCompo();
     $criteria->add(new \Criteria('gperm_modid', Helper::getHelper($moduleDirName)->getModule()->getVar('mid')));
     $skipColumns[] = 'gperm_id';
     TableLoad::saveTableToYamlFile('group_permission', $exportFolder . 'group_permission.yml', $criteria, $skipColumns);
     unset($criteria);
 
     //  ---  COPY test folder files ---------------
-    if (\is_array($configurator->copyTestFolders) && \count($configurator->copyTestFolders) > 0) {
+    if (\count($configurator->copyTestFolders) > 0) {
         foreach (\array_keys($configurator->copyTestFolders) as $i) {
             $src  = $configurator->copyTestFolders[$i][1];
             $dest = $configurator->copyTestFolders[$i][0];
-            Utility::rcopy($src, $dest);
+            Xoops\ModuleTools\Common\SysUtility::rcopy($src, $dest);
         }
     }
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA_SUCCESS'));
+    \redirect_header('../admin/index.php', 1, \constant('_CO_WGEVENTS_SAVE_SAMPLEDATA_SUCCESS'));
 }
 
-/**
- * @return void
- */
-function exportSchema()
+function exportSchema(): void
 {
-    $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
+    /*$moduleDirName      = \basename(\dirname(__DIR__));
 
     try {
         // TODO set exportSchema
         //        $migrate = new Wgevents\Migrate($moduleDirName);
         //        $migrate->saveCurrentSchema();
         //
-        //        \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_SUCCESS'));
+        //        \redirect_header('../admin/index.php', 1, \constant('_CO_WGEVENTS_EXPORT_SCHEMA_SUCCESS'));
     } catch (\Exception $e) {
-        exit(\constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_ERROR'));
+        exit(\constant('_CO_WGEVENTS_EXPORT_SCHEMA_ERROR'));
     }
-
+    */
 }
 
 /**
  * loadTableFromArrayWithReplace
  *
- * @param string $table  value with should be used insead of original value of $search
+ * @param string $table value with should be used insead of original value of $search
  *
- * @param array  $data   array of rows to insert
+ * @param array $data array of rows to insert
  *                       Each element of the outer array represents a single table row.
  *                       Each row is an associative array in 'column' => 'value' format.
  * @param string $search name of column for which the value should be replaced
  * @param        $replace
  * @return int number of rows inserted
+ * @throws Exception
  */
-function loadTableFromArrayWithReplace($table, $data, $search, $replace)
+function loadTableFromArrayWithReplace(string $table, array $data, string $search, $replace): int
 {
-    /** @var \XoopsDatabase $db */
-    $db = \XoopsDatabaseFactory::getDatabaseConnection();
+    $db            = \XoopsDatabaseFactory::getDatabaseConnection();
     $prefixedTable = $db->prefix($table);
-    $count = 0;
-    $sql = 'DELETE FROM ' . $prefixedTable . ' WHERE `' . $search . '`=' . $db->quote($replace);
-    $db->queryF($sql);
+    $count         = 0;
+    $sql           = 'DELETE FROM ' . $prefixedTable . ' WHERE `' . $search . '`=' . $db->quote($replace);
+    $db->exec($sql);
     foreach ($data as $row) {
-        $insertInto = 'INSERT INTO ' . $prefixedTable . ' (';
+        $insertInto  = 'INSERT INTO ' . $prefixedTable . ' (';
         $valueClause = ' VALUES (';
-        $first = true;
+        $first       = true;
         foreach ($row as $column => $value) {
             if ($first) {
                 $first = false;
             } else {
-                $insertInto .= ', ';
+                $insertInto  .= ', ';
                 $valueClause .= ', ';
             }
             $insertInto .= $column;
@@ -208,8 +189,8 @@ function loadTableFromArrayWithReplace($table, $data, $search, $replace)
                 $valueClause .= $db->quote($value);
             }
         }
-        $sql = $insertInto . ') ' . $valueClause . ')';
-        $result = $db->queryF($sql);
+        $sql    = $insertInto . ') ' . $valueClause . ')';
+        $result = $db->exec($sql);
         if (false !== $result) {
             ++$count;
         }

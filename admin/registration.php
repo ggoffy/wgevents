@@ -27,7 +27,7 @@ use XoopsModules\Wgevents\ {
     Utility
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $regId = Request::getInt('id');
@@ -47,11 +47,11 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         if ($evId > 0) {
-            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new&amp;evid=' . $evId);
+            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new&evid=' . $evId);
             $adminObject->addItemButton(\_AM_WGEVENTS_GOTO_FORMSELECT, 'registration.php', 'list');
-            $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+            $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
             $crRegistration = new \CriteriaCompo();
             $crRegistration->add(new \Criteria('evid', $evId));
             $registrationCount = $registrationHandler->getCount($crRegistration);
@@ -94,9 +94,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_REGISTRATIONS, 'registration.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $registrationObj = $registrationHandler->create();
         $registrationObj->setVar('evid', $evId);
@@ -105,10 +105,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_REGISTRATIONS, 'registration.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $regIdSource = Request::getInt('id_source');
         // Get Form
@@ -166,18 +166,11 @@ switch ($op) {
                 foreach (\array_keys($answersIdArr) as $queId) {
                     $answer = '';
                     if (Request::hasVar('ans_id_' . $queId) && '' !== Request::getString('ans_id_' . $queId)) {
-                        switch ($answersTypeArr[$queId]) {
-                            case Constants::FIELD_CHECKBOX:
-                            case Constants::FIELD_COMBOBOX:
-                                $answer = serialize(Request::getArray('ans_id_' . $queId));
-                                break;
-                            case Constants::FIELD_SELECTBOX: //selectbox expect/gives single value, but stored as array
-                                $answer = serialize(Request::getString('ans_id_' . $queId));
-                                break;
-                            default:
-                                $answer = Request::getString('ans_id_' . $queId);
-                                break;
-                        }
+                        $answer = match ((int) $answersTypeArr[$queId]) {
+                            Constants::FIELD_CHECKBOX, Constants::FIELD_COMBOBOX => serialize(Request::getArray('ans_id_' . $queId)),
+                            Constants::FIELD_SELECTBOX => serialize(Request::getString('ans_id_' . $queId)),
+                            default => Request::getString('ans_id_' . $queId),
+                        };
                         $answersValueArr[$queId] = $answer;
                     }
                 }
@@ -196,7 +189,7 @@ switch ($op) {
                     $answerHandler->insert($answerObj);
                 }
             }
-            \redirect_header('registration.php?op=list&amp;evid=' . $regEvid, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('registration.php?op=list&evid=' . $regEvid, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
@@ -205,10 +198,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_REGISTRATIONS, 'registration.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $registrationObj = $registrationHandler->get($regId);
         $registrationObj->setStart = $start;
@@ -218,10 +211,10 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $registrationObj = $registrationHandler->get($regId);
         $regEvid = $registrationObj->getVar('evid');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('registration.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -232,7 +225,7 @@ switch ($op) {
                 $answerhistHandler->createHistory($regEvid, $regId, 'delete');
                 //delete existing answers
                 $answerHandler->cleanupAnswers($regEvid, $regId);
-                \redirect_header('registration.php?op=list&evid=' . $regEvid, 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('registration.php?op=list&evid=' . $regEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
             }
@@ -240,10 +233,10 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $regId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $registrationObj->getVar('firstname'). ' ' . $registrationObj->getVar('lastname')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $registrationObj->getVar('firstname'). ' ' . $registrationObj->getVar('lastname')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

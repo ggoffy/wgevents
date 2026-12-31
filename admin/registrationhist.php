@@ -27,7 +27,7 @@ use XoopsModules\Wgevents\ {
     Utility
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $regId = Request::getInt('id');
@@ -47,7 +47,7 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_registrationhist.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registrationhist.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registrationhist.php'));
         if ($evId > 0) {
             $crRegistrationhist = new \CriteriaCompo();
             $crRegistrationhist->add(new \Criteria('evid', $evId));
@@ -100,7 +100,7 @@ switch ($op) {
             if ($registrationhistHandler->delete($registrationhistObj)) {
                 //delete existing answers
                 $answerHandler->cleanupAnswers($regEvid, $regId);
-                \redirect_header('registrationhist.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('registrationhist.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $registrationhistObj->getHtmlErrors());
             }
@@ -108,11 +108,11 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $regId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $registrationhistObj->getVar('evid')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $registrationhistObj->getVar('evid')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     */
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

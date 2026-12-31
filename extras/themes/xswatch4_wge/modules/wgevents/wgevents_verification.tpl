@@ -1,7 +1,7 @@
 <{include file='db:wgevents_header.tpl' }>
 
 <div class="wge-eventheader">
-    <h3 class="center"><{$smarty.const._MA_WGEVENTS_MAIL_REG_VERIF_INFO}></h3>
+    <h3 class="center"><{$smarty.const._MD_WGEVENTS_MAIL_REG_VERIF_INFO}></h3>
 </div>
 
 <{if $verif_success|default:''}>

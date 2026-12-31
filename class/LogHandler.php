@@ -23,6 +23,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 
 
@@ -58,7 +60,7 @@ class LogHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -68,20 +70,20 @@ class LogHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Log in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountLogs($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getCountLogs(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): int
     {
         $crCountLogs = new \CriteriaCompo();
         $crCountLogs = $this->getLogsCriteria($crCountLogs, $start, $limit, $sort, $order);
@@ -90,13 +92,13 @@ class LogHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Log in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllLogs($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllLogs(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): array
     {
         $crAllLogs = new \CriteriaCompo();
         $crAllLogs = $this->getLogsCriteria($crAllLogs, $start, $limit, $sort, $order);
@@ -105,14 +107,14 @@ class LogHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Log
-     * @param        $crLog
+     * @param \CriteriaCompo $crLog
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getLogsCriteria($crLog, int $start, int $limit, string $sort, string $order)
+    private function getLogsCriteria(\CriteriaCompo $crLog, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crLog->setStart($start);
         $crLog->setLimit($limit);
@@ -126,7 +128,7 @@ class LogHandler extends \XoopsPersistableObjectHandler
      * @param string $text
      * @return void
      */
-    public function createLog(string $text)
+    public function createLog(string $text): void
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
 

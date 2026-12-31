@@ -24,6 +24,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Helper;
 
@@ -59,7 +61,7 @@ class RegistrationhistHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -69,8 +71,9 @@ class RegistrationhistHandler extends \XoopsPersistableObjectHandler
      * @param \XoopsObject $registrationObj
      * @param string $info
      * @return bool
+     * @throws \Exception
      */
-    public function createHistory(\XoopsObject $registrationObj, string $info)
+    public function createHistory(\XoopsObject $registrationObj, string $info): bool
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         if ($helper->getConfig('use_history')) {

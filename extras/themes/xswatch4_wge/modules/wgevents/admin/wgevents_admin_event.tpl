@@ -7,45 +7,45 @@
     <table id="sortTable" class="tablesorter-<{$tablesorter_theme}>" cellspacing="1" cellpadding="0"  width="100%">
         <thead>
             <tr class='head'>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_CATID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_IDENTIFIER}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_NAME}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOGO}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DESC}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DATEFROM}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DATETO}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_CONTACT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_EMAIL}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_URL}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCATION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_CATID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_IDENTIFIER}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_NAME}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOGO}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DESC}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DATEFROM}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DATETO}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_CONTACT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_EMAIL}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_URL}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCATION}></th>
                 <{if $use_gmaps|default:''}>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCGMLAT}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCGMLON}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCGMZOOM}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCGMLAT}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCGMLON}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCGMZOOM}></th>
                 <{/if}>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_FEE}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_PAYMENTINFO}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_FEE}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_PAYMENTINFO}></th>
                 <{if $use_register|default:''}>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_USE}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_FROM}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_TO}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_MAX}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_LISTWAIT}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_AUTOACCEPT}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_NOTIFY}></th>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_REGISTER_FORCEVERIF}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_USE}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_FROM}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_TO}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_MAX}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_LISTWAIT}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_AUTOACCEPT}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_NOTIFY}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_REGISTER_FORCEVERIF}></th>
                 <{/if}>
                 <{if $use_wggallery|default:''}>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_GALID}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_GALID}></th>
                 <{/if}>
                 <{if $use_groups|default:''}>
-                    <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_GROUPS}></th>
+                    <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_GROUPS}></th>
                 <{/if}>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_STATUS}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
-                <th class="center width5 sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_STATUS}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
+                <th class="center width5 sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <{if $eventCount|default:''}>

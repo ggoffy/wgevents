@@ -28,7 +28,7 @@ use XoopsModules\Wgevents\{
     Export\Simplecsv,
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 $GLOBALS['xoopsTpl']->assign('template_sub', 'db:wgevents_output.tpl');
 
@@ -44,7 +44,7 @@ switch ($op) {
         break;
     case 'reg_all';
         if (0 === $evId) {
-            \redirect_header('registration.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('registration.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $eventObj = $eventHandler->get($evId);
         if (!$permissionsHandler->getPermRegistrationsApprove($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
@@ -54,7 +54,7 @@ switch ($op) {
             case 'csv':
             case 'xlsx':
                 $eventname = \preg_replace('/[^a-zA-Z0-9]/', '', (string)$eventObj->getVar('name'));
-                $filename = \date('Ymd_H_i_s_') . \_MA_WGEVENTS_REGISTRATIONS . '_' . $eventname . '.' . $outType;
+                $filename = \date('Ymd_H_i_s_') . \_MD_WGEVENTS_REGISTRATIONS . '_' . $eventname . '.' . $outType;
 
                 $eventFee = (float)$eventObj->getVar('fee');
                 $eventRegisterMax = (int)$eventObj->getVar('register_max');
@@ -70,37 +70,37 @@ switch ($op) {
                     $questionsArr = $questionHandler->getQuestionsByEvent($evId);
                     //add field names
                     if ('xlsx' === $outType) {
-                        $data[$i] = [\_MA_WGEVENTS_REGISTRATION_SALUTATION, \_MA_WGEVENTS_REGISTRATION_FIRSTNAME, \_MA_WGEVENTS_REGISTRATION_LASTNAME,
-                            \_MA_WGEVENTS_REGISTRATION_EMAIL];
+                        $data[$i] = [\_MD_WGEVENTS_REGISTRATION_SALUTATION, \_MD_WGEVENTS_REGISTRATION_FIRSTNAME, \_MD_WGEVENTS_REGISTRATION_LASTNAME,
+                            \_MD_WGEVENTS_REGISTRATION_EMAIL];
                         foreach ($questionsArr as $question) {
                             $data[$i][] = $question['caption'];
                         }
                         if ($eventFee > 0) {
-                            $data[$i][] = \_MA_WGEVENTS_REGISTRATION_FINANCIAL;
+                            $data[$i][] = \_MD_WGEVENTS_REGISTRATION_FINANCIAL;
                         }
                         if ($eventRegisterMax > 0) {
-                            $data[$i][] = \_MA_WGEVENTS_REGISTRATION_LISTWAIT;
+                            $data[$i][] = \_MD_WGEVENTS_REGISTRATION_LISTWAIT;
                         }
-                        $data[$i][] = \_MA_WGEVENTS_DATECREATED;
-                        $data[$i][] = \_MA_WGEVENTS_SUBMITTER;
+                        $data[$i][] = \_MD_WGEVENTS_DATECREATED;
+                        $data[$i][] = \_MD_WGEVENTS_SUBMITTER;
                     } else {
                         $data[$i] = [
-                            '"' . \_MA_WGEVENTS_REGISTRATION_SALUTATION . '"',
-                            '"' . \_MA_WGEVENTS_REGISTRATION_FIRSTNAME . '"',
-                            '"' . \_MA_WGEVENTS_REGISTRATION_LASTNAME . '"',
-                            '"' . \_MA_WGEVENTS_REGISTRATION_EMAIL . '"'
+                            '"' . \_MD_WGEVENTS_REGISTRATION_SALUTATION . '"',
+                            '"' . \_MD_WGEVENTS_REGISTRATION_FIRSTNAME . '"',
+                            '"' . \_MD_WGEVENTS_REGISTRATION_LASTNAME . '"',
+                            '"' . \_MD_WGEVENTS_REGISTRATION_EMAIL . '"'
                         ];
                         foreach ($questionsArr as $question) {
                             $data[$i][] = '"' . $question['caption'] . '"';
                         }
                         if ($eventFee > 0) {
-                            $data[$i][] = '"' . \_MA_WGEVENTS_REGISTRATION_FINANCIAL . '"';
+                            $data[$i][] = '"' . \_MD_WGEVENTS_REGISTRATION_FINANCIAL . '"';
                         }
                         if ($eventRegisterMax > 0) {
-                            $data[$i][] = '"' . \_MA_WGEVENTS_REGISTRATION_LISTWAIT . '"';
+                            $data[$i][] = '"' . \_MD_WGEVENTS_REGISTRATION_LISTWAIT . '"';
                         }
-                        $data[$i][] = '"' . \_MA_WGEVENTS_DATECREATED . '"';
-                        $data[$i][] = '"' . \_MA_WGEVENTS_SUBMITTER . '"';
+                        $data[$i][] = '"' . \_MD_WGEVENTS_DATECREATED . '"';
+                        $data[$i][] = '"' . \_MD_WGEVENTS_SUBMITTER . '"';
                     }
                     //get list of existing registrations for current user/current IP
                     $registrations = $registrationHandler->getRegistrationDetailsByEvent($evId, $questionsArr, false);
@@ -161,7 +161,7 @@ switch ($op) {
         break;
 }
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
 
 /**
  * function to clean output for csv
@@ -169,7 +169,8 @@ require __DIR__ . '/footer.php';
  * @param $text
  * @return string
  */
-function cleanOutputCsv ($text) {
+function cleanOutputCsv ($text): string
+{
     //replace possible column break in output
     $cleanText = \str_replace(';', ',', $text);
 
@@ -188,7 +189,8 @@ function cleanOutputCsv ($text) {
  * @param $text
  * @return string
  */
-function cleanOutputXlsx ($text) {
+function cleanOutputXlsx ($text): string
+{
     //replace line breaks by blank space
     $cleanText = \str_replace(['<br>', '</p>'], ' ', $text);
     //replace html code by clean char

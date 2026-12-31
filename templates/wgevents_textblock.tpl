@@ -7,9 +7,9 @@
                 <tr class='head'>
                     <th>
                         <{if $showItem|default:false}>
-                        <{$smarty.const._MA_WGEVENTS_DETAILS}>
+                        <{$smarty.const._MD_WGEVENTS_DETAILS}>
                         <{else}>
-                        <{$smarty.const._MA_WGEVENTS_TEXTBLOCKS_LIST}>
+                        <{$smarty.const._MD_WGEVENTS_TEXTBLOCKS_LIST}>
                         <{/if}>
                     </th>
                 </tr>
@@ -29,10 +29,10 @@
                 <tr>
                     <td class="center">
                         <{if $showItem|default:false}>
-                            <a class='btn btn-success right wge-btn' href='textblock.php?op=list&amp;start=<{$start}>&amp;limit=<{$limit}>#tbId_<{$textblock.id}>' title='<{$smarty.const._MA_WGEVENTS_TEXTBLOCKS_LIST}>'><{$smarty.const._MA_WGEVENTS_TEXTBLOCKS_LIST}></a>
+                            <a class='btn btn-success right wge-btn' href='textblock.php?op=list&amp;start=<{$start}>&amp;limit=<{$limit}>#tbId_<{$textblock.id}>' title='<{$smarty.const._MD_WGEVENTS_TEXTBLOCKS_LIST}>'><{$smarty.const._MD_WGEVENTS_TEXTBLOCKS_LIST}></a>
                         <{/if}>
                         <{if $permSubmit|default:false}>
-                            <a class='btn btn-primary center wge-btn' href='textblock.php?op=new' title='<{$smarty.const._MA_WGEVENTS_TEXTBLOCK_ADD}>'><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_ADD}></a>
+                            <a class='btn btn-primary center wge-btn' href='textblock.php?op=new' title='<{$smarty.const._MD_WGEVENTS_TEXTBLOCK_ADD}>'><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_ADD}></a>
                         <{/if}>
                     </td>
                 </tr>
@@ -49,7 +49,7 @@
 <{/if}>
 <{if $permSubmitFirst|default:false}>
     <div class="center wge-spacer2">
-        <a class='btn btn-primary center wge-btn' href='textblock.php?op=new' title='<{$smarty.const._MA_WGEVENTS_TEXTBLOCK_ADD}>'><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_ADD}></a>
+        <a class='btn btn-primary center wge-btn' href='textblock.php?op=new' title='<{$smarty.const._MD_WGEVENTS_TEXTBLOCK_ADD}>'><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_ADD}></a>
     </div>
 <{/if}>
 

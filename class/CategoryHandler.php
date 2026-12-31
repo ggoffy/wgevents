@@ -23,6 +23,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Forms;
 use XoopsModules\Wgevents\Forms\FormInline;
@@ -59,7 +61,7 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -69,20 +71,20 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Category in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountCategories($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getCountCategories(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): int
     {
         $crCountCategories = new \CriteriaCompo();
         $crCountCategories = $this->getCategoriesCriteria($crCountCategories, $start, $limit, $sort, $order);
@@ -91,13 +93,13 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Category in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllCategories($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getAllCategories(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): array
     {
         $crAllCategories = new \CriteriaCompo();
         $crAllCategories = $this->getCategoriesCriteria($crAllCategories, $start, $limit, $sort, $order);
@@ -106,12 +108,12 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All online categories in the database
-     * @param int    $type
+     * @param int $type
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllCatsOnline($type = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getAllCatsOnline(int $type = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): array
     {
         $cats = [];
         $crCategory = new \CriteriaCompo();
@@ -136,14 +138,14 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Category
-     * @param        $crCategory
+     * @param \CriteriaCompo $crCategory
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getCategoriesCriteria($crCategory, int $start, int $limit, string $sort, string $order)
+    private function getCategoriesCriteria(\CriteriaCompo $crCategory, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crCategory->setStart($start);
         $crCategory->setLimit($limit);
@@ -157,7 +159,7 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
      *
      * @return int
      */
-    public function getNextWeight()
+    public function getNextWeight(): int
     {
         $nextValue = 0;
 
@@ -182,7 +184,7 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      */
-    public function getCollection()
+    public function getCollection(): array
     {
         $categories = [];
         $categoriesCount = $this->getCount();
@@ -209,9 +211,9 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
      * @param array $filterCats
      * @param string $op
      * @param string $filter
-     * @return FormInline
+     * @return Forms\FormInline
      */
-    public function getFormCatsCb($filterCats = [], $op = 'list', $filter = '')
+    public function getFormCatsCb(array $filterCats = [], string $op = 'list', string $filter = ''): Forms\FormInline
     {
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
@@ -227,14 +229,14 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
         } elseif (\count($filterCats) < \count($catsOnline)) {
             $cbAll = 0;
         }
-        $catAllSelect = new Forms\FormCheckboxInline(\_MA_WGEVENTS_CATEGORY_FILTER, 'all_cats', $cbAll);
+        $catAllSelect = new Forms\FormCheckboxInline(\_MD_WGEVENTS_CATEGORY_FILTER, 'all_cats', $cbAll);
         $catAllSelect->addOption(1, _ALL);
         $catAllSelect->setExtra(" onclick='toggleAllCats()' ");
         $form->addElement($catAllSelect);
         $catSelect = new Forms\FormCheckboxInline('', 'filter_cats', $filterCats);
         $catSelect->addOptionArray($catsOnline);
         $form->addElement($catSelect);
-        $btnFilter = new \XoopsFormButton('', 'submit', \_MA_WGEVENTS_APPLY_FILTER, 'submit');
+        $btnFilter = new \XoopsFormButton('', 'submit', \_MD_WGEVENTS_APPLY_FILTER, 'submit');
         $btnFilter->setClass('btn btn-success');
         $form->addElement($btnFilter);
 
@@ -248,13 +250,15 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
     /**
      * @public function getCategoriesForFilter: get all cats wtih number of events for displying as filter
      * @param string $eventDisplayCats
-     * @param array  $filterCats
+     * @param array $filterCats
      * @param string $op
-     * @param bool   $useGroups
+     * @param bool $useGroups
      * @param string $filter
      * @return array
+     * @throws \Exception
      */
-    public function getCategoriesForFilter ($eventDisplayCats, $filterCats, $op, $useGroups, $filter = '') {
+    public function getCategoriesForFilter (string $eventDisplayCats, array $filterCats, string $op, bool $useGroups, string $filter = ''): array
+    {
 
         $helper = Helper::getInstance();
         $eventHandler = $helper->getHandler('Event');
@@ -309,12 +313,12 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
                         unset($crEventGroup);
                     }
                     $eventsCount = $eventHandler->getCount($crEvent);
-                    $nbEventsText = \_MA_WGEVENTS_CATEGORY_NOEVENTS;
+                    $nbEventsText = \_MD_WGEVENTS_CATEGORY_NOEVENTS;
                     if ($eventsCount > 0) {
                         if ($eventsCount > 1) {
-                            $nbEventsText = \sprintf(\_MA_WGEVENTS_CATEGORY_EVENTS, $eventsCount);
+                            $nbEventsText = \sprintf(\_MD_WGEVENTS_CATEGORY_EVENTS, $eventsCount);
                         } else {
-                            $nbEventsText = \_MA_WGEVENTS_CATEGORY_EVENT;
+                            $nbEventsText = \_MD_WGEVENTS_CATEGORY_EVENT;
                         }
                     }
                     $categories[$i]['nbeventsText'] = $nbEventsText;

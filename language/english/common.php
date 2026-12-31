@@ -21,166 +21,166 @@
 $moduleDirName      = \basename(\dirname(__DIR__, 2));
 $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
-\define('CO_' . $moduleDirNameUpper . '_GDLIBSTATUS', 'GD library support: ');
-\define('CO_' . $moduleDirNameUpper . '_GDLIBVERSION', 'GD Library version: ');
-\define('CO_' . $moduleDirNameUpper . '_GDOFF', "<span style='font-weight: bold;'>Disabled</span> (No thumbnails available)");
-\define('CO_' . $moduleDirNameUpper . '_GDON', "<span style='font-weight: bold;'>Enabled</span> (Thumbsnails available)");
-\define('CO_' . $moduleDirNameUpper . '_IMAGEINFO', 'Server status');
-\define('CO_' . $moduleDirNameUpper . '_MAXPOSTSIZE', 'Max post size permitted (post_max_size directive in php.ini): ');
-\define('CO_' . $moduleDirNameUpper . '_MAXUPLOADSIZE', 'Max upload size permitted (upload_max_filesize directive in php.ini): ');
-\define('CO_' . $moduleDirNameUpper . '_MEMORYLIMIT', 'Memory limit (memory_limit directive in php.ini): ');
-\define('CO_' . $moduleDirNameUpper . '_METAVERSION', "<span style='font-weight: bold;'>Downloads meta version:</span> ");
-\define('CO_' . $moduleDirNameUpper . '_OFF', "<span style='font-weight: bold;'>OFF</span>");
-\define('CO_' . $moduleDirNameUpper . '_ON', "<span style='font-weight: bold;'>ON</span>");
-\define('CO_' . $moduleDirNameUpper . '_SERVERPATH', 'Server path to XOOPS root: ');
-\define('CO_' . $moduleDirNameUpper . '_SERVERUPLOADSTATUS', 'Server uploads status: ');
-\define('CO_' . $moduleDirNameUpper . '_SPHPINI', "<span style='font-weight: bold;'>Information taken from PHP ini file:</span>");
-\define('CO_' . $moduleDirNameUpper . '_UPLOADPATHDSC', 'Note. Upload path *MUST* contain the full server path of your upload folder.');
+\define('_CO_WGEVENTS_GDLIBSTATUS', 'GD library support: ');
+\define('_CO_WGEVENTS_GDLIBVERSION', 'GD Library version: ');
+\define('_CO_WGEVENTS_GDOFF', "<span style='font-weight: bold;'>Disabled</span> (No thumbnails available)");
+\define('_CO_WGEVENTS_GDON', "<span style='font-weight: bold;'>Enabled</span> (Thumbsnails available)");
+\define('_CO_WGEVENTS_IMAGEINFO', 'Server status');
+\define('_CO_WGEVENTS_MAXPOSTSIZE', 'Max post size permitted (post_max_size directive in php.ini): ');
+\define('_CO_WGEVENTS_MAXUPLOADSIZE', 'Max upload size permitted (upload_max_filesize directive in php.ini): ');
+\define('_CO_WGEVENTS_MEMORYLIMIT', 'Memory limit (memory_limit directive in php.ini): ');
+\define('_CO_WGEVENTS_METAVERSION', "<span style='font-weight: bold;'>Downloads meta version:</span> ");
+\define('_CO_WGEVENTS_OFF', "<span style='font-weight: bold;'>OFF</span>");
+\define('_CO_WGEVENTS_ON', "<span style='font-weight: bold;'>ON</span>");
+\define('_CO_WGEVENTS_SERVERPATH', 'Server path to XOOPS root: ');
+\define('_CO_WGEVENTS_SERVERUPLOADSTATUS', 'Server uploads status: ');
+\define('_CO_WGEVENTS_SPHPINI', "<span style='font-weight: bold;'>Information taken from PHP ini file:</span>");
+\define('_CO_WGEVENTS_UPLOADPATHDSC', 'Note. Upload path *MUST* contain the full server path of your upload folder.');
 
-\define('CO_' . $moduleDirNameUpper . '_PRINT', "<span style='font-weight: bold;'>Print</span>");
-\define('CO_' . $moduleDirNameUpper . '_PDF', "<span style='font-weight: bold;'>Create PDF</span>");
+\define('_CO_WGEVENTS_PRINT', "<span style='font-weight: bold;'>Print</span>");
+\define('_CO_WGEVENTS_PDF', "<span style='font-weight: bold;'>Create PDF</span>");
 
-\define('CO_' . $moduleDirNameUpper . '_UPGRADEFAILED0', "Update failed - couldn't rename field '%s'");
-\define('CO_' . $moduleDirNameUpper . '_UPGRADEFAILED1', "Update failed - couldn't add new fields");
-\define('CO_' . $moduleDirNameUpper . '_UPGRADEFAILED2', "Update failed - couldn't rename table '%s'");
-\define('CO_' . $moduleDirNameUpper . '_ERROR_COLUMN', 'Could not create column in database : %s');
-\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_XOOPS', 'This module requires XOOPS %s+ (%s installed)');
-\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_PHP', 'This module requires PHP version %s+ (%s installed)');
-\define('CO_' . $moduleDirNameUpper . '_ERROR_TAG_REMOVAL', 'Could not remove tags from Tag Module');
+\define('_CO_WGEVENTS_UPGRADEFAILED0', "Update failed - couldn't rename field '%s'");
+\define('_CO_WGEVENTS_UPGRADEFAILED1', "Update failed - couldn't add new fields");
+\define('_CO_WGEVENTS_UPGRADEFAILED2', "Update failed - couldn't rename table '%s'");
+\define('_CO_WGEVENTS_ERROR_COLUMN', 'Could not create column in database : %s');
+\define('_CO_WGEVENTS_ERROR_BAD_XOOPS', 'This module requires XOOPS %s+ (%s installed)');
+\define('_CO_WGEVENTS_ERROR_BAD_PHP', 'This module requires PHP version %s+ (%s installed)');
+\define('_CO_WGEVENTS_ERROR_TAG_REMOVAL', 'Could not remove tags from Tag Module');
 
-\define('CO_' . $moduleDirNameUpper . '_FOLDERS_DELETED_OK', 'Upload Folders have been deleted');
+\define('_CO_WGEVENTS_FOLDERS_DELETED_OK', 'Upload Folders have been deleted');
 
 // Error Msgs
-\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_DEL_PATH', 'Could not delete %s directory');
-\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_REMOVE', 'Could not delete %s');
-\define('CO_' . $moduleDirNameUpper . '_ERROR_NO_PLUGIN', 'Could not load plugin');
+\define('_CO_WGEVENTS_ERROR_BAD_DEL_PATH', 'Could not delete %s directory');
+\define('_CO_WGEVENTS_ERROR_BAD_REMOVE', 'Could not delete %s');
+\define('_CO_WGEVENTS_ERROR_NO_PLUGIN', 'Could not load plugin');
 
 //Help
-\define('CO_' . $moduleDirNameUpper . '_DIRNAME', \basename(\dirname(__DIR__, 2)));
-\define('CO_' . $moduleDirNameUpper . '_HELP_HEADER', __DIR__ . '/help/help
+\define('_CO_WGEVENTS_DIRNAME', \basename(\dirname(__DIR__, 2)));
+\define('_CO_WGEVENTS_HELP_HEADER', __DIR__ . '/help/help
 header.tpl');
-\define('CO_' . $moduleDirNameUpper . '_BACK_2_ADMIN', 'Back to Administration of ');
-\define('CO_' . $moduleDirNameUpper . '_OVERVIEW', 'Overview');
+\define('_CO_WGEVENTS_BACK_2_ADMIN', 'Back to Administration of ');
+\define('_CO_WGEVENTS_OVERVIEW', 'Overview');
 
-//\define('CO_' . $moduleDirNameUpper . '_HELP_DIR', __DIR__);
+//\define('_CO_WGEVENTS_HELP_DIR', __DIR__);
 
 //help multi-page
-\define('CO_' . $moduleDirNameUpper . '_DISCLAIMER', 'Disclaimer');
-\define('CO_' . $moduleDirNameUpper . '_LICENSE', 'License');
-\define('CO_' . $moduleDirNameUpper . '_SUPPORT', 'Support');
+\define('_CO_WGEVENTS_DISCLAIMER', 'Disclaimer');
+\define('_CO_WGEVENTS_LICENSE', 'License');
+\define('_CO_WGEVENTS_SUPPORT', 'Support');
 
 //Sample Data
-\define('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA', 'Import Sample Data (will delete ALL current data)');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SAMPLEDATA_SUCCESS', 'Sample Data imported successfully');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA', 'Export Tables to YAML');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA_SUCCESS', 'Export Tables to YAML successfully');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA_ERROR', 'ERROR: Export of Tables to YAML failed');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON', 'Show Sample Button?');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON_DESC', 'If yes, the "Add Sample Data" button will be visible to the Admin. It is Yes as a default for first installation.');
-\define('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA', 'Export DB Schema to YAML');
-\define('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_SUCCESS', 'Export DB Schema to YAML was a success');
-\define('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_ERROR', 'ERROR: Export of DB Schema to YAML failed');
-\define('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA_OK', 'Are you sure to Import Sample Data? (It will delete ALL current data)');
-\define('CO_' . $moduleDirNameUpper . '_' . 'HIDE_SAMPLEDATA_BUTTONS', 'Hide the Import buttons');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLEDATA_BUTTONS', 'Show the Import buttons');
-\define('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM', 'Confirm');
+\define('_CO_WGEVENTS_ADD_SAMPLEDATA', 'Import Sample Data (will delete ALL current data)');
+\define('_CO_WGEVENTS_SAMPLEDATA_SUCCESS', 'Sample Data imported successfully');
+\define('_CO_WGEVENTS_SAVE_SAMPLEDATA', 'Export Tables to YAML');
+\define('_CO_WGEVENTS_SAVE_SAMPLEDATA_SUCCESS', 'Export Tables to YAML successfully');
+\define('_CO_WGEVENTS_SAVE_SAMPLEDATA_ERROR', 'ERROR: Export of Tables to YAML failed');
+\define('_CO_WGEVENTS_SHOW_SAMPLE_BUTTON', 'Show Sample Button?');
+\define('_CO_WGEVENTS_SHOW_SAMPLE_BUTTON_DESC', 'If yes, the "Add Sample Data" button will be visible to the Admin. It is Yes as a default for first installation.');
+\define('_CO_WGEVENTS_EXPORT_SCHEMA', 'Export DB Schema to YAML');
+\define('_CO_WGEVENTS_EXPORT_SCHEMA_SUCCESS', 'Export DB Schema to YAML was a success');
+\define('_CO_WGEVENTS_EXPORT_SCHEMA_ERROR', 'ERROR: Export of DB Schema to YAML failed');
+\define('_CO_WGEVENTS_ADD_SAMPLEDATA_OK', 'Are you sure to Import Sample Data? (It will delete ALL current data)');
+\define('_CO_WGEVENTS_HIDE_SAMPLEDATA_BUTTONS', 'Hide the Import buttons');
+\define('_CO_WGEVENTS_SHOW_SAMPLEDATA_BUTTONS', 'Show the Import buttons');
+\define('_CO_WGEVENTS_CONFIRM', 'Confirm');
 
 //letter choice
-\define('CO_' . $moduleDirNameUpper . '_' . 'BROWSETOTOPIC', "<span style='font-weight: bold;'>Browse items alphabetically</span>");
-\define('CO_' . $moduleDirNameUpper . '_' . 'OTHER', 'Other');
-\define('CO_' . $moduleDirNameUpper . '_' . 'ALL', 'All');
+\define('_CO_WGEVENTS_BROWSETOTOPIC', "<span style='font-weight: bold;'>Browse items alphabetically</span>");
+\define('_CO_WGEVENTS_OTHER', 'Other');
+\define('_CO_WGEVENTS_ALL', 'All');
 
 // block defines
-\define('CO_' . $moduleDirNameUpper . '_' . 'ACCESSRIGHTS', 'Access Rights');
-\define('CO_' . $moduleDirNameUpper . '_' . 'ACTION', 'Action');
-\define('CO_' . $moduleDirNameUpper . '_' . 'ACTIVERIGHTS', 'Active Rights');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BADMIN', 'Block Administration');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLKDESC', 'Description');
-\define('CO_' . $moduleDirNameUpper . '_' . 'CBCENTER', 'Center Middle');
-\define('CO_' . $moduleDirNameUpper . '_' . 'CBLEFT', 'Center Left');
-\define('CO_' . $moduleDirNameUpper . '_' . 'CBRIGHT', 'Center Right');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SBLEFT', 'Left');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SBRIGHT', 'Right');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SIDE', 'Alignment');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TITLE', 'Title');
-\define('CO_' . $moduleDirNameUpper . '_' . 'VISIBLE', 'Visible');
-\define('CO_' . $moduleDirNameUpper . '_' . 'VISIBLEIN', 'Visible In');
-\define('CO_' . $moduleDirNameUpper . '_' . 'WEIGHT', 'Weight');
+\define('_CO_WGEVENTS_ACCESSRIGHTS', 'Access Rights');
+\define('_CO_WGEVENTS_ACTION', 'Action');
+\define('_CO_WGEVENTS_ACTIVERIGHTS', 'Active Rights');
+\define('_CO_WGEVENTS_BADMIN', 'Block Administration');
+\define('_CO_WGEVENTS_BLKDESC', 'Description');
+\define('_CO_WGEVENTS_CBCENTER', 'Center Middle');
+\define('_CO_WGEVENTS_CBLEFT', 'Center Left');
+\define('_CO_WGEVENTS_CBRIGHT', 'Center Right');
+\define('_CO_WGEVENTS_SBLEFT', 'Left');
+\define('_CO_WGEVENTS_SBRIGHT', 'Right');
+\define('_CO_WGEVENTS_SIDE', 'Alignment');
+\define('_CO_WGEVENTS_TITLE', 'Title');
+\define('_CO_WGEVENTS_VISIBLE', 'Visible');
+\define('_CO_WGEVENTS_VISIBLEIN', 'Visible In');
+\define('_CO_WGEVENTS_WEIGHT', 'Weight');
 
-\define('CO_' . $moduleDirNameUpper . '_' . 'PERMISSIONS', 'Permission');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS', 'Blocks Admin');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_DESC', 'Blocks/Group Admin');
+\define('_CO_WGEVENTS_PERMISSIONS', 'Permission');
+\define('_CO_WGEVENTS_BLOCKS', 'Blocks Admin');
+\define('_CO_WGEVENTS_BLOCKS_DESC', 'Blocks/Group Admin');
 
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_MANAGMENT', 'Manage');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_ADDBLOCK', 'Add a new block');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_EDITBLOCK', 'Edit a block');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_CLONEBLOCK', 'Clone a block');
+\define('_CO_WGEVENTS_BLOCKS_MANAGMENT', 'Manage');
+\define('_CO_WGEVENTS_BLOCKS_ADDBLOCK', 'Add a new block');
+\define('_CO_WGEVENTS_BLOCKS_EDITBLOCK', 'Edit a block');
+\define('_CO_WGEVENTS_BLOCKS_CLONEBLOCK', 'Clone a block');
 
 //myblocksadmin
-\define('CO_' . $moduleDirNameUpper . '_' . 'AGDS', 'Admin Groups');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BCACHETIME', 'Cache Time');
-\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_ADMIN', 'Blocks Admin');
+\define('_CO_WGEVENTS_AGDS', 'Admin Groups');
+\define('_CO_WGEVENTS_BCACHETIME', 'Cache Time');
+\define('_CO_WGEVENTS_BLOCKS_ADMIN', 'Blocks Admin');
 
 //Template Admin
-\define('CO_' . $moduleDirNameUpper . '_' . 'TPLSETS', 'Template Management');
-\define('CO_' . $moduleDirNameUpper . '_' . 'GENERATE', 'Generate');
-\define('CO_' . $moduleDirNameUpper . '_' . 'FILENAME', 'File Name');
+\define('_CO_WGEVENTS_TPLSETS', 'Template Management');
+\define('_CO_WGEVENTS_GENERATE', 'Generate');
+\define('_CO_WGEVENTS_FILENAME', 'File Name');
 
 //Menu
-\define('CO_' . $moduleDirNameUpper . '_' . 'ADMENU_MIGRATE', 'Migrate');
-\define('CO_' . $moduleDirNameUpper . '_' . 'FOLDER_YES', 'Folder "%s" exist');
-\define('CO_' . $moduleDirNameUpper . '_' . 'FOLDER_NO', 'Folder "%s" does not exist. Create the specified folder with CHMOD 777.');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_DEV_TOOLS', 'Show Development Tools Button?');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_DEV_TOOLS_DESC', 'If yes, the "Migrate" Tab and other Development tools will be visible to the Admin.');
-\define('CO_' . $moduleDirNameUpper . '_' . 'ADMENU_FEEDBACK', 'Feedback');
+\define('_CO_WGEVENTS_ADMENU_MIGRATE', 'Migrate');
+\define('_CO_WGEVENTS_FOLDER_YES', 'Folder "%s" exist');
+\define('_CO_WGEVENTS_FOLDER_NO', 'Folder "%s" does not exist. Create the specified folder with CHMOD 777.');
+\define('_CO_WGEVENTS_SHOW_DEV_TOOLS', 'Show Development Tools Button?');
+\define('_CO_WGEVENTS_SHOW_DEV_TOOLS_DESC', 'If yes, the "Migrate" Tab and other Development tools will be visible to the Admin.');
+\define('_CO_WGEVENTS_ADMENU_FEEDBACK', 'Feedback');
 
 //Latest Version Check
-\define('CO_' . $moduleDirNameUpper . '_' . 'NEW_VERSION', 'New Version: ');
+\define('_CO_WGEVENTS_NEW_VERSION', 'New Version: ');
 
 //DirectoryChecker
-\define('CO_' . $moduleDirNameUpper . '_' . 'AVAILABLE', "<span style='color: green;'>Available</span>");
-\define('CO_' . $moduleDirNameUpper . '_' . 'NOTAVAILABLE', "<span style='color: red;'>Not available</span>");
-\define('CO_' . $moduleDirNameUpper . '_' . 'NOTWRITABLE', "<span style='color: red;'>Should have permission ( %d ), but it has ( %d )</span>");
-\define('CO_' . $moduleDirNameUpper . '_' . 'CREATETHEDIR', 'Create it');
-\define('CO_' . $moduleDirNameUpper . '_' . 'SETMPERM', 'Set the permission');
-\define('CO_' . $moduleDirNameUpper . '_' . 'DIRCREATED', 'The directory has been created');
-\define('CO_' . $moduleDirNameUpper . '_' . 'DIRNOTCREATED', 'The directory cannot be created');
-\define('CO_' . $moduleDirNameUpper . '_' . 'PERMSET', 'The permission has been set');
-\define('CO_' . $moduleDirNameUpper . '_' . 'PERMNOTSET', 'The permission cannot be set');
+\define('_CO_WGEVENTS_AVAILABLE', "<span style='color: green;'>Available</span>");
+\define('_CO_WGEVENTS_NOTAVAILABLE', "<span style='color: red;'>Not available</span>");
+\define('_CO_WGEVENTS_NOTWRITABLE', "<span style='color: red;'>Should have permission ( %d ), but it has ( %d )</span>");
+\define('_CO_WGEVENTS_CREATETHEDIR', 'Create it');
+\define('_CO_WGEVENTS_SETMPERM', 'Set the permission');
+\define('_CO_WGEVENTS_DIRCREATED', 'The directory has been created');
+\define('_CO_WGEVENTS_DIRNOTCREATED', 'The directory cannot be created');
+\define('_CO_WGEVENTS_PERMSET', 'The permission has been set');
+\define('_CO_WGEVENTS_PERMNOTSET', 'The permission cannot be set');
 
 //FileChecker
-//\define('CO_' . $moduleDirNameUpper . '_' . 'AVAILABLE', "<span style='color: green;'>Available</span>");
-//\define('CO_' . $moduleDirNameUpper . '_' . 'NOTAVAILABLE', "<span style='color: red;'>Not available</span>");
-//\define('CO_' . $moduleDirNameUpper . '_' . 'NOTWRITABLE', "<span style='color: red;'>Should have permission ( %d ), but it has ( %d )</span>");
-//\define('CO_' . $moduleDirNameUpper . '_' . 'COPYTHEFILE', 'Copy it');
-//\define('CO_' . $moduleDirNameUpper . '_' . 'CREATETHEFILE', 'Create it');
-//\define('CO_' . $moduleDirNameUpper . '_' . 'SETMPERM', 'Set the permission');
+//\define('_CO_WGEVENTS_AVAILABLE', "<span style='color: green;'>Available</span>");
+//\define('_CO_WGEVENTS_NOTAVAILABLE', "<span style='color: red;'>Not available</span>");
+//\define('_CO_WGEVENTS_NOTWRITABLE', "<span style='color: red;'>Should have permission ( %d ), but it has ( %d )</span>");
+//\define('_CO_WGEVENTS_COPYTHEFILE', 'Copy it');
+//\define('_CO_WGEVENTS_CREATETHEFILE', 'Create it');
+//\define('_CO_WGEVENTS_SETMPERM', 'Set the permission');
 
-\define('CO_' . $moduleDirNameUpper . '_' . 'FILECOPIED', 'The file has been copied');
-\define('CO_' . $moduleDirNameUpper . '_' . 'FILENOTCOPIED', 'The file cannot be copied');
+\define('_CO_WGEVENTS_FILECOPIED', 'The file has been copied');
+\define('_CO_WGEVENTS_FILENOTCOPIED', 'The file cannot be copied');
 
-//\define('CO_' . $moduleDirNameUpper . '_' . 'PERMSET', 'The permission has been set');
-//\define('CO_' . $moduleDirNameUpper . '_' . 'PERMNOTSET', 'The permission cannot be set');
+//\define('_CO_WGEVENTS_PERMSET', 'The permission has been set');
+//\define('_CO_WGEVENTS_PERMNOTSET', 'The permission cannot be set');
 
 //image config
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_WIDTH', 'Image Display Width');
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_WIDTH_DSC', 'Display width for image');
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_HEIGHT', 'Image Display Height');
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_HEIGHT_DSC', 'Display height for image');
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_CONFIG', '<span style="color: #FF0000; font-size: Small;  font-weight: bold;">--- EXTERNAL Image configuration ---</span> ');
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_CONFIG_DSC', '');
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_UPLOAD_PATH', 'Image Upload path');
-\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_UPLOAD_PATH_DSC', 'Path for uploading images');
+\define('_CO_WGEVENTS_IMAGE_WIDTH', 'Image Display Width');
+\define('_CO_WGEVENTS_IMAGE_WIDTH_DSC', 'Display width for image');
+\define('_CO_WGEVENTS_IMAGE_HEIGHT', 'Image Display Height');
+\define('_CO_WGEVENTS_IMAGE_HEIGHT_DSC', 'Display height for image');
+\define('_CO_WGEVENTS_IMAGE_CONFIG', '<span style="color: #FF0000; font-size: Small;  font-weight: bold;">--- EXTERNAL Image configuration ---</span> ');
+\define('_CO_WGEVENTS_IMAGE_CONFIG_DSC', '');
+\define('_CO_WGEVENTS_IMAGE_UPLOAD_PATH', 'Image Upload path');
+\define('_CO_WGEVENTS_IMAGE_UPLOAD_PATH_DSC', 'Path for uploading images');
 
 //Preferences
-\define('CO_' . $moduleDirNameUpper . '_' . 'TRUNCATE_LENGTH', 'Number of Characters to truncate to the long text field');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TRUNCATE_LENGTH_DESC', 'Set the maximum number of characters to truncate the long text fields');
+\define('_CO_WGEVENTS_TRUNCATE_LENGTH', 'Number of Characters to truncate to the long text field');
+\define('_CO_WGEVENTS_TRUNCATE_LENGTH_DESC', 'Set the maximum number of characters to truncate the long text fields');
 
 //Module Stats
-\define('CO_' . $moduleDirNameUpper . '_' . 'STATS_SUMMARY', 'Module Statistics');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_CATEGORIES', 'Category:');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_ITEMS', 'Items');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_OFFLINE', 'Offline');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_PUBLISHED', 'Published');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_REJECTED', 'Rejected');
-\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_SUBMITTED', 'Submitted');
+\define('_CO_WGEVENTS_STATS_SUMMARY', 'Module Statistics');
+\define('_CO_WGEVENTS_TOTAL_CATEGORIES', 'Category:');
+\define('_CO_WGEVENTS_TOTAL_ITEMS', 'Items');
+\define('_CO_WGEVENTS_TOTAL_OFFLINE', 'Offline');
+\define('_CO_WGEVENTS_TOTAL_PUBLISHED', 'Published');
+\define('_CO_WGEVENTS_TOTAL_REJECTED', 'Rejected');
+\define('_CO_WGEVENTS_TOTAL_SUBMITTED', 'Submitted');

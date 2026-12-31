@@ -22,6 +22,8 @@ namespace XoopsModules\Wgevents\Forms;
 
 \defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
+\xoops_load('XoopsFormLoader');
+
 /**
  * Create inline form checkboxes
  */
@@ -33,7 +35,7 @@ class FormCheckboxInline extends \XoopsFormCheckbox
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
 
         $ret = '';

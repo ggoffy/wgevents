@@ -27,7 +27,9 @@ use XoopsFormText;
 /**
  * base class
  */
-\xoops_load('\XoopsFormText');
+
+\xoops_load('XoopsFormText');
+\xoops_load('XoopsFormLoader');
 
 /**
  * Create hidden form button
@@ -40,14 +42,14 @@ class FormText extends \XoopsFormText
      *
      * @var string
      */
-    private $placeholder;
+    private string $placeholder = '';
 
     /**
      * create HTML to output the text field
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
 
         $ret =  "<input class='form-control " . $this->getClass() . "' type='text' name='"
@@ -74,7 +76,8 @@ class FormText extends \XoopsFormText
      *
      * @return string
      */
-    public function getPlaceholder() {
+    public function getPlaceholder(): string
+    {
 
         return $this->placeholder;
 
@@ -85,7 +88,8 @@ class FormText extends \XoopsFormText
      *
      * @param string $value
      */
-    public function setPlaceholder($value) {
+    public function setPlaceholder(string $value): void
+    {
 
         $this->placeholder = $value;
 

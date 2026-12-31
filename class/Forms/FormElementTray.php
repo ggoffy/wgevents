@@ -26,7 +26,8 @@ namespace XoopsModules\Wgevents\Forms;
 /**
  * base class
  */
-\xoops_load('\XoopsFormElementTray');
+\xoops_load('XoopsFormElementTray');
+\xoops_load('XoopsFormLoader');
 
 /**
  * Create hidden form button
@@ -39,7 +40,7 @@ class FormElementTray extends \XoopsFormElementTray
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
         $count = 0;
         $ret = '<span id="' . $this->getName() . '"';

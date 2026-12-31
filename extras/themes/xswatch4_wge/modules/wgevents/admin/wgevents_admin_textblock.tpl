@@ -8,15 +8,15 @@
         <thead>
             <tr class='head'>
                 <th class="center sorter-false filter-false">&nbsp;</th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_CATID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_NAME}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_TEXT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_CLASS}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_WEIGHT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
-                <th class="center width5 sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_CATID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_NAME}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_TEXT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_CLASS}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_WEIGHT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
+                <th class="center width5 sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <{if $textblockCount|default:''}>

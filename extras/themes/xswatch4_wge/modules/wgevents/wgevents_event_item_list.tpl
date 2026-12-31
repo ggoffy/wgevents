@@ -27,8 +27,8 @@
                 </div>
             <{else}>
                 <div class="col-xs-12 col-sm-4 wge-panel-details2 right">
-                    <p><{$smarty.const._MA_WGEVENTS_EVENT_DATEFROM}>: <{$event.datefrom_dayname}><{$event.datefrom_text}><br>
-                        <{$smarty.const._MA_WGEVENTS_EVENT_DATETO}>: <{$event.dateto_dayname}><{$event.dateto_text}></p>
+                    <p><{$smarty.const._MD_WGEVENTS_EVENT_DATEFROM}>: <{$event.datefrom_dayname}><{$event.datefrom_text}><br>
+                        <{$smarty.const._MD_WGEVENTS_EVENT_DATETO}>: <{$event.dateto_dayname}><{$event.dateto_text}></p>
                 </div>
             <{/if}>
         </div>
@@ -41,26 +41,26 @@
         </div>
         <div class='col-sm-7 right'>
             <{if $event.locked|default:false}>
-            <span class="badge badge-danger wge-badge-index"><{$smarty.const._MA_WGEVENTS_STATUS_LOCKED}></span>
+            <span class="badge badge-danger wge-badge-index"><{$smarty.const._MD_WGEVENTS_STATUS_LOCKED}></span>
             <{/if}>
             <{if $event.canceled|default:false}>
-            <span class="badge badge-danger wge-badge-index"><{$smarty.const._MA_WGEVENTS_STATUS_CANCELED}></span>
+            <span class="badge badge-danger wge-badge-index"><{$smarty.const._MD_WGEVENTS_STATUS_CANCELED}></span>
             <{/if}>
             <span class='col-sm-12'>
                 <{if $showItem|default:''}>
-                    <a class='btn btn-success right wge-btn' href='event.php?op=list&amp;filter=<{$filter}>&amp;start=<{$start}>&amp;limit=<{$limit}>' title='<{$smarty.const._MA_WGEVENTS_EVENTS_LIST}>'><{$smarty.const._MA_WGEVENTS_EVENTS_LIST}></a>
+                    <a class='btn btn-success right wge-btn' href='event.php?op=list&amp;filter=<{$filter}>&amp;start=<{$start}>&amp;limit=<{$limit}>' title='<{$smarty.const._MD_WGEVENTS_EVENTS_LIST}>'><{$smarty.const._MD_WGEVENTS_EVENTS_LIST}></a>
                 <{else}>
-                    <a class='btn btn-success right wge-btn' href='event.php?op=show&amp;id=<{$event.id}>&amp;filter=<{$filter}>&amp;start=<{$start}>&amp;limit=<{$limit}>' title='<{$smarty.const._MA_WGEVENTS_DETAILS}>'><{$smarty.const._MA_WGEVENTS_DETAILS}></a>
+                    <a class='btn btn-success right wge-btn' href='event.php?op=show&amp;id=<{$event.id}>&amp;filter=<{$filter}>&amp;start=<{$start}>&amp;limit=<{$limit}>' title='<{$smarty.const._MD_WGEVENTS_DETAILS}>'><{$smarty.const._MD_WGEVENTS_DETAILS}></a>
                 <{/if}>
                 <{if $event.register_use|default:0 > 0}>
-                    <a class='btn btn-primary wge-btn' href='registration.php?op=listeventmy&amp;redir=listeventmy&amp;evid=<{$event.id}>' title='<{$smarty.const._MA_WGEVENTS_REGISTRATION_GOTO}>'><{$smarty.const._MA_WGEVENTS_REGISTRATION_GOTO}></a>
+                    <a class='btn btn-primary wge-btn' href='registration.php?op=listeventmy&amp;redir=listeventmy&amp;evid=<{$event.id}>' title='<{$smarty.const._MD_WGEVENTS_REGISTRATION_GOTO}>'><{$smarty.const._MD_WGEVENTS_REGISTRATION_GOTO}></a>
                 <{/if}>
                 <{if $use_urlregistration|default:false && $event.url_registration|default:''}>
-                    <a class='btn btn-primary right wge-btn' href='<{$event.url_registration}>' title='<{$smarty.const._MA_WGEVENTS_GOTO_REGISTRATION}>' target="_blank"><{$smarty.const._MA_WGEVENTS_GOTO_REGISTRATION}></a>
+                    <a class='btn btn-primary right wge-btn' href='<{$event.url_registration}>' title='<{$smarty.const._MD_WGEVENTS_GOTO_REGISTRATION}>' target="_blank"><{$smarty.const._MD_WGEVENTS_GOTO_REGISTRATION}></a>
                 <{/if}>
                 <{if $event.permEdit|default:''}>
                     <a class='btn btn-primary right wge-btn' href='event.php?op=edit&amp;id=<{$event.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>&amp;cats=<{$urlCats}>' title='<{$smarty.const._EDIT}>'><{$smarty.const._EDIT}></a>
-                    <a class='btn btn-primary right wge-btn' href='image_editor.php?op=list&amp;id=<{$event.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>&amp;cats=<{$urlCats}>' title='<{$smarty.const._MA_WGEVENTS_IMG_EDITOR}>'><{$smarty.const._MA_WGEVENTS_IMG_EDITOR}></a>
+                    <a class='btn btn-primary right wge-btn' href='image_editor.php?op=list&amp;id=<{$event.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>&amp;cats=<{$urlCats}>' title='<{$smarty.const._MD_WGEVENTS_IMG_EDITOR}>'><{$smarty.const._MD_WGEVENTS_IMG_EDITOR}></a>
                     <a class='btn btn-primary right wge-btn' href='event.php?op=clone&amp;id_source=<{$event.id}>' title='<{$smarty.const._CLONE}>'><{$smarty.const._CLONE}></a>
                     <a class='btn btn-danger right wge-btn' href='event.php?op=delete&amp;id=<{$event.id}>' title='<{$smarty.const._DELETE}>'><{$smarty.const._DELETE}></a>
                 <{/if}>

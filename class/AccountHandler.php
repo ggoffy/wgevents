@@ -23,6 +23,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 
 
@@ -56,9 +58,9 @@ class AccountHandler extends \XoopsPersistableObjectHandler
      *
      * @param int $id field id
      * @param $fields
-     * @return \XoopsObject|null reference to the {@link Get} object
+     * @return \XoopsObject|null {@link XoopsObject}
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -68,20 +70,20 @@ class AccountHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Account in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountAccounts($start = 0, $limit = 0, $sort = 'id ASC, type', $order = 'ASC')
+    public function getCountAccounts(int $start = 0, int $limit = 0, string $sort = 'id ASC, type', string $order = 'ASC'): int
     {
         $crCountAccounts = new \CriteriaCompo();
         $crCountAccounts = $this->getAccountsCriteria($crCountAccounts, $start, $limit, $sort, $order);
@@ -90,13 +92,13 @@ class AccountHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Account in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllAccounts($start = 0, $limit = 0, $sort = 'id ASC, type', $order = 'ASC')
+    public function getAllAccounts(int $start = 0, int $limit = 0, string $sort = 'id ASC, type', string $order = 'ASC'): array
     {
         $crAllAccounts = new \CriteriaCompo();
         $crAllAccounts = $this->getAccountsCriteria($crAllAccounts, $start, $limit, $sort, $order);
@@ -105,14 +107,14 @@ class AccountHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Account
-     * @param        $crAccount
+     * @param \CriteriaCompo $crAccount
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getAccountsCriteria($crAccount, int $start, int $limit, string $sort, string $order)
+    private function getAccountsCriteria(\CriteriaCompo $crAccount, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crAccount->setStart($start);
         $crAccount->setLimit($limit);
@@ -129,7 +131,8 @@ class AccountHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      */
-    public function getPrimary() {
+    public function getPrimary(): array
+    {
 
         $crAccount = new \CriteriaCompo();
         $crAccount->add(new \Criteria('primary', 1));
@@ -162,7 +165,8 @@ class AccountHandler extends \XoopsPersistableObjectHandler
      * Get the value of limit_hour of primary account
      * @return int
      */
-    public function getLimitHour() {
+    public function getLimitHour(): int
+    {
 
         $limitHour = 0;
         $crAccount = new \CriteriaCompo();

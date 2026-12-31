@@ -25,7 +25,7 @@ use XoopsModules\Wgevents\{
     Forms
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 $op = Request::getString('op', 'list');
 
@@ -38,7 +38,7 @@ $formGdpr->setExtra('enctype="multipart/form-data"');
 // suggest 6 months before now
 $regDatelimit = strtotime(date('Y-m-t', \time() - (6 * 30 * 24 * 60 * 60 + 5)));
 $formGdpr->addElement(new \XoopsFormTextDateSelect(\_AM_WGEVENTS_MAINTENANCE_ANON_DATA_DATELIMIT, 'datelimit', '', $regDatelimit));
-$formGdpr->addElement(new \XoopsFormButton('', 'submit', \_MA_WGEVENTS_EXEC, 'submit'));
+$formGdpr->addElement(new \XoopsFormButton('', 'submit', \_MD_WGEVENTS_EXEC, 'submit'));
 $formGdpr->addElement(new \XoopsFormHidden('op', 'anon_data_exec'));
 $GLOBALS['xoopsTpl']->assign('formGdpr', $formGdpr->render());
 
@@ -54,7 +54,8 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.evid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id) Is Null))';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        $result = $GLOBALS['xoopsDB']->exec($sql);
+        if ($result === false) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -75,7 +76,8 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.evid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id) Is Null))';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        $result = $GLOBALS['xoopsDB']->exec($sql);
+        if ($result === false) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -96,7 +98,8 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.queid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        $result = $GLOBALS['xoopsDB']->exec($sql);
+        if ($result === false) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -107,7 +110,8 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.queid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        $result = $GLOBALS['xoopsDB']->exec($sql);
+        if ($result === false) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -118,7 +122,8 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.regid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        $result = $GLOBALS['xoopsDB']->exec($sql);
+        if ($result === false) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -129,7 +134,8 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.regid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        $result = $GLOBALS['xoopsDB']->exec($sql);
+        if ($result === false) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -209,24 +215,17 @@ switch ($op) {
 }
 
 /**
- * @param $val
- * @return float|int
+ * @param float|int $val
+ * @return int
  */
-function returnCleanBytes($val)
+function returnCleanBytes(float|int $val): int
 {
-    switch (mb_substr($val, -1)) {
-        case 'K':
-        case 'k':
-            return (int)$val * 1024;
-        case 'M':
-        case 'm':
-            return (int)$val * 1048576;
-        case 'G':
-        case 'g':
-            return (int)$val * 1073741824;
-        default:
-            return $val;
-    }
+    return match (mb_substr($val, -1)) {
+        'K', 'k' => (int)$val * 1024,
+        'M', 'm' => (int)$val * 1048576,
+        'G', 'g' => (int)$val * 1073741824,
+        default => (int) $val,
+    };
 }
 
 /**
@@ -234,8 +233,9 @@ function returnCleanBytes($val)
  * @param  $unused
  * @param  $directory
  * @return bool
+ * @throws Exception
  */
-function getUnusedImages(&$unused, $directory)
+function getUnusedImages(&$unused, $directory): bool
 {
     // Get instance of module
     $helper        = \XoopsModules\Wgevents\Helper::getInstance();
@@ -290,7 +290,7 @@ function getUnusedImages(&$unused, $directory)
  * @param  $path
  * @return int
  */
-function wgg_foldersize($path)
+function wgg_foldersize($path): int
 {
     $total_size = 0;
     $files      = \scandir($path, SCANDIR_SORT_NONE);
@@ -307,7 +307,7 @@ function wgg_foldersize($path)
         }
     }
 
-    return $total_size;
+    return (int) $total_size;
 }
 
 /**
@@ -315,7 +315,7 @@ function wgg_foldersize($path)
  * @param  $size
  * @return string
  */
-function wgg_format_size($size)
+function wgg_format_size($size): string
 {
     $mod   = 1024;
     $units = \explode(' ', 'B KB MB GB TB PB');
@@ -326,4 +326,4 @@ function wgg_format_size($size)
     return \round($size, 2) . ' ' . $units[$i];
 }
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

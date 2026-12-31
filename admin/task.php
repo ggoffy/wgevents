@@ -26,7 +26,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op     = Request::getCmd('op', 'list');
 $taskId = Request::getInt('id');
@@ -43,12 +43,12 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TASK, 'task.php?op=new');
-        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_PENDING, 'task.php?op=delete_all&amp;deltype=pending');
-        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_DONE, 'task.php?op=delete_all&amp;deltype=done');
+        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_PENDING, 'task.php?op=delete_all&deltype=pending');
+        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_DONE, 'task.php?op=delete_all&deltype=done');
         $adminObject->addItemButton(\_AM_WGEVENTS_STATISTICS, 'task.php?op=statistics');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 
         $tasksCount = $taskHandler->getCountTasks();
         $tasksAll = $taskHandler->getAllTasks();
@@ -70,15 +70,15 @@ switch ($op) {
         break;
     case 'statistics':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TASKS, 'task.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // get statistics
         $statistics = [];
         $taskObj = $taskHandler->create();
         // loop all mail types
         for ($i = 1; $i <= 10; $i++) {
-            $statistics[$i]['mailtype'] = $taskObj->getMailNotificationText($i);
+            $statistics[$i]['mailtype'] = $taskObj->getMailNotificationText((int)$i);
             // loop all status types
             for ($j = 0; $j <= 10; $j++) {
                 if (Constants::STATUS_NONE === $j || Constants::STATUS_DONE === $j || Constants::STATUS_PROCESSING === $j || Constants::STATUS_PENDING === $j) {
@@ -111,9 +111,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TASKS, 'task.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $taskObj = $taskHandler->create();
         $form = $taskObj->getFormTasks();
@@ -147,7 +147,7 @@ switch ($op) {
         $taskObj->setVar('datedone', $taskDatedone);
         // Insert Data
         if ($taskHandler->insert($taskObj)) {
-            \redirect_header('task.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('task.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $taskObj->getHtmlErrors());
@@ -156,10 +156,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TASK, 'task.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TASKS, 'task.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $taskObj = $taskHandler->get($taskId);
         $taskObj->start = $start;
@@ -169,15 +169,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $taskObj = $taskHandler->get($taskId);
         $taskEvid = $taskObj->getVar('task_evid');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('task.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($taskHandler->delete($taskObj)) {
-                \redirect_header('task.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('task.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $taskObj->getHtmlErrors());
             }
@@ -185,7 +185,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'task_id' => $taskId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $taskObj->getVar('id')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $taskObj->getVar('id')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -193,8 +193,8 @@ switch ($op) {
     case 'delete_all':
         $delType = Request::getString('deltype', 'done');
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
+        if (1 === Request::getInt('ok')) {
             $crTask = new \CriteriaCompo();
             if ('pending' === $delType) {
                 $crTask->add(new \Criteria('status', Constants::STATUS_PENDING));
@@ -205,7 +205,7 @@ switch ($op) {
                 \redirect_header('task.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if (0 === $taskHandler->getCount($crTask) || $taskHandler->deleteAll($crTask)) {
-                \redirect_header('task.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('task.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $taskHandler->getHtmlErrors());
             }
@@ -218,7 +218,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'op' => 'delete_all', 'deltype' => $delType],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $textConfirm));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $textConfirm));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -231,4 +231,4 @@ switch ($op) {
         echo "setprocessingtopending done";
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

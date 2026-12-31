@@ -25,14 +25,14 @@ use Xmf\Request;
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_index.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
 // Permission
 if (!$permissionsHandler->getPermEventsView()) {
     $GLOBALS['xoopsTpl']->assign('errorPerm', _NOPERM);
-    require __DIR__ . '/footer.php';
+    require_once __DIR__ . '/footer.php';
     exit;
 }
 $permRegister = $permissionsHandler->getPermRegistrationsSubmit();
@@ -57,7 +57,7 @@ $GLOBALS['xoTheme']->addStylesheet($style, null);
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_INDEX];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_INDEX];
 // Paths
 $GLOBALS['xoopsTpl']->assign('xoops_icons32_url', \XOOPS_ICONS32_URL);
 $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
@@ -119,12 +119,12 @@ if ('none' !== $indexDisplayEvents) {
     $listDescr = '';
     if ('past' === $op) {
         $GLOBALS['xoopsTpl']->assign('showBtnComing', true);
-        $listDescr = \_MA_WGEVENTS_EVENTS_LISTPAST;
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENTS_LISTPAST];
+        $listDescr = \_MD_WGEVENTS_EVENTS_LISTPAST;
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENTS_LISTPAST];
     } else {
         $GLOBALS['xoopsTpl']->assign('showBtnPast', true);
-        $listDescr = \_MA_WGEVENTS_EVENTS_LISTCOMING;
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENTS_LISTCOMING];
+        $listDescr = \_MD_WGEVENTS_EVENTS_LISTCOMING;
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENTS_LISTCOMING];
     }
     /* $catId only for buttons*/
     /*
@@ -163,9 +163,9 @@ if ('none' !== $indexDisplayEvents) {
                 $events[$i]['regmax'] = $registerMax;
                 $proportion = $numberRegCurr / $registerMax;
                 if ($proportion >= 1) {
-                    $events[$i]['regcurrent'] = \_MA_WGEVENTS_REGISTRATIONS_FULL;
+                    $events[$i]['regcurrent'] = \_MD_WGEVENTS_REGISTRATIONS_FULL;
                 } else {
-                    $events[$i]['regcurrent'] = \sprintf(\_MA_WGEVENTS_REGISTRATIONS_NBCURR_INDEX, $numberRegCurr, $registerMax);
+                    $events[$i]['regcurrent'] = \sprintf(\_MD_WGEVENTS_REGISTRATIONS_NBCURR_INDEX, $numberRegCurr, $registerMax);
                 }
                 $events[$i]['regcurrent_text'] = $events[$i]['regcurrent'];
                 $events[$i]['regcurrent_tip'] = true;
@@ -222,9 +222,9 @@ if ('none' !== $indexDisplayEvents) {
             $GLOBALS['xoopsTpl']->assign('formPageNavCounter', $formPageNavCounter->render());*/
         }
     } elseif (\count($filterCats) > 0) {
-        $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MA_WGEVENTS_INDEX_THEREARENT_EVENTS_FILTER);
+        $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MD_WGEVENTS_INDEX_THEREARENT_EVENTS_FILTER);
     } else {
-        $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MA_WGEVENTS_INDEX_THEREARENT_EVENTS);
+        $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MD_WGEVENTS_INDEX_THEREARENT_EVENTS);
     }
 }
 
@@ -232,8 +232,8 @@ if ('none' !== $indexDisplayEvents) {
 wgeventsMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keywords));
 unset($keywords);
 // Description
-//wgeventsMetaDescription(\_MA_WGEVENTS_INDEX_DESC);
+//wgeventsMetaDescription(\_MD_WGEVENTS_INDEX_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/index.php');
 $GLOBALS['xoopsTpl']->assign('xoops_icons32_url', \XOOPS_ICONS32_URL);
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

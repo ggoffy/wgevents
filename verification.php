@@ -23,14 +23,14 @@ use Xmf\Request;
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_verification.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
 // Permission
 if (!$permissionsHandler->getPermEventsView()) {
     $GLOBALS['xoopsTpl']->assign('errorPerm', _NOPERM);
-    require __DIR__ . '/footer.php';
+    require_once __DIR__ . '/footer.php';
     exit;
 }
 
@@ -41,7 +41,7 @@ $verifKey = Request::getString('verifkey');
 $GLOBALS['xoTheme']->addStylesheet($style, null);
 
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_MAIL_REG_VERIF_INFO];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_MAIL_REG_VERIF_INFO];
 
 $verifKeyArray  = explode('||', base64_decode($verifKey, true));
 $regId = $verifKeyArray[0];
@@ -55,17 +55,17 @@ if ($regId > 0 && \is_object($registrationObj) && WGEVENTS_URL === (string)$veri
         $registrationObj->setVar('status', Constants::STATUS_VERIFIED);
         $registrationObj->setVar('datecreated', \time());
         if ($registrationHandler->insert($registrationObj)) {
-            $GLOBALS['xoopsTpl']->assign('verif_success', \sprintf(\_MA_WGEVENTS_MAIL_REG_VERIF_SUCCESS, $eventName));
+            $GLOBALS['xoopsTpl']->assign('verif_success', \sprintf(\_MD_WGEVENTS_MAIL_REG_VERIF_SUCCESS, $eventName));
         } else {
-            $GLOBALS['xoopsTpl']->assign('verif_error', \sprintf(\_MA_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
+            $GLOBALS['xoopsTpl']->assign('verif_error', \sprintf(\_MD_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
         }
     } else {
-    $GLOBALS['xoopsTpl']->assign('verif_error', \sprintf(\_MA_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
+    $GLOBALS['xoopsTpl']->assign('verif_error', \sprintf(\_MD_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
 }
 
 // Description
-wgeventsMetaDescription(\_MA_WGEVENTS_INDEX_DESC);
+wgeventsMetaDescription(\_MD_WGEVENTS_INDEX_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/index.php');
 $GLOBALS['xoopsTpl']->assign('xoops_icons32_url', \XOOPS_ICONS32_URL);
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

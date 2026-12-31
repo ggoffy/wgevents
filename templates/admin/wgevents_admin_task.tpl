@@ -5,10 +5,10 @@
         <thead>
             <tr class='head'>
                 <th>&nbsp;</th>
-                <th><{$smarty.const._MA_WGEVENTS_STATUS_PENDING}></th>
-                <th><{$smarty.const._MA_WGEVENTS_STATUS_PROCESSING}></th>
-                <th><{$smarty.const._MA_WGEVENTS_STATUS_DONE}></th>
-                <th><{$smarty.const._MA_WGEVENTS_STATUS_NONE}></th>
+                <th><{$smarty.const._MD_WGEVENTS_STATUS_PENDING}></th>
+                <th><{$smarty.const._MD_WGEVENTS_STATUS_PROCESSING}></th>
+                <th><{$smarty.const._MD_WGEVENTS_STATUS_DONE}></th>
+                <th><{$smarty.const._MD_WGEVENTS_STATUS_NONE}></th>
             </tr>
         </thead>
         <tbody>
@@ -33,11 +33,11 @@
                 <th class="center"><{$smarty.const._AM_WGEVENTS_TASK_TYPE}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_TASK_PARAMS}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_TASK_RECIPIENT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_STATUS}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_STATUS}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_TASK_DATEDONE}></th>
-                <th class="center width5 sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center width5 sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <{if $tasks_count|default:''}>

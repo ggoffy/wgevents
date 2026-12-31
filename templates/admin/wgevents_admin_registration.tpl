@@ -9,10 +9,10 @@
     <table id="sortTable" class="tablesorter-<{$tablesorter_theme}>" cellspacing="1" cellpadding="0"  width="100%">
         <thead>
         <tr class='head'>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_NAME}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DATEFROM}>/<{$smarty.const._MA_WGEVENTS_EVENT_DATETO}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATIONS_CURR}></th>
-            <th class="center sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_NAME}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DATEFROM}>/<{$smarty.const._MD_WGEVENTS_EVENT_DATETO}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATIONS_CURR}></th>
+            <th class="center sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
         </tr>
         </thead>
         <tbody>
@@ -23,7 +23,7 @@
                 <td class='center'><{$event.registrations}></td>
                 <td class="center ">
                     <{if $event.registrations|default:0 > 0}>
-                        <a href="registration.php?op=list&amp;evid=<{$event.id}>" title="<{$smarty.const._MA_WGEVENTS_DETAILS}>"><img src="<{xoModuleIcons16 'view.png'}>" alt="<{$smarty.const._MA_WGEVENTS_DETAILS}> events" ></a>
+                        <a href="registration.php?op=list&amp;evid=<{$event.id}>" title="<{$smarty.const._MD_WGEVENTS_DETAILS}>"><img src="<{xoModuleIcons16 'view.png'}>" alt="<{$smarty.const._MD_WGEVENTS_DETAILS}> events" ></a>
                     <{/if}>
                 </td>
             </tr>
@@ -40,20 +40,20 @@
     <table id="sortTable" class="tablesorter-<{$tablesorter_theme}>" cellspacing="1" cellpadding="0"  width="100%">
         <thead>
             <tr class='head'>
-                <th class="center filter-false"><{$smarty.const._MA_WGEVENTS_REGISTRATION_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_EVID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_SALUTATION}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_FIRSTNAME}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_LASTNAME}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_EMAIL}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_IP}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_STATUS}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_FINANCIAL}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_PAIDAMOUNT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_REGISTRATION_LISTWAIT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
-                <th class="center width5 sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center filter-false"><{$smarty.const._MD_WGEVENTS_REGISTRATION_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_EVID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_SALUTATION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_FIRSTNAME}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_LASTNAME}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_EMAIL}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_IP}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_STATUS}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_FINANCIAL}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_PAIDAMOUNT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_REGISTRATION_LISTWAIT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
+                <th class="center width5 sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <{if $registrationCount|default:''}>

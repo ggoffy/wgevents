@@ -9,8 +9,8 @@
             <tr class='head'>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_LOG_ID}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_LOG_TEXT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
             </tr>
         </thead>
         <{if $logCount|default:''}>

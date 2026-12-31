@@ -1,19 +1,19 @@
 <{include file='db:wgevents_header.tpl' }>
 
 <{if $regdefaults|default:0 > 0}>
-<h3><{$smarty.const._MA_WGEVENTS_QUESTIONS_LIST}>: <{$eventName|default:''}></h3>
+<h3><{$smarty.const._MD_WGEVENTS_QUESTIONS_LIST}>: <{$eventName|default:''}></h3>
 <div class='table-responsive'>
     <table class='table table-<{$table_type|default:false}>'>
         <thead>
             <tr class='head'>
                 <th style="width:30px;">&nbsp;</th>
-                <th><{$smarty.const._MA_WGEVENTS_QUESTION_TYPE}></th>
-                <th><{$smarty.const._MA_WGEVENTS_QUESTION_CAPTION}></th>
-                <th><{$smarty.const._MA_WGEVENTS_QUESTION_DESC}></th>
-                <th><{$smarty.const._MA_WGEVENTS_QUESTION_VALUE}></th>
-                <th><{$smarty.const._MA_WGEVENTS_QUESTION_PLACEHOLDER}></th>
-                <th><{$smarty.const._MA_WGEVENTS_QUESTION_REQUIRED}></th>
-                <th><{$smarty.const._MA_WGEVENTS_QUESTION_PRINT}></th>
+                <th><{$smarty.const._MD_WGEVENTS_QUESTION_TYPE}></th>
+                <th><{$smarty.const._MD_WGEVENTS_QUESTION_CAPTION}></th>
+                <th><{$smarty.const._MD_WGEVENTS_QUESTION_DESC}></th>
+                <th><{$smarty.const._MD_WGEVENTS_QUESTION_VALUE}></th>
+                <th><{$smarty.const._MD_WGEVENTS_QUESTION_PLACEHOLDER}></th>
+                <th><{$smarty.const._MD_WGEVENTS_QUESTION_REQUIRED}></th>
+                <th><{$smarty.const._MD_WGEVENTS_QUESTION_PRINT}></th>
                 <th style="min-width:200px;">&nbsp;</th>
             </tr>
         </thead>
@@ -40,12 +40,12 @@
         <tfoot>
             <tr>
                 <td colspan="9" class="center">
-                    <a class='btn btn-success wge-btn' href='event.php?op=show&amp;id=<{$addEvid}>' title='<{$smarty.const._MA_WGEVENTS_GOTO_EVENT}>'><{$smarty.const._MA_WGEVENTS_GOTO_EVENT}></a>
-                    <a class='btn btn-primary wge-btn' href='question.php?op=new&amp;evid=<{$addEvid}>' title='<{$smarty.const._MA_WGEVENTS_QUESTION_ADD}>'><{$smarty.const._MA_WGEVENTS_QUESTION_ADD}></a>
+                    <a class='btn btn-success wge-btn' href='event.php?op=show&amp;id=<{$addEvid}>' title='<{$smarty.const._MD_WGEVENTS_GOTO_EVENT}>'><{$smarty.const._MD_WGEVENTS_GOTO_EVENT}></a>
+                    <a class='btn btn-primary wge-btn' href='question.php?op=new&amp;evid=<{$addEvid}>' title='<{$smarty.const._MD_WGEVENTS_QUESTION_ADD}>'><{$smarty.const._MD_WGEVENTS_QUESTION_ADD}></a>
                     <{if $textblocksCount|default:0 > 0}>
-                        <a class='btn btn-primary wge-btn' href='question.php?op=add_textblock&amp;evid=<{$addEvid}>' title='<{$smarty.const._MA_WGEVENTS_TEXTBLOCK_ADD}>'><{$smarty.const._MA_WGEVENTS_TEXTBLOCK_ADD}></a>
+                        <a class='btn btn-primary wge-btn' href='question.php?op=add_textblock&amp;evid=<{$addEvid}>' title='<{$smarty.const._MD_WGEVENTS_TEXTBLOCK_ADD}>'><{$smarty.const._MD_WGEVENTS_TEXTBLOCK_ADD}></a>
                     <{/if}>
-                    <a class='btn btn-success wge-btn' href='question.php?op=test&amp;evid=<{$addEvid}>' title='<{$smarty.const._MA_WGEVENTS_QUESTIONS_PREVIEW}>'><{$smarty.const._MA_WGEVENTS_QUESTIONS_PREVIEW}></a>
+                    <a class='btn btn-success wge-btn' href='question.php?op=test&amp;evid=<{$addEvid}>' title='<{$smarty.const._MD_WGEVENTS_QUESTIONS_PREVIEW}>'><{$smarty.const._MD_WGEVENTS_QUESTIONS_PREVIEW}></a>
                 </td>
             </tr>
         </tfoot>

@@ -38,8 +38,9 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * Constructor
      *
      */
-    public function __construct()
+    public function __construct(\XoopsDatabase $db)
     {
+        parent::__construct($db);
     }
 
 
@@ -49,7 +50,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $constantPerm
      * @return bool
      */
-    private function getPerm($constantPerm)
+    private function getPerm($constantPerm): bool
     {
         global $xoopsUser;
 
@@ -83,7 +84,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $constantPerm
      * @return bool
      */
-    private function getPermApprove($constantPerm)
+    private function getPermApprove($constantPerm): bool
     {
         if ($this->getPermGlobalApprove()) {
             return true;
@@ -97,7 +98,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $constantPerm
      * @return bool
      */
-    private function getPermSubmit($constantPerm)
+    private function getPermSubmit($constantPerm): bool
     {
         if ($this->getPermGlobalSubmit()) {
             return true;
@@ -112,7 +113,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $constantPerm
      * @return bool
      */
-    private function getPermView($constantPerm)
+    private function getPermView($constantPerm): bool
     {
         if ($this->getPermGlobalView()) {
             return true;
@@ -126,7 +127,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermGlobalApprove()
+    public function getPermGlobalApprove(): bool
     {
         return $this->getPerm(Constants::PERM_GLOBAL_APPROVE);
     }
@@ -137,7 +138,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermGlobalSubmit()
+    public function getPermGlobalSubmit(): bool
     {
         if ($this->getPermGlobalApprove()) {
             return true;
@@ -151,7 +152,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermGlobalView()
+    public function getPermGlobalView(): bool
     {
         if ($this->getPermGlobalApprove() || $this->getPermGlobalSubmit()) {
             return true;
@@ -165,7 +166,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermEventsApprove()
+    public function getPermEventsApprove(): bool
     {
         if ($this->getPermGlobalApprove()) {
             return true;
@@ -179,7 +180,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermEventsApproveAuto()
+    public function getPermEventsApproveAuto(): bool
     {
         if ($this->getPermEventsApprove()) {
             return true;
@@ -193,7 +194,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermEventsSubmit()
+    public function getPermEventsSubmit(): bool
     {
         if ($this->getPermGlobalSubmit()) {
             return true;
@@ -210,7 +211,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $evStatus
      * @return bool
      */
-    public function getPermEventsEdit($evSubmitter, $evStatus)
+    public function getPermEventsEdit($evSubmitter, $evStatus): bool
     {
         global $xoopsUser, $xoopsModule;
 
@@ -238,7 +239,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermEventsView()
+    public function getPermEventsView(): bool
     {
         return $this->getPermView(Constants::PERM_EVENTS_VIEW);
     }
@@ -251,7 +252,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $evStatus
      * @return bool
      */
-    public function getPermQuestionsAdmin($evSubmitter, $evStatus)
+    public function getPermQuestionsAdmin($evSubmitter, $evStatus): bool
     {
         if ($this->getPermEventsEdit($evSubmitter, $evStatus)) {
             return true;
@@ -268,7 +269,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $evStatus
      * @return bool
      */
-    public function getPermRegistrationsApprove($evSubmitter, $evStatus)
+    public function getPermRegistrationsApprove($evSubmitter, $evStatus): bool
     {
         if ($this->getPermEventsEdit($evSubmitter, $evStatus)) {
             return true;
@@ -284,7 +285,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermRegistrationsVerif()
+    public function getPermRegistrationsVerif(): bool
     {
         return $this->getPerm(Constants::PERM_REGISTRATIONS_AUTOVERIF);
     }
@@ -295,7 +296,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermRegistrationsSubmit()
+    public function getPermRegistrationsSubmit(): bool
     {
         if ($this->getPermRegistrationsVerif()) {
             return true;
@@ -314,7 +315,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $evStatus
      * @return bool
      */
-    public function getPermRegistrationsEdit($regIp, $regSubmitter, $evSubmitter, $evStatus)
+    public function getPermRegistrationsEdit($regIp, $regSubmitter, $evSubmitter, $evStatus): bool
     {
         if ($this->getPermEventsEdit($evSubmitter, $evStatus)) {
             return true;
@@ -335,7 +336,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $regSubmitter
      * @return bool
      */
-    public function getPermRegistrationsView($regIp, $regSubmitter)
+    public function getPermRegistrationsView($regIp, $regSubmitter): bool
     {
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         if ($regSubmitter == $uidCurrent) {
@@ -351,7 +352,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermTextblocksSubmit()
+    public function getPermTextblocksSubmit(): bool
     {
         return $this->getPermEventsSubmit();
     }
@@ -363,7 +364,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $tbSubmitter
      * @return bool
      */
-    public function getPermTextblocksEdit($tbSubmitter)
+    public function getPermTextblocksEdit($tbSubmitter): bool
     {
         global $xoopsUser, $xoopsModule;
 
@@ -388,7 +389,7 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * @param $tbSubmitter
      * @return bool
      */
-    public function getPermTextblocksAdmin($tbSubmitter)
+    public function getPermTextblocksAdmin($tbSubmitter): bool
     {
         global $xoopsUser, $xoopsModule;
 

@@ -39,6 +39,8 @@ class Registrationhist extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('hist_id', \XOBJ_DTYPE_INT);
         $this->initVar('hist_info', \XOBJ_DTYPE_TXTBOX);
         $this->initVar('hist_datecreated', \XOBJ_DTYPE_INT);
@@ -78,8 +80,9 @@ class Registrationhist extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesRegistrationhists($keys = null, $format = null, $maxDepth = null)
+    public function getValuesRegistrationhists($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $ret = $this->getValues($keys, $format, $maxDepth);
@@ -88,10 +91,10 @@ class Registrationhist extends \XoopsObject
         $eventHandler = $helper->getHandler('Event');
         $eventObj = $eventHandler->get($this->getVar('evid'));
         $ret['eventname']        = $eventObj->getVar('name');
-        $ret['salutation_text']  = Utility::getSalutationText($this->getVar('salutation'));
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
-        $ret['financial_text']   = Utility::getFinancialText($this->getVar('financial'));
-        $ret['paidamount_text']  = Utility::FloatToString($this->getVar('paidamount'));
+        $ret['salutation_text']  = Utility::getSalutationText((int) $this->getVar('salutation'));
+        $ret['status_text']      = Utility::getStatusText((int) $this->getVar('status'));
+        $ret['financial_text']   = Utility::getFinancialText((int) $this->getVar('financial'));
+        $ret['paidamount_text']  = Utility::FloatToString((float) $this->getVar('paidamount'));
         $ret['listwait_text']    = (int)$this->getVar('listwait') > 0 ? \_YES : \_NO;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));

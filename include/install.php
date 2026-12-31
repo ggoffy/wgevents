@@ -21,8 +21,10 @@
  * @author         Wedega - Email:<webmaster@wedega.com> - Website:<https://wedega.com> XOOPS Project (www.xoops.org) $
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
-use XoopsModules\Wgevents\Common;
+use Xoops\ModuleTools\Common;
 
 /**
  * @param \XoopsModule $module
@@ -32,7 +34,7 @@ function xoops_module_pre_install_wgevents(\XoopsModule $module)
 {
     require \dirname(__DIR__) . '/preloads/autoloader.php';
 
-    $utility = new Wgevents\Utility();
+    $utility = new Common\SysUtility();
 
     //check for minimum XOOPS version
     $xoopsSuccess = $utility::checkVerXoops($module);
@@ -52,8 +54,8 @@ function xoops_module_install_wgevents(\XoopsModule $module)
     require \dirname(__DIR__) . '/preloads/autoloader.php';
 
     $helper       = Wgevents\Helper::getInstance();
-    $utility      = new Wgevents\Utility();
-    $configurator = new Common\Configurator();
+    $utility      = new Common\SysUtility();
+    $configurator = new Common\Configurator(\dirname(__DIR__));
 
     // Load language files
     $helper->loadLanguage('admin');
@@ -61,7 +63,7 @@ function xoops_module_install_wgevents(\XoopsModule $module)
     $helper->loadLanguage('common');
 
     //  ---  CREATE FOLDERS ---------------
-    if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
+    if ($configurator->uploadFolders) {
         foreach (\array_keys($configurator->uploadFolders) as $i) {
             $utility::createFolder($configurator->uploadFolders[$i]);
             chmod($configurator->uploadFolders[$i], 0777);
@@ -69,7 +71,7 @@ function xoops_module_install_wgevents(\XoopsModule $module)
     }
 
     //  ---  COPY blank.gif FILES ---------------
-    if ($configurator->copyBlankFiles && \is_array($configurator->copyBlankFiles)) {
+    if ($configurator->copyBlankFiles) {
         $file = \dirname(__DIR__) . '/assets/images/blank.gif';
         foreach (\array_keys($configurator->copyBlankFiles) as $i) {
             $dest = $configurator->copyBlankFiles[$i] . '/blank.gif';

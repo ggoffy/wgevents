@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $logId = Request::getInt('id');
@@ -43,9 +43,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_LOGS, 'log.php?op=deleteall', 'delete');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $logCount = $logHandler->getCountLogs();
         $logAll = $logHandler->getAllLogs();
         $GLOBALS['xoopsTpl']->assign('logCount', $logCount);
@@ -79,7 +79,7 @@ switch ($op) {
         $logObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($logHandler->insert($logObj)) {
-                \redirect_header('log.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGEVENTS_FORM_OK);
+                \redirect_header('log.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $logObj->getHtmlErrors());
@@ -88,10 +88,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_LOG, 'log.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_LOGS, 'log.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $logObj = $logHandler->get($logId);
         $logObj->start = $start;
@@ -101,15 +101,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
         $logObj = $logHandler->get($logId);
         $logText = $logObj->getVar('text');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('log.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($logHandler->delete($logObj)) {
-                \redirect_header('log.php', 3, \_AM_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('log.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $logObj->getHtmlErrors());
             }
@@ -117,20 +117,20 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $logId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_AM_WGEVENTS_FORM_SURE_DELETE, $logObj->getVar('text')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $logObj->getVar('text')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     case 'deleteall':
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('log.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             $logHandler->deleteAll();
-            \redirect_header('log.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+            \redirect_header('log.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
         } else {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'op' => 'deleteall'],
@@ -141,4 +141,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

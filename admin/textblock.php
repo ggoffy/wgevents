@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $tbId  = Request::getInt('id');
@@ -46,9 +46,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_textblock.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('textblock.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('textblock.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TEXTBLOCK, 'textblock.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $textblockCount = $textblockHandler->getCountTextblocks();
         $GLOBALS['xoopsTpl']->assign('textblockCount', $textblockCount);
         $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
@@ -68,9 +68,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_textblock.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('textblock.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('textblock.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TEXTBLOCKS, 'textblock.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $textblockObj = $textblockHandler->create();
         $form = $textblockObj->getForm();
@@ -78,10 +78,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgevents_admin_textblock.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('textblock.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('textblock.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TEXTBLOCKS, 'textblock.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TEXTBLOCK, 'textblock.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $tbIdSource = Request::getInt('id_source');
         // Get Form
@@ -111,7 +111,7 @@ switch ($op) {
         $textblockObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($textblockHandler->insert($textblockObj)) {
-            \redirect_header('textblock.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('textblock.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $textblockObj->getHtmlErrors());
@@ -120,10 +120,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_textblock.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('textblock.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('textblock.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TEXTBLOCK, 'textblock.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TEXTBLOCKS, 'textblock.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $textblockObj = $textblockHandler->get($tbId);
         $textblockObj->start = $start;
@@ -133,15 +133,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_textblock.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('textblock.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('textblock.php'));
         $textblockObj = $textblockHandler->get($tbId);
         $tbName = $textblockObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('textblock.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($textblockHandler->delete($textblockObj)) {
-                \redirect_header('textblock.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('textblock.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $textblockObj->getHtmlErrors());
             }
@@ -149,13 +149,13 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $tbId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $textblockObj->getVar('name')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $textblockObj->getVar('name')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     case 'order':
-        $order = $_POST['order'];
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $textblockObj = $textblockHandler->get($order[$i]);
             $textblockObj->setVar('weight', $i + 1);
@@ -163,4 +163,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -16,22 +16,22 @@
                 <thead>
                     <tr class='head wge-reg-list-head'>
                         <th class="filter-false">&nbsp;</th>
-                        <th><{$smarty.const._MA_WGEVENTS_REGISTRATION_SALUTATION}></th>
-                        <th><{$smarty.const._MA_WGEVENTS_REGISTRATION_FIRSTNAME}></th>
-                        <th><{$smarty.const._MA_WGEVENTS_REGISTRATION_LASTNAME}></th>
-                        <th><{$smarty.const._MA_WGEVENTS_REGISTRATION_EMAIL}></th>
+                        <th><{$smarty.const._MD_WGEVENTS_REGISTRATION_SALUTATION}></th>
+                        <th><{$smarty.const._MD_WGEVENTS_REGISTRATION_FIRSTNAME}></th>
+                        <th><{$smarty.const._MD_WGEVENTS_REGISTRATION_LASTNAME}></th>
+                        <th><{$smarty.const._MD_WGEVENTS_REGISTRATION_EMAIL}></th>
                         <{foreach item=question from=$registration.questions}>
                             <th><{$question.caption|default:'false'}></th>
                         <{/foreach}>
-                        <th><{$smarty.const._MA_WGEVENTS_STATUS}></th>
+                        <th><{$smarty.const._MD_WGEVENTS_STATUS}></th>
                         <{if $registration.evfees_count|default:0 > 0}>
-                            <th><{$smarty.const._MA_WGEVENTS_REGISTRATION_FINANCIAL}></th>
-                            <th><{$smarty.const._MA_WGEVENTS_REGISTRATION_PAIDAMOUNT}></th>
+                            <th><{$smarty.const._MD_WGEVENTS_REGISTRATION_FINANCIAL}></th>
+                            <th><{$smarty.const._MD_WGEVENTS_REGISTRATION_PAIDAMOUNT}></th>
                         <{/if}>
                         <{if $showSubmitter|default:false}>
-                            <th><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
+                            <th><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
                         <{/if}>
-                        <th><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
+                        <th><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
                         <th class="sorter-false filter-false" style="min-width:300px;">&nbsp;</th>
                     </tr>
                 </thead>
@@ -43,10 +43,10 @@
                 <tfoot></tfoot>
             </table>
             <div class="col-12 center">
-                <a class='btn btn-success wge-btn' href='event.php?op=show&amp;id=<{$registration.event_id}>' title='<{$smarty.const._MA_WGEVENTS_GOTO_EVENT}>'><{$smarty.const._MA_WGEVENTS_GOTO_EVENT}></a>
+                <a class='btn btn-success wge-btn' href='event.php?op=show&amp;id=<{$registration.event_id}>' title='<{$smarty.const._MD_WGEVENTS_GOTO_EVENT}>'><{$smarty.const._MD_WGEVENTS_GOTO_EVENT}></a>
                 <{if $registration.permEditEvent|default:''}>
-                    <a class='btn btn-primary wge-btn' href='output.php?op=reg_all&amp;output_type=xlsx&amp;id=<{$registration.event_id}>&amp;redir=<{$redir}>' title='<{$smarty.const._MA_WGEVENTS_OUTPUT_EXCEL}>'><{$smarty.const._MA_WGEVENTS_OUTPUT_EXCEL}></a>
-                    <a class='btn btn-primary wge-btn' href='registration.php?op=contactall&amp;evid=<{$registration.event_id}>' title='<{$smarty.const._MA_WGEVENTS_CONTACT_ALL}>'><{$smarty.const._MA_WGEVENTS_CONTACT_ALL}></a>
+                    <a class='btn btn-primary wge-btn' href='output.php?op=reg_all&amp;output_type=xlsx&amp;id=<{$registration.event_id}>&amp;redir=<{$redir}>' title='<{$smarty.const._MD_WGEVENTS_OUTPUT_EXCEL}>'><{$smarty.const._MD_WGEVENTS_OUTPUT_EXCEL}></a>
+                    <a class='btn btn-primary wge-btn' href='registration.php?op=contactall&amp;evid=<{$registration.event_id}>' title='<{$smarty.const._MD_WGEVENTS_CONTACT_ALL}>'><{$smarty.const._MD_WGEVENTS_CONTACT_ALL}></a>
                 <{/if}>
             </div>
         </div>

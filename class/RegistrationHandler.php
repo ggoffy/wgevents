@@ -23,6 +23,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\{
     Helper,
@@ -61,7 +63,7 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -71,20 +73,20 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Registration in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountRegistrations($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getCountRegistrations(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): int
     {
         $crCountRegistrations = new \CriteriaCompo();
         $crCountRegistrations = $this->getRegistrationsCriteria($crCountRegistrations, $start, $limit, $sort, $order);
@@ -93,13 +95,13 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Registration in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllRegistrations($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllRegistrations(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): array
     {
         $crAllRegistrations = new \CriteriaCompo();
         $crAllRegistrations = $this->getRegistrationsCriteria($crAllRegistrations, $start, $limit, $sort, $order);
@@ -108,14 +110,14 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Registration
-     * @param        $crRegistration
+     * @param \CriteriaCompo $crRegistration
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
      * @return \CriteriaCompo
      */
-    private function getRegistrationsCriteria($crRegistration, int $start, int $limit, string $sort, string $order)
+    private function getRegistrationsCriteria(\CriteriaCompo $crRegistration, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crRegistration->setStart($start);
         $crRegistration->setLimit($limit);
@@ -128,8 +130,9 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * Delete all registrations for given event
      * @param int $evId
      * @return bool
+     * @throws \Exception
      */
-    public function cleanupRegistrations(int $evId)
+    public function cleanupRegistrations(int $evId): bool
     {
         if ($evId > 0) {
             $helper = Helper::getInstance();
@@ -193,8 +196,9 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * @param string $sortBy // sort registrations by
      * @param string $orderBy // order for sorting
      * @return bool|array
+     * @throws \Exception
      */
-    public function getRegistrationDetailsByEvent(int $evId, array $questionsArr, $currentUserOnly = true, $sortBy = 'datecreated', $orderBy = 'ASC')
+    public function getRegistrationDetailsByEvent(int $evId, array $questionsArr, bool $currentUserOnly = true, string $sortBy = 'datecreated', string $orderBy = 'ASC'): bool|array
     {
         if ($evId > 0) {
             $helper  = \XoopsModules\Wgevents\Helper::getInstance();
@@ -246,7 +250,7 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
                     $registrations[$regId]['permRegistrationConfirm'] = ($permRegistrationApprove && (int)$registerValues['status'] < Constants::STATUS_APPROVED);
 
                     // get all answers for this event
-                    $answers = $answerHandler->getAnswersDetailsByRegistration($regId, $questionsArr);
+                    $answers = $answerHandler->getAnswersDetailsByRegistration((int) $regId, $questionsArr);
                     $registrations[$regId]['answers'] = $answers;
                 }
                 return $registrations;
@@ -262,15 +266,15 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * @param  $regIdNew
      * @return string
      */
-    public function getRegistrationsCompare($versionOld, $regIdNew)
+    public function getRegistrationsCompare($versionOld, $regIdNew): string
     {
         $versionNew = $this->get($regIdNew);
         $infotext = '';
         $fields = [];
-        $fields[] = ['name' => 'firstname', 'caption' => \_MA_WGEVENTS_REGISTRATION_FIRSTNAME, 'type' => 'text'];
-        $fields[] = ['name' => 'lastname', 'caption' => \_MA_WGEVENTS_REGISTRATION_LASTNAME, 'type' => 'text'];
-        $fields[] = ['name' => 'email', 'caption' => \_MA_WGEVENTS_REGISTRATION_EMAIL, 'type' => 'text'];
-        $fields[] = ['name' => 'paidamount', 'caption' => \_MA_WGEVENTS_REGISTRATION_PAIDAMOUNT, 'type' => 'float'];
+        $fields[] = ['name' => 'firstname', 'caption' => \_MD_WGEVENTS_REGISTRATION_FIRSTNAME, 'type' => 'text'];
+        $fields[] = ['name' => 'lastname', 'caption' => \_MD_WGEVENTS_REGISTRATION_LASTNAME, 'type' => 'text'];
+        $fields[] = ['name' => 'email', 'caption' => \_MD_WGEVENTS_REGISTRATION_EMAIL, 'type' => 'text'];
+        $fields[] = ['name' => 'paidamount', 'caption' => \_MD_WGEVENTS_REGISTRATION_PAIDAMOUNT, 'type' => 'float'];
         foreach ($fields as $field) {
             $valueOld = $versionOld->getVar($field['name']);
             $valueNew = $versionNew->getVar($field['name']);
@@ -278,13 +282,13 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
                 switch ($field['type']) {
                     case 'text':
                     default:
-                        $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], $valueOld, $valueNew) . PHP_EOL;
+                        $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], $valueOld, $valueNew) . PHP_EOL;
                         break;
                     case 'datetime':
-                        $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], \formatTimestamp($valueOld, 'm'), \formatTimestamp($valueNew, 'm')) . PHP_EOL;
+                        $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], \formatTimestamp($valueOld, 'm'), \formatTimestamp($valueNew, 'm')) . PHP_EOL;
                         break;
                     case 'float':
-                        $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], Utility::FloatToString($valueOld), Utility::FloatToString($valueNew)) . PHP_EOL;
+                        $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], Utility::FloatToString((float) $valueOld), Utility::FloatToString((float) $valueNew)) . PHP_EOL;
                         break;
                 }
             }
@@ -292,22 +296,22 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
         unset($fields, $field);
 
         $field = 'listwait';
-        $valueOld = $versionOld->getVar($field);
-        $valueNew = $versionNew->getVar($field);
+        $valueOld = (int) $versionOld->getVar($field);
+        $valueNew = (int) $versionNew->getVar($field);
         if ($valueOld != $valueNew) {
-            $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, \_MA_WGEVENTS_REGISTRATION_LISTWAIT, Utility::getListWaitText($valueOld), Utility::getListWaitText($valueNew)) . PHP_EOL;
+            $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, \_MD_WGEVENTS_REGISTRATION_LISTWAIT, Utility::getListWaitText($valueOld), Utility::getListWaitText($valueNew)) . PHP_EOL;
         }
         $field = 'status';
-        $valueOld = $versionOld->getVar($field);
-        $valueNew = $versionNew->getVar($field);
+        $valueOld = (int) $versionOld->getVar($field);
+        $valueNew = (int) $versionNew->getVar($field);
         if ($valueOld != $valueNew) {
-            $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, \_MA_WGEVENTS_STATUS, Utility::getStatusText($valueOld), Utility::getStatusText($valueNew)) . PHP_EOL;
+            $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, \_MD_WGEVENTS_STATUS, Utility::getStatusText($valueOld), Utility::getStatusText($valueNew)) . PHP_EOL;
         }
         $field = 'financial';
-        $valueOld = $versionOld->getVar($field);
-        $valueNew = $versionNew->getVar($field);
+        $valueOld = (int) $versionOld->getVar($field);
+        $valueNew = (int) $versionNew->getVar($field);
         if ($valueOld != $valueNew) {
-            $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, \_MA_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText($valueOld), Utility::getFinancialText($valueNew)) . PHP_EOL;
+            $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, \_MD_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText($valueOld), Utility::getFinancialText($valueNew)) . PHP_EOL;
         }
 
         return $infotext;

@@ -35,12 +35,12 @@ class Log extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -48,6 +48,8 @@ class Log extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('text', \XOBJ_DTYPE_TXTBOX);
         $this->initVar('datecreated', \XOBJ_DTYPE_INT);
@@ -68,25 +70,22 @@ class Log extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
-        $helper = \XoopsModules\Wgevents\Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
-        $isAdmin = (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) ? $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid()) : false;
+        $action = $_SERVER['REQUEST_URI'];
+
         // Title
         $title = $this->isNew() ? \_AM_WGEVENTS_ADD_LOG : \_AM_WGEVENTS_EDIT_LOG;
         // Get Theme Form
@@ -97,11 +96,11 @@ class Log extends \XoopsObject
         $form->addElement(new \XoopsFormText(\_AM_WGEVENTS_LOG_TEXT, 'text', 50, 255, $this->getVar('text')), true);
         // Form Text Date Select logDatecreated
         $logDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $logDatecreated));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $logDatecreated));
         // Form Select User logSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $logSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $logSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $logSubmitter));
         // To Save
         $form->addElement(new \XoopsFormHidden('op', 'save'));
         $form->addElement(new \XoopsFormHidden('start', $this->start));
@@ -117,7 +116,7 @@ class Log extends \XoopsObject
      * @param null $maxDepth
      * @return array
      */
-    public function getValuesLogs($keys = null, $format = null, $maxDepth = null)
+    public function getValuesLogs($keys = null, $format = null, $maxDepth = null): array
     {
         $ret = $this->getValues($keys, $format, $maxDepth);
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');

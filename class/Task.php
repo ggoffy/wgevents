@@ -41,6 +41,8 @@ class Task extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('type', \XOBJ_DTYPE_INT);
         $this->initVar('params', \XOBJ_DTYPE_TXTAREA);
@@ -65,23 +67,22 @@ class Task extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedIdTasks()
+    public function getNewInsertedIdTasks(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
      */
-    public function getFormTasks($action = false)
+    public function getFormTasks(): \XoopsThemeForm
     {
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         // Title
         $title = $this->isNew() ? \_AM_WGEVENTS_ADD_TASK : \_AM_WGEVENTS_EDIT_TASK;
         // Get Theme Form
@@ -96,17 +97,17 @@ class Task extends \XoopsObject
         $form->addElement(new \XoopsFormText(\_AM_WGEVENTS_TASK_RECIPIENT, 'recipient', 50, 255, $this->getVar('recipient')));
         // Form Text Date Select taskDatecreated
         $taskDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormDateTime(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $taskDatecreated), true);
+        $form->addElement(new \XoopsFormDateTime(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $taskDatecreated), true);
         // Form Select User taskSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $taskSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $taskSubmitter), true);
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $taskSubmitter), true);
         // Form Select Status taskStatus
-        $taskStatusSelect = new \XoopsFormSelect(\_MA_WGEVENTS_STATUS, 'status', $this->getVar('status'));
-        $taskStatusSelect->addOption(Constants::STATUS_NONE, \_MA_WGEVENTS_STATUS_NONE);
-        $taskStatusSelect->addOption(Constants::STATUS_PENDING, \_MA_WGEVENTS_STATUS_PENDING);
-        $taskStatusSelect->addOption(Constants::STATUS_PROCESSING, \_MA_WGEVENTS_STATUS_PROCESSING);
-        $taskStatusSelect->addOption(Constants::STATUS_DONE, \_MA_WGEVENTS_STATUS_DONE);
+        $taskStatusSelect = new \XoopsFormSelect(\_MD_WGEVENTS_STATUS, 'status', $this->getVar('status'));
+        $taskStatusSelect->addOption(Constants::STATUS_NONE, \_MD_WGEVENTS_STATUS_NONE);
+        $taskStatusSelect->addOption(Constants::STATUS_PENDING, \_MD_WGEVENTS_STATUS_PENDING);
+        $taskStatusSelect->addOption(Constants::STATUS_PROCESSING, \_MD_WGEVENTS_STATUS_PROCESSING);
+        $taskStatusSelect->addOption(Constants::STATUS_DONE, \_MD_WGEVENTS_STATUS_DONE);
         $form->addElement($taskStatusSelect, true);
         // Form Text Date Select taskDatedone
         $taskDatedone = $this->isNew() ? \time() : $this->getVar('datedone');
@@ -124,13 +125,13 @@ class Task extends \XoopsObject
      * @param null $maxDepth
      * @return array
      */
-    public function getValuesTasks($keys = null, $format = null, $maxDepth = null)
+    public function getValuesTasks($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
 
         $editorMaxchar = $helper->getConfig('admin_maxchar');
         $ret = $this->getValues($keys, $format, $maxDepth);
-        $ret['type_text']   = $this->getMailNotificationText($this->getVar('type'));
+        $ret['type_text']   = $this->getMailNotificationText((int)$this->getVar('type'));
         $ret['params_text'] = $this->getVar('params', 'e');
         $paramsShort        = $ret['params_text'];
         if (mb_strlen($ret['params_text']) > $editorMaxchar) {
@@ -139,56 +140,31 @@ class Task extends \XoopsObject
         $ret['params_short']     = $paramsShort;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $ret['datedone_text']    = \formatTimestamp($this->getVar('datedone'), 'm');
         return $ret;
     }
 
     /**
      * @public function to get text constants mail notification
-     * @param $const
+     * @param int $const
      * @return string
      */
-    public function getMailNotificationText($const)
+    public function getMailNotificationText(int $const): string
     {
-        switch ($const) {
-            case Constants::MAIL_REG_CONFIRM_IN:
-                $const_text = 'MAIL_REG_CONFIRM_IN';
-                break;
-            case Constants::MAIL_REG_CONFIRM_OUT:
-                $const_text = 'MAIL_REG_CONFIRM_OUT';
-                break;
-            case Constants::MAIL_REG_CONFIRM_MODIFY:
-                $const_text = 'MAIL_REG_CONFIRM_MODIFY';
-                break;
-            case Constants::MAIL_REG_NOTIFY_IN:
-                $const_text = 'MAIL_REG_NOTIFY_IN';
-                break;
-            case Constants::MAIL_REG_NOTIFY_OUT:
-                $const_text = 'MAIL_REG_NOTIFY_OUT';
-                break;
-            case Constants::MAIL_REG_NOTIFY_MODIFY:
-                $const_text = 'MAIL_REG_NOTIFY_MODIFY';
-                break;
-            case Constants::MAIL_EVENT_NOTIFY_MODIFY:
-                $const_text = 'MAIL_EVENT_NOTIFY_MODIFY';
-                break;
-            case Constants::MAIL_EVENT_NOTIFY_ALL:
-                $const_text = 'MAIL_EVENT_NOTIFY_ALL';
-                break;
-            case Constants::MAIL_REG_NOTIFY_CANCEL:
-                $const_text = 'MAIL_REG_NOTIFY_CANCEL';
-                break;
-            case Constants::MAIL_REG_CONFIRM_CANCEL:
-                $const_text = 'MAIL_REG_CONFIRM_CANCEL';
-                break;
-            case 0:
-            default:
-                $const_text = 'invalid constant text';
-                break;
-        }
-
-        return $const_text;
+        return match ($const) {
+            Constants::MAIL_REG_CONFIRM_IN => 'MAIL_REG_CONFIRM_IN',
+            Constants::MAIL_REG_CONFIRM_OUT => 'MAIL_REG_CONFIRM_OUT',
+            Constants::MAIL_REG_CONFIRM_MODIFY => 'MAIL_REG_CONFIRM_MODIFY',
+            Constants::MAIL_REG_NOTIFY_IN => 'MAIL_REG_NOTIFY_IN',
+            Constants::MAIL_REG_NOTIFY_OUT => 'MAIL_REG_NOTIFY_OUT',
+            Constants::MAIL_REG_NOTIFY_MODIFY => 'MAIL_REG_NOTIFY_MODIFY',
+            Constants::MAIL_EVENT_NOTIFY_MODIFY => 'MAIL_EVENT_NOTIFY_MODIFY',
+            Constants::MAIL_EVENT_NOTIFY_ALL => 'MAIL_EVENT_NOTIFY_ALL',
+            Constants::MAIL_REG_NOTIFY_CANCEL => 'MAIL_REG_NOTIFY_CANCEL',
+            Constants::MAIL_REG_CONFIRM_CANCEL => 'MAIL_REG_CONFIRM_CANCEL',
+            default => 'invalid constant text',
+        };
     }
 
     /**
@@ -196,7 +172,7 @@ class Task extends \XoopsObject
      *
      * @return array
      */
-    public function toArrayTasks()
+    public function toArrayTasks(): array
     {
         $ret = [];
         $vars = $this->getVars();

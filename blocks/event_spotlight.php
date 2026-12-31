@@ -31,13 +31,14 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgevents/include/common.php';
  * Function show block
  * @param  $options
  * @return array
+ * @throws Exception
  */
-function b_wgevents_event_spotlight_show($options)
+function b_wgevents_event_spotlight_show($options): array
 {
     $block       = [];
-    $typeBlock   = $options[0];
+    //$typeBlock   = $options[0];
     $limit       = $options[1];
-    $lengthTitle = $options[2];
+    //$lengthTitle = $options[2];
     $helper      = Helper::getInstance();
     $eventHandler = $helper->getHandler('Event');
     $crEvent = new \CriteriaCompo();
@@ -90,8 +91,9 @@ function b_wgevents_event_spotlight_show($options)
  * Function edit block
  * @param  $options
  * @return string
+ * @throws Exception
  */
-function b_wgevents_event_spotlight_edit($options)
+function b_wgevents_event_spotlight_edit($options): string
 {
     $helper = Helper::getInstance();
     $eventHandler = $helper->getHandler('Event');

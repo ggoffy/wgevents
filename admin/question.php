@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $queId = Request::getInt('id');
@@ -45,11 +45,11 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_question.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('question.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('question.php'));
         if ($evId > 0) {
-            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_QUESTION, 'question.php?op=new&amp;id=' . $evId);
+            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_QUESTION, 'question.php?op=new&id=' . $evId);
             $adminObject->addItemButton(\_AM_WGEVENTS_GOTO_FORMSELECT, 'question.php', 'list');
-            $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+            $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
             $crQuestion = new \CriteriaCompo();
             $crQuestion->add(new \Criteria('evid', $evId));
             $questionCount = $questionHandler->getCount($crQuestion);
@@ -94,9 +94,9 @@ switch ($op) {
     case 'new':
         $templateMain = 'wgevents_admin_question.tpl';
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('question.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('question.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_QUESTIONS, 'question.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $questionObj = $questionHandler->create();
         $questionObj->setVar('evid', $evId);
@@ -106,10 +106,10 @@ switch ($op) {
     case 'clone':
         $templateMain = 'wgevents_admin_question.tpl';
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('question.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('question.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_QUESTIONS, 'question.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_QUESTION, 'question.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $queIdSource = Request::getInt('id_source');
         // Get Form
@@ -159,7 +159,7 @@ switch ($op) {
         $questionObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($questionHandler->insert($questionObj)) {
-            \redirect_header('question.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('question.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
@@ -169,10 +169,10 @@ switch ($op) {
     case 'edit':
         $templateMain = 'wgevents_admin_question.tpl';
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('question.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('question.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_QUESTION, 'question.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_QUESTIONS, 'question.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $questionObj = $questionHandler->get($queId);
         $questionObj->start = $start;
@@ -182,15 +182,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_question.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('question.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('question.php'));
         $questionObj = $questionHandler->get($queId);
         $addEvid = $questionObj->getVar('evid');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('question.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($questionHandler->delete($questionObj)) {
-                \redirect_header('question.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('question.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
             }
@@ -198,10 +198,10 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $queId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $questionObj->getVar('evid')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $questionObj->getVar('evid')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

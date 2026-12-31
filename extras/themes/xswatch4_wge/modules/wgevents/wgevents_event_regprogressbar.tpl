@@ -20,7 +20,7 @@
                 <p class="wge-progress-text"><{$event.regpercentage}>%</p>
                 </div>
         </div>
-        <{if $event.regpercentage|default:0 >= 100 && $event.register_listwait|default:0 == 1}><p class="wge-reg-list-full"><{$smarty.const._MA_WGEVENTS_REGISTRATIONS_FULL_LISTWAIT}></p><{/if}>
+        <{if $event.regpercentage|default:0 >= 100 && $event.register_listwait|default:0 == 1}><p class="wge-reg-list-full"><{$smarty.const._MD_WGEVENTS_REGISTRATIONS_FULL_LISTWAIT}></p><{/if}>
     <{/if}>
 <{/if}>
 
@@ -47,7 +47,7 @@
             </div>
         </div>
         <div class="wge-progress center"><{$event.regcurrent}></div>
-        <{if $event.regpercentage|default:0 >= 100 && $event.register_listwait|default:0 == 1}><p class="wge-reg-list-full"><{$smarty.const._MA_WGEVENTS_REGISTRATIONS_FULL_LISTWAIT}></p><{/if}>
+        <{if $event.regpercentage|default:0 >= 100 && $event.register_listwait|default:0 == 1}><p class="wge-reg-list-full"><{$smarty.const._MD_WGEVENTS_REGISTRATIONS_FULL_LISTWAIT}></p><{/if}>
     <{/if}>
 <{/if}>
 

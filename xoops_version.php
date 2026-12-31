@@ -32,8 +32,8 @@ $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 // ------------------- Information ------------------- //
 $modversion = [
     'name'                => \_MI_WGEVENTS_NAME,
-    'version'             => '1.0.7',
-    'module_status'       => 'Stable',
+    'version'             => '1.0.8',
+    'module_status'       => 'RC1',
     'description'         => \_MI_WGEVENTS_DESC,
     'author'              => 'Goffy - Wedega',
     'author_mail'         => 'webmaster@wedega.com',
@@ -45,13 +45,13 @@ $modversion = [
     'help'                => 'page=help',
     'release_info'        => 'release_info',
     'release_file'        => \XOOPS_URL . '/modules/wgevents/docs/release_info file',
-    'release_date'        => '2025/06/07', // format: yyyy/mm/dd
+    'release_date'        => '2026/12/06', // format: yyyy/mm/dd
     'manual'              => 'link to manual file',
     'manual_file'         => \XOOPS_URL . '/modules/wgevents/docs/install.txt',
-    'min_php'             => '7.4',
-    'min_xoops'           => '2.5.11 Stable',
+    'min_php'             => '8.4',
+    'min_xoops'           => '2.7.4 Stable',
     'min_admin'           => '1.2',
-    'min_db'              => ['mysql' => '5.5', 'mysqli' => '5.5'],
+    'min_db'              => ['mysql' => '5.7.8', 'mysqli' => '5.7.8', 'mariadb' => '10.6'],
     'image'               => 'assets/images/logoModule.png',
     'dirname'             => \basename(__DIR__),
     'dirmoduleadmin'      => 'Frameworks/moduleclasses/moduleadmin',
@@ -65,7 +65,7 @@ $modversion = [
     'support_name'        => 'Support Forum',
     'module_website_url'  => 'www.xoops.org',
     'module_website_name' => 'XOOPS Project',
-    'release'             => '07.06.2025',
+    'release'             => '06.12.2026',
     'system_menu'         => 1,
     'hasAdmin'            => 1,
     'hasMain'             => 1,
@@ -511,8 +511,8 @@ $modversion['config'][] = [
 ];
 // create increment steps for file size
 require_once __DIR__ . '/include/xoops_version.inc.php';
-$iniPostMaxSize       = wgeventsReturnBytes(\ini_get('post_max_size'));
-$iniUploadMaxFileSize = wgeventsReturnBytes(\ini_get('upload_max_filesize'));
+$iniPostMaxSize       = wgeventsReturnBytes((string)\ini_get('post_max_size'));
+$iniUploadMaxFileSize = wgeventsReturnBytes((string)\ini_get('upload_max_filesize'));
 $maxSize              = min($iniPostMaxSize, $iniUploadMaxFileSize);
 if ($maxSize > 10000 * 1048576) {
     $increment = 500;

@@ -44,6 +44,8 @@ class Account extends \XoopsObject
 
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', XOBJ_DTYPE_INT);
         $this->initVar('type', XOBJ_DTYPE_INT, Constants::ACCOUNT_TYPE_VAL_PHP_MAIL);
         $this->initVar('name', XOBJ_DTYPE_TXTBOX, null, false, 100);
@@ -64,17 +66,12 @@ class Account extends \XoopsObject
     }
 
     /**
-     * @param bool $action
      *
      * @return \XoopsThemeForm
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
-        global $xoopsDB;
-
-        if (false === $action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
 
         $title = $this->isNew() ? \_AM_WGEVENTS_ACCOUNT_ADD : \_AM_WGEVENTS_ACCOUNT_EDIT;
 
@@ -90,13 +87,11 @@ class Account extends \XoopsObject
                 $dis_acc_userpass     = true;
                 $dis_acc_server_in    = true;
                 $dis_acc_server_out   = true;
-                $dis_acc_button_check = true;
                 break;
             case Constants::ACCOUNT_TYPE_VAL_PHP_SENDMAIL:
                 $dis_acc_userpass     = false;
                 $dis_acc_server_in    = true;
                 $dis_acc_server_out   = false;
-                $dis_acc_button_check = true;
                 break;
             case Constants::ACCOUNT_TYPE_VAL_POP3:
             case Constants::ACCOUNT_TYPE_VAL_SMTP:
@@ -104,7 +99,6 @@ class Account extends \XoopsObject
                 $dis_acc_userpass     = false;
                 $dis_acc_server_in    = false;
                 $dis_acc_server_out   = false;
-                $dis_acc_button_check = false;
                 break;
         }
         // Form Select $type
@@ -199,8 +193,8 @@ class Account extends \XoopsObject
         $time = $this->isNew() ? time() : $this->getVar('datecreated');
         $form->addElement(new \XoopsFormHidden('submitter', $GLOBALS['xoopsUser']->uid()));
         $form->addElement(new \XoopsFormHidden('datecreated', time()));
-        $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_SUBMITTER, $GLOBALS['xoopsUser']->uname()));
-        $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_DATECREATED, formatTimestamp($time, 's')));
+        $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_SUBMITTER, $GLOBALS['xoopsUser']->uname()));
+        $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_DATECREATED, formatTimestamp($time, 's')));
 
         // Buttons
         $buttonTray = new \XoopsFormElementTray(' ', '&nbsp;&nbsp;');
@@ -215,12 +209,12 @@ class Account extends \XoopsObject
 
     /**
      * Get Values
-     * @param null $keys
+     * @param mixed $keys
      * @param string|null $format
      * @param int|null $maxDepth
      * @return array
      */
-    public function getValuesAccount($keys = null, $format = null, $maxDepth = null)
+    public function getValuesAccount(mixed $keys = null, ?string $format = null, ?int $maxDepth = null): array
     {
         $ret = $this->getValues($keys, $format, $maxDepth);
         $acc_types = [
@@ -239,9 +233,9 @@ class Account extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }

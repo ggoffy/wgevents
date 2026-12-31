@@ -30,7 +30,7 @@ use XoopsModules\Wgevents\{
     Common\Resizer
 };
 
-include __DIR__ . '/header.php';
+include_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_image_editor.tpl';
 
 require_once \XOOPS_ROOT_PATH . '/header.php';
@@ -120,9 +120,9 @@ $GLOBALS['xoopsTpl']->assign('start', $start);
 $GLOBALS['xoopsTpl']->assign('limit', $limit);
 
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_INDEX, 'link' => 'index.php'];
 $xoBreadcrumbs[] = ['title' => $imageObj->getVar('name'), 'link' => 'event.php?op=show&amp;id=' . $imageObj->getVar('id')];
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_IMG_EDITOR];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_IMG_EDITOR];
 
 // get config for images
 $maxwidth  = $helper->getConfig('maxwidth_image');
@@ -157,16 +157,19 @@ switch ($op) {
         imagefilledrectangle($tmp, 0, 0, $maxwidth, $maxheight, $imgBg);
 
         $final = XOOPS_UPLOAD_PATH . '/wgevents/temp/' . $target;
-        \unlink($final);
+        if (\is_file($final)) {
+            \unlink($final);
+        }
         \imagejpeg($tmp, $final);
-        \imagedestroy($tmp);
 
         $imgTemp = XOOPS_UPLOAD_PATH . '/wgevents/temp/' . $uid . 'imgTemp';
 
         $imgHandler = new Resizer();
         if (4 === $type) {
             for ($i = 1; $i <= 4; $i++) {
-                \unlink($imgTemp . $i . '.jpg');
+                if (\is_file($imgTemp . $i . '.jpg')) {
+                    \unlink($imgTemp . $i . '.jpg');
+                }
                 $imgHandler->sourceFile    = $images[$i]['file'];
                 $imgHandler->endFile       = $imgTemp . $i . '.jpg';
                 $imgHandler->imageMimetype = $images[$i]['mimetype'];
@@ -183,7 +186,9 @@ switch ($op) {
                 $imgHandler->sourceFile = $imgTemp . $i . '.jpg';
                 $imgHandler->mergePos   = $i;
                 $imgHandler->mergeImage();
-                \unlink($imgTemp . $i . '.jpg');
+                if (\is_file($imgTemp . $i . '.jpg')) {
+                    \unlink($imgTemp . $i . '.jpg');
+                }
             }
         }
         if (6 === $type) {
@@ -203,7 +208,9 @@ switch ($op) {
                 $imgHandler->sourceFile = $imgTemp . $i . '.jpg';
                 $imgHandler->mergePos   = $i;
                 $imgHandler->mergeImage();
-                \unlink($imgTemp . $i . '.jpg');
+                if (\is_file($imgTemp . $i . '.jpg')) {
+                    \unlink($imgTemp . $i . '.jpg');
+                }
             }
         }
         break;
@@ -236,7 +243,7 @@ switch ($op) {
         //$imageObj->setVar($submObj, $uid); // do not change submitter of event
         // Insert Data
         if ($imageHandler->insert($imageObj)) {
-            \redirect_header($redir, 2, _MA_WGEVENTS_FORM_OK);
+            \redirect_header($redir, 2, _MD_WGEVENTS_FORM_OK);
         }
         $GLOBALS['xoopsTpl']->assign('error', $imageObj->getHtmlErrors());
         break;
@@ -250,21 +257,23 @@ switch ($op) {
         //$imageObj->setVar($submObj, $uid); // do not change submitter of event
         // Insert Data
         if ($imageHandler->insert($imageObj)) {
-            \redirect_header($redir, 2, _MA_WGEVENTS_FORM_OK);
+            \redirect_header($redir, 2, _MD_WGEVENTS_FORM_OK);
         }
         $GLOBALS['xoopsTpl']->assign('error', $imageObj->getHtmlErrors());
 
         break;
     case 'saveCrop':
         // save before created cropped image
-        \unlink($imgFinal);
+        if (\is_file($imgFinal)) {
+            \unlink($imgFinal);
+        }
         $ret = \rename($imgTemp, $imgFinal);
         // Set Vars
         $imageObj->setVar($fieldObj, $imgName);
         //$imageObj->setVar($submObj, $uid); // do not change submitter of event
         // Insert Data
         if ($imageHandler->insert($imageObj, true)) {
-            \redirect_header($redir, 2, _MA_WGEVENTS_FORM_OK);
+            \redirect_header($redir, 2, _MD_WGEVENTS_FORM_OK);
         }
         $GLOBALS['xoopsTpl']->assign('error', $imageObj->getHtmlErrors());
 
@@ -276,15 +285,16 @@ switch ($op) {
         }
         // Set Vars
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+        $xoopsUploadFiles = Request::getArray('xoops_upload_file');
+
         $fileName       = $_FILES['attachedfile']['name'];
         $imageMimetype  = $_FILES['attachedfile']['type'];
         $uploaderErrors = '';
         $uploader       = new \XoopsMediaUploader($imgPath, $mimetypes, $maxsize, null, null);
-        if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+        if ($uploader->fetchMedia($xoopsUploadFiles[0])) {
             $extension = \preg_replace('/^.+\.([^.]+)$/sU', '', $fileName);
             $imgName   .= '.' . $extension;
             $uploader->setPrefix($imgName);
-            $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
             if (!$uploader->upload()) {
                 $uploaderErrors = $uploader->getErrors();
             } else {
@@ -312,7 +322,7 @@ switch ($op) {
         }
         // Insert Data
         if ($imageHandler->insert($imageObj)) {
-            \redirect_header($redir, 2, _MA_WGEVENTS_FORM_OK);
+            \redirect_header($redir, 2, _MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $imageObj->getHtmlErrors());
@@ -336,7 +346,7 @@ switch ($op) {
         $image_path = $imgPath . $currImage;
         $width = 0;
         $height= 0;
-        if (\file_exists($image_path)) {
+        if (\file_exists($image_path) && is_file($image_path)) {
             // get size of current album image
             list($width, $height, $type, $attr) = \getimagesize($image_path);
         }
@@ -354,7 +364,7 @@ switch ($op) {
 
 $GLOBALS['xoopsTpl']->assign('panel_type', $helper->getConfig('panel_type'));
 
-include __DIR__ . '/footer.php';
+include_once __DIR__ . '/footer.php';
 
 /**
  * @public function getFormUploadImage:
@@ -363,7 +373,7 @@ include __DIR__ . '/footer.php';
  * @param $imageId
  * @return \XoopsThemeForm
  */
-function getFormUploadImage($imageOrigin, $imageId)
+function getFormUploadImage($imageOrigin, $imageId): XoopsThemeForm
 {
     $helper = \XoopsModules\Wgevents\Helper::getInstance();
     // Get Theme Form
@@ -371,19 +381,19 @@ function getFormUploadImage($imageOrigin, $imageId)
     $form = new \XoopsThemeForm('', 'formuploadimage', 'image_editor.php', 'post', true);
     $form->setExtra('enctype="multipart/form-data"');
     // upload new image
-    $imageTray1      = new \XoopsFormElementTray(\_MA_WGEVENTS_FORM_UPLOAD_IMG, '<br>');
+    $imageTray1      = new \XoopsFormElementTray(\_MD_WGEVENTS_FORM_UPLOAD_IMG, '<br>');
     $imageFileSelect = new \XoopsFormFile('', 'attachedfile', $helper->getConfig('maxsize'));
     $imageTray1->addElement($imageFileSelect);
     $form->addElement($imageTray1);
 
-    $cond = \_MA_WGEVENTS_IMG_MAXSIZE . ': ' . ($helper->getConfig('maxsize_image') / 1048576) . ' ' . \_MA_WGEVENTS_SIZE_MB . '<br>';
+    $cond = \_MD_WGEVENTS_IMG_MAXSIZE . ': ' . ($helper->getConfig('maxsize_image') / 1048576) . ' ' . \_MD_WGEVENTS_SIZE_MB . '<br>';
     //$cond .= \_MI_WGEVENTS_MAXWIDTH . ': ' . $helper->getConfig('maxwidth') . ' px<br>';
     //$cond .= \_MI_WGEVENTS_MAXHEIGHT . ': ' . $helper->getConfig('maxheight') . ' px<br>';
-    $cond .= \_MA_WGEVENTS_IMG_MIMETYPES . ': ' . \implode(', ', $helper->getConfig('mimetypes_image')) . '<br>';
-    $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_IMG_EDITOR_UPLOAD, $cond));
+    $cond .= \_MD_WGEVENTS_IMG_MIMETYPES . ': ' . \implode(', ', $helper->getConfig('mimetypes_image')) . '<br>';
+    $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_IMG_EDITOR_UPLOAD, $cond));
 
-    $imageTray3      = new \XoopsFormElementTray(\_MA_WGEVENTS_IMG_EDITOR_RESIZE, '');
-    $resizeinfo = \str_replace('%w', (string)$helper->getConfig('maxwidth_image'), \_MA_WGEVENTS_IMG_EDITOR_RESIZE_DESC);
+    $imageTray3      = new \XoopsFormElementTray(\_MD_WGEVENTS_IMG_EDITOR_RESIZE, '');
+    $resizeinfo = \str_replace('%w', (string)$helper->getConfig('maxwidth_image'), \_MD_WGEVENTS_IMG_EDITOR_RESIZE_DESC);
     $resizeinfo = \str_replace('%h', (string)$helper->getConfig('maxheight_image'), $resizeinfo);
     $imageTray3->addElement(new \XoopsFormLabel($resizeinfo, ''));
     $imageTray3->addElement(new \XoopsFormRadioYN('', 'img_resize', 1));

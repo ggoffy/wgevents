@@ -1,9 +1,9 @@
 <table class='table table-<{$table_type|default:false}>'>
     <thead>
         <tr class='head'>
-            <th><{$smarty.const._MA_WGEVENTS_EVENT_LOGO}></th>
-            <th class='center'><{$smarty.const._MA_WGEVENTS_EVENT_NAME}></th>
-            <th class='center'><{$smarty.const._MA_WGEVENTS_EVENT_DATEFROM}></th>
+            <th><{$smarty.const._MD_WGEVENTS_EVENT_LOGO}></th>
+            <th class='center'><{$smarty.const._MD_WGEVENTS_EVENT_NAME}></th>
+            <th class='center'><{$smarty.const._MD_WGEVENTS_EVENT_DATEFROM}></th>
             <th></th>
         </tr>
     </thead>
@@ -18,7 +18,7 @@
             </td>
             <td class='center'><{$event.name}></td>
             <td class='center'><{$event.datefrom_text}></td>
-            <td class='center'><a href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}></a></td>
+            <td class='center'><a href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}></a></td>
         </tr>
         <{/foreach}>
     </tbody>

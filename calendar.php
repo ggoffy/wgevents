@@ -25,7 +25,7 @@ use XoopsModules\Wgevents\ {
     SimpleCalendar
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_calendar.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -68,18 +68,18 @@ $filterToNextY =  \mktime(23, 59, 59, (int)\date('n', $filterTo), (int)\date('t'
 
 /*calendar nav bar*/
 $arrMonth = [
-    1 => \_MA_WGEVENTS_CAL_JANUARY,
-    2 => \_MA_WGEVENTS_CAL_FEBRUARY,
-    3 => \_MA_WGEVENTS_CAL_MARCH,
-    4 => \_MA_WGEVENTS_CAL_APRIL,
-    5 => \_MA_WGEVENTS_CAL_MAY,
-    6 => \_MA_WGEVENTS_CAL_JUNE,
-    7 => \_MA_WGEVENTS_CAL_JULY,
-    8 => \_MA_WGEVENTS_CAL_AUGUST,
-    9 => \_MA_WGEVENTS_CAL_SEPTEMBER,
-    10 => \_MA_WGEVENTS_CAL_OCTOBER,
-    11 => \_MA_WGEVENTS_CAL_NOVEMBER,
-    12 => \_MA_WGEVENTS_CAL_DECEMBER
+    1 => \_MD_WGEVENTS_CAL_JANUARY,
+    2 => \_MD_WGEVENTS_CAL_FEBRUARY,
+    3 => \_MD_WGEVENTS_CAL_MARCH,
+    4 => \_MD_WGEVENTS_CAL_APRIL,
+    5 => \_MD_WGEVENTS_CAL_MAY,
+    6 => \_MD_WGEVENTS_CAL_JUNE,
+    7 => \_MD_WGEVENTS_CAL_JULY,
+    8 => \_MD_WGEVENTS_CAL_AUGUST,
+    9 => \_MD_WGEVENTS_CAL_SEPTEMBER,
+    10 => \_MD_WGEVENTS_CAL_OCTOBER,
+    11 => \_MD_WGEVENTS_CAL_NOVEMBER,
+    12 => \_MD_WGEVENTS_CAL_DECEMBER
 ];
 $GLOBALS['xoopsTpl']->assign('monthNav', $arrMonth[\date('n', $filterFrom)]);
 $GLOBALS['xoopsTpl']->assign('yearNav', \date('Y', $filterFrom));
@@ -115,7 +115,7 @@ $GLOBALS['xoTheme']->addStylesheet($style, null);
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_CAL_ITEMS];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_CAL_ITEMS];
 // Paths
 $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
 $GLOBALS['xoopsTpl']->assign('wgevents_icons_url_16', \WGEVENTS_ICONS_URL . '/16/');
@@ -124,13 +124,13 @@ $GLOBALS['xoTheme']->addStylesheet(\WGEVENTS_URL . '/class/SimpleCalendar/css/Si
 $calendar = new SimpleCalendar\SimpleCalendar();
 $calendar->setStartOfWeek($helper->getConfig('cal_firstday'));
 $calendar->setWeekDayNames([
-    \_MA_WGEVENTS_CAL_MIN_SUNDAY,
-    \_MA_WGEVENTS_CAL_MIN_MONDAY,
-    \_MA_WGEVENTS_CAL_MIN_TUESDAY,
-    \_MA_WGEVENTS_CAL_MIN_WEDNESDAY,
-    \_MA_WGEVENTS_CAL_MIN_THURSDAY,
-    \_MA_WGEVENTS_CAL_MIN_FRIDAY,
-    \_MA_WGEVENTS_CAL_MIN_SATURDAY ]);
+    \_MD_WGEVENTS_CAL_MIN_SUNDAY,
+    \_MD_WGEVENTS_CAL_MIN_MONDAY,
+    \_MD_WGEVENTS_CAL_MIN_TUESDAY,
+    \_MD_WGEVENTS_CAL_MIN_WEDNESDAY,
+    \_MD_WGEVENTS_CAL_MIN_THURSDAY,
+    \_MD_WGEVENTS_CAL_MIN_FRIDAY,
+    \_MD_WGEVENTS_CAL_MIN_SATURDAY ]);
 
 $uid = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
 
@@ -179,15 +179,15 @@ if ($eventsCount > 0) {
         $linkStyle .= 'border:1px solid ' . $categories[$event['catid']]['bordercolor'] . '!important;';
         $linkStyle .= 'background-color:' . $categories[$event['catid']]['bgcolor'] . '!important;';
         $linkStyle .= $categories[$event['catid']]['othercss'];
-        $evTitle = \_MA_WGEVENTS_EVENT_NAME . ': ' . $event['name'] . PHP_EOL;
-        $evTitle .= \_MA_WGEVENTS_EVENT_DATE . ': ' . $eventHandler->getDateFromToText($event['datefrom'], $event['dateto'], $event['allday']) . PHP_EOL;
+        $evTitle = \_MD_WGEVENTS_EVENT_NAME . ': ' . $event['name'] . PHP_EOL;
+        $evTitle .= \_MD_WGEVENTS_EVENT_DATE . ': ' . $eventHandler->getDateFromToText($event['datefrom'], $event['dateto'], $event['allday']) . PHP_EOL;
         if ($event['location']) {
-            $evTitle .= \_MA_WGEVENTS_EVENT_LOCATION . ': ' .$event['location'] . PHP_EOL;
+            $evTitle .= \_MD_WGEVENTS_EVENT_LOCATION . ': ' .$event['location'] . PHP_EOL;
         }
         $eventLink = '<a href="event.php?op=show&amp;id=' . $event['id'] .'" title="' . $evTitle .'">';
         /*
         if ($event['catlogo']) {
-            $eventLink .= '<img class="wg-cal-catlogo" src="' . \WGEVENTS_UPLOAD_CATLOGOS_URL . '/' . $event['catlogo'] .'" alt="' . \_MA_WGEVENTS_CATEGORY_LOGO .'" title="' . \_MA_WGEVENTS_CATEGORY_LOGO .'">';
+            $eventLink .= '<img class="wg-cal-catlogo" src="' . \WGEVENTS_UPLOAD_CATLOGOS_URL . '/' . $event['catlogo'] .'" alt="' . \_MD_WGEVENTS_CATEGORY_LOGO .'" title="' . \_MD_WGEVENTS_CATEGORY_LOGO .'">';
         }
         */
         $eventLink .= '<span class="wg-cal-eventtext">';
@@ -207,7 +207,7 @@ if ($eventsCount > 0) {
             ];
         }
         
-        $eventLink .= '</span><i class="fa fa-edit wg-cal-icon pull-right" title="' . \_MA_WGEVENTS_CAL_EDITITEM . '"></i></a>';
+        $eventLink .= '</span><i class="fa fa-edit wg-cal-icon pull-right" title="' . \_MD_WGEVENTS_CAL_EDITITEM . '"></i></a>';
         $calendar->addDailyHtml($eventLink, $event['datefrom'], $event['dateto'], $linkStyle);
     }
     if ($useGMaps && count($eventsMap) > 0) {
@@ -230,7 +230,7 @@ $GLOBALS['xoopsTpl']->assign('events_calendar', $calendar->render());
 wgeventsMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keywords));
 unset($keywords);
 // Description
-wgeventsMetaDescription(\_MA_WGEVENTS_INDEX_DESC);
+wgeventsMetaDescription(\_MD_WGEVENTS_INDEX_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/index.php');
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

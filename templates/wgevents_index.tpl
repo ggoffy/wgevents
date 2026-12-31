@@ -29,7 +29,7 @@
             <{/if}>
         </div>
     <{else}>
-        <div class="col-12 center wge-error-msg"><{$smarty.const._MA_WGEVENTS_INDEX_THEREARENT_CATS}></div>
+        <div class="col-12 center wge-error-msg"><{$smarty.const._MD_WGEVENTS_INDEX_THEREARENT_CATS}></div>
     <{/if}>
 <{/if}>
 <!-- end display categories -->
@@ -59,12 +59,12 @@
     <{/if}>
     <{if $showBtnComing|default:false}>
         <div class="row wge-row1">
-            <span class='col-sm-12 center'><a class='btn btn-success' href='index.php?op=coming&amp;cat_id=<{$categoryCurrent}>' title='<{$smarty.const._MA_WGEVENTS_EVENTS_LISTCOMING}>'><{$smarty.const._MA_WGEVENTS_EVENTS_LISTCOMING}></a></span>
+            <span class='col-sm-12 center'><a class='btn btn-success' href='index.php?op=coming&amp;cat_id=<{$categoryCurrent}>' title='<{$smarty.const._MD_WGEVENTS_EVENTS_LISTCOMING}>'><{$smarty.const._MD_WGEVENTS_EVENTS_LISTCOMING}></a></span>
         </div>
     <{/if}>
     <{if $showBtnPast|default:false}>
         <div class="row wge-row1">
-            <span class='col-sm-12 center'><a class='btn btn-success' href='index.php?op=past&amp;cat_id=<{$categoryCurrent}>' title='<{$smarty.const._MA_WGEVENTS_EVENTS_LISTPAST}>'><{$smarty.const._MA_WGEVENTS_EVENTS_LISTPAST}></a></span>
+            <span class='col-sm-12 center'><a class='btn btn-success' href='index.php?op=past&amp;cat_id=<{$categoryCurrent}>' title='<{$smarty.const._MD_WGEVENTS_EVENTS_LISTPAST}>'><{$smarty.const._MD_WGEVENTS_EVENTS_LISTPAST}></a></span>
         </div>
     <{/if}>
     <{if $errorPerm|default:false}>
@@ -81,10 +81,10 @@
     $(document).ready(function() {
         var opts = {
             slicePoint: <{$user_maxchar|default:100}>,
-            expandText:'<{$smarty.const._MA_WGEVENTS_READMORE}>',
+            expandText:'<{$smarty.const._MD_WGEVENTS_READMORE}>',
             moreLinkClass:'btn btn-success btn-sm',
             expandSpeed: 500,
-            userCollapseText:'<{$smarty.const._MA_WGEVENTS_READLESS}>',
+            userCollapseText:'<{$smarty.const._MD_WGEVENTS_READLESS}>',
             lessLinkClass:'btn btn-success btn-sm',
             expandEffect: 'slideDown',
             collapseEffect: 'slideUp',

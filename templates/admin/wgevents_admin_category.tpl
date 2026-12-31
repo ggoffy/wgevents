@@ -22,10 +22,10 @@
                 <th class="center"><{$smarty.const._AM_WGEVENTS_CATEGORY_BGCOLOR}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_CATEGORY_OTHERCSS}></th>
                 <th class="center"><{$smarty.const._AM_WGEVENTS_CATEGORY_TYPE}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_STATUS}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
-                <th class="center width5 sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_STATUS}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
+                <th class="center width5 sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <{if $categoryCount|default:''}>

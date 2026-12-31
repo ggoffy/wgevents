@@ -39,68 +39,69 @@ class FormelementsHandler extends \XoopsPersistableObjectHandler
     /**
      * @var int
      */
-    public $type = 0;
+    public int $type = 0;
 
     /**
      * @var string
      */
-    public $caption = '';
+    public string $caption = '';
 
     /**
      * @var string
      */
-    public $desc = '';
+    public string $desc = '';
 
     /**
      * @var string
      */
-    public $name = '';
+    public string $name = '';
 
     /**
      * @var mixed
      */
-    public $value;
+    public mixed $value = null;
 
     /**
      * @var array
      */
-    public $optionsArr = [];
+    public array $optionsArr = [];
 
     /**
      * @var string
      */
-    public $optionsText = '';
+    public string $optionsText = '';
 
     /**
      * @var string
      */
-    public $placeholder = '';
+    public string $placeholder = '';
 
     /**
      * @var int
      */
-    public $size = 20;
+    public int $size = 20;
 
     /**
      * @var int
      */
-    public $maxlength = 150;
+    public int $maxlength = 150;
 
     /**
      * @var int
      */
-    public $rows = 4;
+    public int $rows = 4;
 
     /**
      * @var int
      */
-    public $cols = 30;
+    public int $cols = 30;
 
     /**
      * Constructor
      */
-    public function __construct()
+    public function __construct(\XoopsDatabase $db)
     {
+        parent::__construct($db);
     }
 
     /**
@@ -191,23 +192,23 @@ class FormelementsHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      */
-    public function getElementsCollection()
+    public function getElementsCollection(): array
     {
         $ret = [];
-        $ret[Constants::FIELD_LABEL]      = \_MA_WGEVENTS_FIELD_LABEL;
-        $ret[Constants::FIELD_TEXTBOX]    = \_MA_WGEVENTS_FIELD_TEXTBOX;
-        $ret[Constants::FIELD_TEXTAREA]   = \_MA_WGEVENTS_FIELD_TEXTAREA;
-        $ret[Constants::FIELD_TEXTEDITOR] = \_MA_WGEVENTS_FIELD_TEXTEDITOR;
-        $ret[Constants::FIELD_RADIO]      = \_MA_WGEVENTS_FIELD_RADIO;
-        $ret[Constants::FIELD_RADIOYN]    = \_MA_WGEVENTS_FIELD_RADIOYN;
-        $ret[Constants::FIELD_SELECTBOX]  = \_MA_WGEVENTS_FIELD_SELECTBOX;
-        $ret[Constants::FIELD_COMBOBOX]   = \_MA_WGEVENTS_FIELD_COMBOBOX;
-        $ret[Constants::FIELD_CHECKBOX]   = \_MA_WGEVENTS_FIELD_CHECKBOX;
-        $ret[Constants::FIELD_DATE]       = \_MA_WGEVENTS_FIELD_DATE;
-        //$ret[Constants::FIELD_DATETIME]  = \_MA_WGEVENTS_FIELD_DATETIME;
-        $ret[Constants::FIELD_NAME]       = \_MA_WGEVENTS_FIELD_NAME;
-        $ret[Constants::FIELD_EMAIL]      = \_MA_WGEVENTS_FIELD_EMAIL;
-        $ret[Constants::FIELD_COUNTRY]    = \_MA_WGEVENTS_FIELD_COUNTRY;
+        $ret[Constants::FIELD_LABEL]      = \_MD_WGEVENTS_FIELD_LABEL;
+        $ret[Constants::FIELD_TEXTBOX]    = \_MD_WGEVENTS_FIELD_TEXTBOX;
+        $ret[Constants::FIELD_TEXTAREA]   = \_MD_WGEVENTS_FIELD_TEXTAREA;
+        $ret[Constants::FIELD_TEXTEDITOR] = \_MD_WGEVENTS_FIELD_TEXTEDITOR;
+        $ret[Constants::FIELD_RADIO]      = \_MD_WGEVENTS_FIELD_RADIO;
+        $ret[Constants::FIELD_RADIOYN]    = \_MD_WGEVENTS_FIELD_RADIOYN;
+        $ret[Constants::FIELD_SELECTBOX]  = \_MD_WGEVENTS_FIELD_SELECTBOX;
+        $ret[Constants::FIELD_COMBOBOX]   = \_MD_WGEVENTS_FIELD_COMBOBOX;
+        $ret[Constants::FIELD_CHECKBOX]   = \_MD_WGEVENTS_FIELD_CHECKBOX;
+        $ret[Constants::FIELD_DATE]       = \_MD_WGEVENTS_FIELD_DATE;
+        //$ret[Constants::FIELD_DATETIME]  = \_MD_WGEVENTS_FIELD_DATETIME;
+        $ret[Constants::FIELD_NAME]       = \_MD_WGEVENTS_FIELD_NAME;
+        $ret[Constants::FIELD_EMAIL]      = \_MD_WGEVENTS_FIELD_EMAIL;
+        $ret[Constants::FIELD_COUNTRY]    = \_MD_WGEVENTS_FIELD_COUNTRY;
 
         return $ret;
     }

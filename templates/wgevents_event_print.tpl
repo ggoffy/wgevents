@@ -4,24 +4,24 @@
 <table class='table table-bordered'>
     <thead>
         <tr class='head'>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_ID}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_CATID}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_NAME}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOGO}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DESC}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DATEFROM}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DATETO}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_CONTACT}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_EMAIL}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCATION}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCGMLAT}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCGMLON}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCGMZOOM}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_FEE}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_PAYMENTINFO}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_GROUPS}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_STATUS}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_GALID}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_ID}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_CATID}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_NAME}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOGO}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DESC}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DATEFROM}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DATETO}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_CONTACT}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_EMAIL}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCATION}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCGMLAT}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCGMLON}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCGMZOOM}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_FEE}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_PAYMENTINFO}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_GROUPS}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_STATUS}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_GALID}></th>
         </tr>
     </thead>
     <tbody>

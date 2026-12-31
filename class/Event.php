@@ -41,22 +41,22 @@ class Event extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * @var int
      */
-    public $idSource = 0;
+    public int $idSource = 0;
 
     /**
      * @var string
      */
-    public $cats = '';
+    public string $cats = '';
 
     /**
      * Constructor
@@ -64,6 +64,8 @@ class Event extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('catid', \XOBJ_DTYPE_INT);
         $this->initVar('subcats', \XOBJ_DTYPE_OTHER);
@@ -120,17 +122,18 @@ class Event extends \XoopsObject
      * The new inserted $Id
      * @return int
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = Helper::getInstance();
 
@@ -139,9 +142,8 @@ class Event extends \XoopsObject
 
         $utility = new Utility();
 
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin   = false;
         $userUid   = 0;
         $userEmail = '';
@@ -158,7 +160,7 @@ class Event extends \XoopsObject
         $imgInfo = '<img class="wge-img-info" src="' . \WGEVENTS_ICONS_URL_24 . '/info.png" alt="img-info" title="%s">';
 
         // Title
-        $title = $this->isNew() ? \_MA_WGEVENTS_EVENT_ADD : \_MA_WGEVENTS_EVENT_EDIT;
+        $title = $this->isNew() ? \_MD_WGEVENTS_EVENT_ADD : \_MD_WGEVENTS_EVENT_EDIT;
         if ($this->idSource > 0) {
             $this->unsetNew();
         }
@@ -169,14 +171,14 @@ class Event extends \XoopsObject
         // Form Text identifier
         if (!$this->isNew()) {
             if ($isAdmin) {
-                $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_EVENT_IDENTIFIER, 'identifier', 50, 255, $this->getVar('identifier')));
+                $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_EVENT_IDENTIFIER, 'identifier', 50, 255, $this->getVar('identifier')));
             } else {
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_EVENT_IDENTIFIER, $this->getVar('identifier')));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_EVENT_IDENTIFIER, $this->getVar('identifier')));
                 $form->addElement(new \XoopsFormHidden('identifier', (string)$this->getVar('identifier')));
             }
         }
         // Form Table categories
-        $evCatidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENT_CATID, 'catid', $this->getVar('catid'));
+        $evCatidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENT_CATID, 'catid', $this->getVar('catid'));
         $evCatidSelect->addOptionArray($categoryHandler->getAllCatsOnline(Constants::CATEGORY_TYPE_MAIN));
         $form->addElement($evCatidSelect);
         // Form Table sub categories
@@ -184,12 +186,12 @@ class Event extends \XoopsObject
         $catsSubOnline = $categoryHandler->getAllCatsOnline(Constants::CATEGORY_TYPE_SUB);
         if (\count($catsSubOnline) > 0) {
             $evSubCats = $this->isNew() ? [] : \unserialize($this->getVar('subcats'), ['allowed_classes' => false]);
-            $evSubCatsSelect = new \XoopsFormCheckBox(\_MA_WGEVENTS_EVENT_SUBCATS, 'subcats', $evSubCats);
+            $evSubCatsSelect = new \XoopsFormCheckBox(\_MD_WGEVENTS_EVENT_SUBCATS, 'subcats', $evSubCats);
             $evSubCatsSelect->addOptionArray($catsSubOnline);
             $form->addElement($evSubCatsSelect);
         }
         // Form Text evName
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_EVENT_NAME, 'name', 50, 255, $this->getVar('name')), true);
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_EVENT_NAME, 'name', 50, 255, $this->getVar('name')), true);
         // Form Editor DhtmlTextArea evDesc
         $editorConfigs = [];
         if ($isAdmin) {
@@ -204,7 +206,7 @@ class Event extends \XoopsObject
         $editorConfigs['width'] = '100%';
         $editorConfigs['height'] = '400px';
         $editorConfigs['editor'] = $editor;
-        $form->addElement(new \XoopsFormEditor(\_MA_WGEVENTS_EVENT_DESC, 'desc', $editorConfigs));
+        $form->addElement(new \XoopsFormEditor(\_MD_WGEVENTS_EVENT_DESC, 'desc', $editorConfigs));
         // Form Image evLogo
         // Form Image evLogo: Select Uploaded Image
         $getEvLogo = $this->getVar('logo');
@@ -218,8 +220,8 @@ class Event extends \XoopsObject
             $dest = $folderUid . '/blank.gif';
             $utility::copyFile($file, $dest);
         }
-        $imageTray = new Forms\FormElementTray(\_MA_WGEVENTS_EVENT_LOGO, '<br>');
-        $imageSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENT_LOGO_UPLOADS, 'logo', $evLogo, 5);
+        $imageTray = new Forms\FormElementTray(\_MD_WGEVENTS_EVENT_LOGO, '<br>');
+        $imageSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENT_LOGO_UPLOADS, 'logo', $evLogo, 5);
         $imageArray = \XoopsLists::getImgListAsArray(\XOOPS_ROOT_PATH . $imageDirectory);
         foreach ($imageArray as $image1) {
             $imageSelect->addOption(($image1), $image1);
@@ -235,50 +237,50 @@ class Event extends \XoopsObject
         $imageTray->addElement(new \XoopsFormLabel(\_AM_WGEVENTS_FORM_UPLOAD_IMG_HEIGHT, $helper->getConfig('maxheight_image') . ' px'));
         $form->addElement($imageTray);
         // Form Tray Datefrom
-        $evDatefromTray = new Forms\FormElementTray(\_MA_WGEVENTS_EVENT_DATEFROM, '&nbsp;');
+        $evDatefromTray = new Forms\FormElementTray(\_MD_WGEVENTS_EVENT_DATEFROM, '&nbsp;');
         // Text Date Select evDatefrom
         $evDatefrom = ($this->isNew() && 0 === (int)$this->getVar('datefrom')) ? \time() : $this->getVar('datefrom');
         $evDatefromTray->addElement(new \XoopsFormDateTime('', 'datefrom', '', $evDatefrom), true);
         // Text Date Checkbox evAllday
         $evAllday = $this->isNew() ? 0 : (int)$this->getVar('allday');
         $checkAllday = new \XoopsFormCheckBox('', 'allday', $evAllday);
-        $checkAllday->addOption(1, \_MA_WGEVENTS_EVENT_ALLDAY);
+        $checkAllday->addOption(1, \_MD_WGEVENTS_EVENT_ALLDAY);
         $checkAllday->setExtra(" onclick='toggleAllday()' ");
         $evDatefromTray->addElement($checkAllday);
         $form->addElement($evDatefromTray);
         // Form Text Date Select evDateto
         $evDateto = ($this->isNew() && 0 === (int)$this->getVar('dateto')) ? \time() : $this->getVar('dateto');
-        $form->addElement(new \XoopsFormDateTime(\_MA_WGEVENTS_EVENT_DATETO, 'dateto', '', $evDateto));
+        $form->addElement(new \XoopsFormDateTime(\_MD_WGEVENTS_EVENT_DATETO, 'dateto', '', $evDateto));
         // Form Text evContact
-        $form->addElement(new \XoopsFormTextArea(\_MA_WGEVENTS_EVENT_CONTACT, 'contact', $this->getVar('contact', 'e'), 4, 30));
+        $form->addElement(new \XoopsFormTextArea(\_MD_WGEVENTS_EVENT_CONTACT, 'contact', $this->getVar('contact', 'e'), 4, 30));
         // Form Text evEmail
-        $evEmail = new \XoopsFormText(\_MA_WGEVENTS_EVENT_EMAIL, 'email', 50, 255, $this->getVar('email'));
-        $evEmail->setExtra("onfocusout='emailValidation(\"email\", \"" . \sprintf(\_MA_WGEVENTS_INVALID_EMAIL, \_MA_WGEVENTS_EVENT_EMAIL) . "\")'");
+        $evEmail = new \XoopsFormText(\_MD_WGEVENTS_EVENT_EMAIL, 'email', 50, 255, $this->getVar('email'));
+        $evEmail->setExtra("onfocusout='emailValidation(\"email\", \"" . \sprintf(\_MD_WGEVENTS_INVALID_EMAIL, \_MD_WGEVENTS_EVENT_EMAIL) . "\")'");
         $form->addElement($evEmail);
         // Form Text evUrl
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_EVENT_URL, 'url', 50, 255, $this->getVar('url')));
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_EVENT_URL, 'url', 50, 255, $this->getVar('url')));
         // Location
         // Form Editor TextArea evLocation
         $evLocation = $this->isNew() ? '' : $this->getVar('location', 'e');
-        $form->addElement(new \XoopsFormTextArea(\_MA_WGEVENTS_EVENT_LOCATION, 'location', $evLocation, 4, 50));
+        $form->addElement(new \XoopsFormTextArea(\_MD_WGEVENTS_EVENT_LOCATION, 'location', $evLocation, 4, 50));
 
         if ($helper->getConfig('use_gmaps')) {
             $gmapsTray = new Forms\FormElementTray('', '<br>');
             // Form Text evLocgmlat
             $evLocgmlat = $this->isNew() ? '0.00' : $this->getVar('locgmlat');
-            $gmapsTray->addElement(new \XoopsFormText(\_MA_WGEVENTS_EVENT_LOCGMLAT, 'locgmlat', 20, 50, $evLocgmlat));
+            $gmapsTray->addElement(new \XoopsFormText(\_MD_WGEVENTS_EVENT_LOCGMLAT, 'locgmlat', 20, 50, $evLocgmlat));
             // Form Text evLocgmlon
             $evLocgmlon = $this->isNew() ? '0.00' : $this->getVar('locgmlon');
-            $gmapsTray->addElement(new \XoopsFormText(\_MA_WGEVENTS_EVENT_LOCGMLON, 'locgmlon', 20, 50, $evLocgmlon));
+            $gmapsTray->addElement(new \XoopsFormText(\_MD_WGEVENTS_EVENT_LOCGMLON, 'locgmlon', 20, 50, $evLocgmlon));
             // Form Text evLocgmzoom
             $evLocgmzoom = $this->isNew() ? '10' : $this->getVar('locgmzoom');
-            $gmapsTray->addElement(new \XoopsFormText(\_MA_WGEVENTS_EVENT_LOCGMZOOM, 'locgmzoom', 5, 50, $evLocgmzoom));
+            $gmapsTray->addElement(new \XoopsFormText(\_MD_WGEVENTS_EVENT_LOCGMZOOM, 'locgmzoom', 5, 50, $evLocgmzoom));
             // Form label
             $locLabel = '<div class="row"><div class="col-sm-6">';
             $locLabel .= $gmapsTray->render();
             $locLabel .= '</div>';
             $locLabel .= '<div class="col-sm-6">';
-            $locLabel .= "<button id='btnGetCoords' type='button' class='btn btn-primary' data-toggle='modal' data-target='#modalCoordsPicker'>" . \_MA_WGEVENTS_EVENT_GM_GETCOORDS . '</button>';
+            $locLabel .= "<button id='btnGetCoords' type='button' class='btn btn-primary' data-toggle='modal' data-target='#modalCoordsPicker'>" . \_MD_WGEVENTS_EVENT_GM_GETCOORDS . '</button>';
             $locLabel .= '</div></div>';
             $form->addElement(new \XoopsFormLabel('', $locLabel));
         }
@@ -286,28 +288,28 @@ class Event extends \XoopsObject
         $default0 = '0' . $helper->getConfig('sep_comma') . '00';
         $evFeeArr = [];
         if ($this->isNew()) {
-            $evFeeArr = [[$default0, '', 'placeholder' => \_MA_WGEVENTS_EVENT_FEE_DESC_PH]];
+            $evFeeArr = [[$default0, '', 'placeholder' => \_MD_WGEVENTS_EVENT_FEE_DESC_PH]];
         } else {
             $evFee = \json_decode($this->getVar('fee'), true);
             foreach($evFee as $fee) {
-                $evFeeArr[] = [Utility::FloatToString((float)$fee[0]), $fee[1], 'placeholder' => \_MA_WGEVENTS_EVENT_FEE_DESC_PH];
+                $evFeeArr[] = [Utility::FloatToString((float)$fee[0]), $fee[1], 'placeholder' => \_MD_WGEVENTS_EVENT_FEE_DESC_PH];
             }
             if (0 === \count($evFeeArr)) {
-                $evFeeArr = [[$default0, '', 'placeholder' => \_MA_WGEVENTS_EVENT_FEE_DESC_PH]];
+                $evFeeArr = [[$default0, '', 'placeholder' => \_MD_WGEVENTS_EVENT_FEE_DESC_PH]];
             }
         }
-        $evFeeTray = new Forms\FormElementTray(\_MA_WGEVENTS_EVENT_FEE, '<br>');
+        $evFeeTray = new Forms\FormElementTray(\_MD_WGEVENTS_EVENT_FEE, '<br>');
         $evFeeType = $this->isNew() ? Constants::FEETYPE_DECLARED : (int)$this->getVar('fee_type');
         $evFeeTypeRadio = new \XoopsFormRadio('', 'fee_type', $evFeeType);
-        $evFeeTypeRadio->addOption(Constants::FEETYPE_DECLARED, \_MA_WGEVENTS_EVENT_FEETYPE_DECLARED);
-        $evFeeTypeRadio->addOption(Constants::FEETYPE_FREE, \_MA_WGEVENTS_EVENT_FEETYPE_FREE);
-        $evFeeTypeRadio->addOption(Constants::FEETYPE_NONDECL, \_MA_WGEVENTS_EVENT_FEETYPE_NONDECL);
+        $evFeeTypeRadio->addOption(Constants::FEETYPE_DECLARED, \_MD_WGEVENTS_EVENT_FEETYPE_DECLARED);
+        $evFeeTypeRadio->addOption(Constants::FEETYPE_FREE, \_MD_WGEVENTS_EVENT_FEETYPE_FREE);
+        $evFeeTypeRadio->addOption(Constants::FEETYPE_NONDECL, \_MD_WGEVENTS_EVENT_FEETYPE_NONDECL);
         $evFeeTypeRadio->setExtra(" onchange='toggleFeeFields()' ");
         $evFeeTray->addElement($evFeeTypeRadio);
         $evFeeGroup = new Forms\FormTextDouble('', 'fee', 0, 0, '');
         $evFeeGroup->setElements($evFeeArr);
-        $evFeeGroup->setPlaceholder1(\_MA_WGEVENTS_EVENT_FEE_VAL_PH);
-        $evFeeGroup->setPlaceholder2(\_MA_WGEVENTS_EVENT_FEE_DESC_PH);
+        $evFeeGroup->setPlaceholder1(\_MD_WGEVENTS_EVENT_FEE_VAL_PH);
+        $evFeeGroup->setPlaceholder2(\_MD_WGEVENTS_EVENT_FEE_DESC_PH);
         $evFeeGroup->setVisible(Constants::FEETYPE_DECLARED === $evFeeType);
         $evFeeTray->addElement($evFeeGroup);
         $form->addElement($evFeeTray);
@@ -320,13 +322,13 @@ class Event extends \XoopsObject
         $editorConfigs2['width'] = '100%';
         $editorConfigs2['height'] = '400px';
         $editorConfigs2['editor'] = $editor;
-        $form->addElement(new \XoopsFormEditor(\_MA_WGEVENTS_EVENT_PAYMENTINFO, 'paymentinfo', $editorConfigs2));
+        $form->addElement(new \XoopsFormEditor(\_MD_WGEVENTS_EVENT_PAYMENTINFO, 'paymentinfo', $editorConfigs2));
 
         // Start block registration options
         $evRegister_use = $this->isNew() ? 0 : $this->getVar('register_use');
         if ($helper->getConfig('use_register')) {
             // Form Radio Yes/No evRegister_use
-            $evRegisterUseRadio = new \XoopsFormRadioYN(\_MA_WGEVENTS_EVENT_REGISTER_USE, 'register_use', $evRegister_use);
+            $evRegisterUseRadio = new \XoopsFormRadioYN(\_MD_WGEVENTS_EVENT_REGISTER_USE, 'register_use', $evRegister_use);
             $evRegisterUseRadio->setExtra(" onclick='toggleRegistrationOpts()' ");
             $form->addElement($evRegisterUseRadio);
             $evReservUseTray = new \XoopsFormElementTray('', '<br>'); //double element tray is necessary for proper toggle
@@ -337,43 +339,43 @@ class Event extends \XoopsObject
             }
             // Form Text Date Select evRegisterfrom
             $evRegisterfrom = $this->isNew() ? \time() : $this->getVar('register_from');
-            $evRegisterOptsTray->addElement(new \XoopsFormDateTime(\_MA_WGEVENTS_EVENT_REGISTER_FROM, 'register_from', '', $evRegisterfrom));
+            $evRegisterOptsTray->addElement(new \XoopsFormDateTime(\_MD_WGEVENTS_EVENT_REGISTER_FROM, 'register_from', '', $evRegisterfrom));
             // Form Text Date Select evRegisterto
             $evRegisterto = $this->isNew() ? \time() : $this->getVar('register_to');
-            $evRegisterOptsTray->addElement(new \XoopsFormDateTime(\_MA_WGEVENTS_EVENT_REGISTER_TO, 'register_to', '', $evRegisterto));
+            $evRegisterOptsTray->addElement(new \XoopsFormDateTime(\_MD_WGEVENTS_EVENT_REGISTER_TO, 'register_to', '', $evRegisterto));
             // Form Text evRegisterMax
             $evRegisterMax = $this->isNew() ? 0 : $this->getVar('register_max');
-            $captionRegisterMax = \_MA_WGEVENTS_EVENT_REGISTER_MAX . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_MAX_DESC);
+            $captionRegisterMax = \_MD_WGEVENTS_EVENT_REGISTER_MAX . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_MAX_DESC);
             $evRegisterOptsTray->addElement(new \XoopsFormText($captionRegisterMax, 'register_max', 5, 50, $evRegisterMax));
             // Form Radio Yes/No evRegisterListwait
             $evRegisterListwait = $this->isNew() ? 0 : $this->getVar('register_listwait');
-            $captionRegisterListwait = \_MA_WGEVENTS_EVENT_REGISTER_LISTWAIT . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_LISTWAIT_DESC);
+            $captionRegisterListwait = \_MD_WGEVENTS_EVENT_REGISTER_LISTWAIT . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_LISTWAIT_DESC);
             $evRegisterOptsTray->addElement(new \XoopsFormRadioYN($captionRegisterListwait, 'register_listwait', $evRegisterListwait));
             // Form Select User evRegisterAutoaccept
             $evRegisterAutoaccept = $this->isNew() ? 0 : $this->getVar('register_autoaccept');
-            $captionRegisterAutoaccept = \_MA_WGEVENTS_EVENT_REGISTER_AUTOACCEPT . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_AUTOACCEPT_DESC);
+            $captionRegisterAutoaccept = \_MD_WGEVENTS_EVENT_REGISTER_AUTOACCEPT . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_AUTOACCEPT_DESC);
             $evRegisterOptsTray->addElement(new \XoopsFormRadioYN($captionRegisterAutoaccept, 'register_autoaccept', $evRegisterAutoaccept));
             // Form Editor TextArea evRegisterNotify
             $evRegisterNotify = $this->isNew() ? $userEmail : $this->getVar('register_notify', 'e');
-            $captionRegisterNotify = \_MA_WGEVENTS_EVENT_REGISTER_NOTIFY . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_NOTIFY_DESC);
+            $captionRegisterNotify = \_MD_WGEVENTS_EVENT_REGISTER_NOTIFY . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_NOTIFY_DESC);
             $evRegisterOptsTray->addElement(new \XoopsFormTextArea($captionRegisterNotify, 'register_notify', $evRegisterNotify, 4, 30));
             // Form Text evRegisterSendermail
             $evRegisterSendermailText = $this->isNew() ? $userEmail : $this->getVar('register_sendermail');
-            $captionRegisterSendermail = \_MA_WGEVENTS_EVENT_REGISTER_SENDERMAIL . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_SENDERMAIL_DESC);
+            $captionRegisterSendermail = \_MD_WGEVENTS_EVENT_REGISTER_SENDERMAIL . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_SENDERMAIL_DESC);
             $evRegisterSendermail = new \XoopsFormText($captionRegisterSendermail, 'register_sendermail', 35, 255, $evRegisterSendermailText);
-            $evRegisterSendermail->setExtra("onfocusout='emailValidation(\"register_sendermail\", \"" . \sprintf(\_MA_WGEVENTS_INVALID_EMAIL, \_MA_WGEVENTS_EVENT_REGISTER_SENDERMAIL) . "\")'");
+            $evRegisterSendermail->setExtra("onfocusout='emailValidation(\"register_sendermail\", \"" . \sprintf(\_MD_WGEVENTS_INVALID_EMAIL, \_MD_WGEVENTS_EVENT_REGISTER_SENDERMAIL) . "\")'");
             $evRegisterOptsTray->addElement($evRegisterSendermail);
             // Form Text evRegisterSendername
             $evRegisterSendername = $this->isNew() ? $userName : $this->getVar('register_sendername');
-            $captionRegisterSendername = \_MA_WGEVENTS_EVENT_REGISTER_SENDERNAME . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_SENDERNAME_DESC);
+            $captionRegisterSendername = \_MD_WGEVENTS_EVENT_REGISTER_SENDERNAME . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_SENDERNAME_DESC);
             $evRegisterOptsTray->addElement(new \XoopsFormText($captionRegisterSendername, 'register_sendername', 35, 255, $evRegisterSendername));
             // Form Editor TextArea evRegisterSignature
             $evRegisterSignature = $this->isNew() ? '' : $this->getVar('register_signature', 'e');
-            $captionRegisterSignature = \_MA_WGEVENTS_EVENT_REGISTER_SIGNATURE . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_SIGNATURE_DESC);
+            $captionRegisterSignature = \_MD_WGEVENTS_EVENT_REGISTER_SIGNATURE . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_SIGNATURE_DESC);
             $evRegisterOptsTray->addElement(new \XoopsFormTextArea($captionRegisterSignature, 'register_signature', $evRegisterSignature, 4, 30));
             // Form Radio Yes/No evRegisterListwait
             $evRegisterForceverif = $this->isNew() ? 1 : $this->getVar('register_forceverif');
-            $captionRegisterForceverif = \_MA_WGEVENTS_EVENT_REGISTER_FORCEVERIF . \sprintf($imgInfo, \_MA_WGEVENTS_EVENT_REGISTER_FORCEVERIF_DESC);
+            $captionRegisterForceverif = \_MD_WGEVENTS_EVENT_REGISTER_FORCEVERIF . \sprintf($imgInfo, \_MD_WGEVENTS_EVENT_REGISTER_FORCEVERIF_DESC);
             $evRegisterOptsTray->addElement(new \XoopsFormRadioYN($captionRegisterForceverif, 'register_forceverif', $evRegisterForceverif));
 
             $evReservUseTray->addElement($evRegisterOptsTray);
@@ -384,8 +386,8 @@ class Event extends \XoopsObject
         if ($helper->getConfig('use_urlregistration')) {
             // Form Text urlRegistration
             $evUrlregistration = $this->getVar('url_registration');
-            $evUrlregText = new Forms\FormText(\_MA_WGEVENTS_EVENT_URL_REGISTRATION, 'url_registration', 50, 255, $evUrlregistration);
-            $evUrlregText->setPlaceholder(\_MA_WGEVENTS_EVENT_URL_REGISTRATION_PH);
+            $evUrlregText = new Forms\FormText(\_MD_WGEVENTS_EVENT_URL_REGISTRATION, 'url_registration', 50, 255, $evUrlregistration);
+            $evUrlregText->setPlaceholder(\_MD_WGEVENTS_EVENT_URL_REGISTRATION_PH);
             if ($evRegister_use) {
                 $evUrlregText->setExtra('disabled');
             }
@@ -395,7 +397,7 @@ class Event extends \XoopsObject
         if ($helper->getConfig('use_wggallery') && \class_exists('WggalleryCorePreload')) {
             $helperGallery = \XoopsModules\Wggallery\Helper::getInstance();
             $albumsHandler = $helperGallery->getHandler('Albums');
-            $evGalidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENT_GALID, 'galid', $this->getVar('galid'));
+            $evGalidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENT_GALID, 'galid', $this->getVar('galid'));
             $evGalidSelect->addOption(0, ' ');
             $evGalidSelect->addOptionArray($albumsHandler->getList());
             $form->addElement($evGalidSelect);
@@ -407,8 +409,8 @@ class Event extends \XoopsObject
             } else {
                 $groups = \explode('|', $this->getVar('groups'));
             }
-            $evGroupsSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENT_GROUPS, 'groups', $groups, 5, true);
-            $evGroupsSelect->addOption('00000', \_MA_WGEVENTS_EVENT_GROUPS_ALL);
+            $evGroupsSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENT_GROUPS, 'groups', $groups, 5, true);
+            $evGroupsSelect->addOption('00000', \_MD_WGEVENTS_EVENT_GROUPS_ALL);
             // Get groups
             $memberHandler = \xoops_getHandler('member');
             $xoopsGroups = $memberHandler->getGroupList();
@@ -434,38 +436,38 @@ class Event extends \XoopsObject
         $evDatecreated = $this->isNew() ? \time() : (int)$this->getVar('datecreated');
         $evSubmitter = $this->isNew() ? $userUid : (int)$this->getVar('submitter');
         if ($isAdmin) {
-            $evStatusSelect = new \XoopsFormSelect(\_MA_WGEVENTS_STATUS, 'status', $evStatus);
-            $evStatusSelect->addOption(Constants::STATUS_NONE, \_MA_WGEVENTS_STATUS_NONE);
-            $evStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MA_WGEVENTS_STATUS_OFFLINE);
-            $evStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_MA_WGEVENTS_STATUS_SUBMITTED);
-            $evStatusSelect->addOption(Constants::STATUS_APPROVED, \_MA_WGEVENTS_STATUS_APPROVED);
-            $evStatusSelect->addOption(Constants::STATUS_LOCKED, \_MA_WGEVENTS_STATUS_LOCKED);
-            $evStatusSelect->addOption(Constants::STATUS_CANCELED, \_MA_WGEVENTS_STATUS_CANCELED);
+            $evStatusSelect = new \XoopsFormSelect(\_MD_WGEVENTS_STATUS, 'status', $evStatus);
+            $evStatusSelect->addOption(Constants::STATUS_NONE, \_MD_WGEVENTS_STATUS_NONE);
+            $evStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MD_WGEVENTS_STATUS_OFFLINE);
+            $evStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_MD_WGEVENTS_STATUS_SUBMITTED);
+            $evStatusSelect->addOption(Constants::STATUS_APPROVED, \_MD_WGEVENTS_STATUS_APPROVED);
+            $evStatusSelect->addOption(Constants::STATUS_LOCKED, \_MD_WGEVENTS_STATUS_LOCKED);
+            $evStatusSelect->addOption(Constants::STATUS_CANCELED, \_MD_WGEVENTS_STATUS_CANCELED);
             $form->addElement($evStatusSelect, true);
-            $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $evDatecreated));
-            $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $evSubmitter));
+            $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $evDatecreated));
+            $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $evSubmitter));
         } else {
             $form->addElement(new \XoopsFormHidden('status', $evStatus));
             $form->addElement(new \XoopsFormHidden('datecreated_int', $evDatecreated));
             $form->addElement(new \XoopsFormHidden('submitter', $evSubmitter));
             if (!$this->isNew() && $permEventsApprove) {
-                $evStatusSelect = new \XoopsFormSelect(\_MA_WGEVENTS_STATUS, 'status', $evStatus);
-                $evStatusSelect->addOption(Constants::STATUS_NONE, \_MA_WGEVENTS_STATUS_NONE);
-                $evStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MA_WGEVENTS_STATUS_OFFLINE);
-                $evStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_MA_WGEVENTS_STATUS_SUBMITTED);
-                $evStatusSelect->addOption(Constants::STATUS_APPROVED, \_MA_WGEVENTS_STATUS_APPROVED);
+                $evStatusSelect = new \XoopsFormSelect(\_MD_WGEVENTS_STATUS, 'status', $evStatus);
+                $evStatusSelect->addOption(Constants::STATUS_NONE, \_MD_WGEVENTS_STATUS_NONE);
+                $evStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MD_WGEVENTS_STATUS_OFFLINE);
+                $evStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_MD_WGEVENTS_STATUS_SUBMITTED);
+                $evStatusSelect->addOption(Constants::STATUS_APPROVED, \_MD_WGEVENTS_STATUS_APPROVED);
                 $form->addElement($evStatusSelect, true);
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_DATECREATED, \formatTimestamp($evDatecreated, 's')));
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_SUBMITTER, \XoopsUser::getUnameFromId($evSubmitter)));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_DATECREATED, \formatTimestamp($evDatecreated, 's')));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_SUBMITTER, \XoopsUser::getUnameFromId($evSubmitter)));
             }
         }
         if ($this->idSource > 0 && $helper->getConfig('use_register')) {
-            $form->addElement(new \XoopsFormRadioYN(\_MA_WGEVENTS_EVENT_CLONE_QUESTION, 'clone_question', 1));
+            $form->addElement(new \XoopsFormRadioYN(\_MD_WGEVENTS_EVENT_CLONE_QUESTION, 'clone_question', 1));
             $form->addElement(new \XoopsFormHidden('id_source', $this->idSource));
         }
         if (!$this->isNew() && 0 === $this->idSource) {
-            $informModif = new \XoopsFormRadioYN(\_MA_WGEVENTS_EVENT_INFORM_MODIF, 'informModif', 0);
-            $informModif->setDescription(\_MA_WGEVENTS_EVENT_INFORM_MODIF_DESC);
+            $informModif = new \XoopsFormRadioYN(\_MD_WGEVENTS_EVENT_INFORM_MODIF, 'informModif', 0);
+            $informModif->setDescription(\_MD_WGEVENTS_EVENT_INFORM_MODIF_DESC);
             $form->addElement($informModif);
         }
         // To Save
@@ -484,11 +486,11 @@ class Event extends \XoopsObject
         $buttonReset->setClass('btn-warning');
         $buttonTray->addElement($buttonReset);
 
-        $buttonSubmit = new Forms\FormButton('', '_submit', \_MA_WGEVENTS_SAVE, 'submit');
+        $buttonSubmit = new Forms\FormButton('', '_submit', \_MD_WGEVENTS_SAVE, 'submit');
         $buttonSubmit->setClass('btn-primary');
         $buttonTray->addElement($buttonSubmit);
 
-        $buttonNext = new Forms\FormButton('', 'continue_questions', \_MA_WGEVENTS_CONTINUE_QUESTIONY, 'submit');
+        $buttonNext = new Forms\FormButton('', 'continue_questions', \_MD_WGEVENTS_CONTINUE_QUESTIONY, 'submit');
         $buttonNext->setClass('btn-primary');
         if (!$evRegister_use) {
             $buttonNext->setHidden();
@@ -504,28 +506,29 @@ class Event extends \XoopsObject
      * @param string $mailFrom
      * @param string $mailSubject
      * @param string $mailBody
-     * @param int    $mailCopy
-     * @param bool   $action
+     * @param int $mailCopy
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getFormContactAll($mailFrom, $mailSubject, $mailBody = '', $mailCopy = 1, $action = false)
+    public function getFormContactAll(string $mailFrom, string $mailSubject, string $mailBody = '', int $mailCopy = 1): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         $registrationHandler = $helper->getHandler('Registration');
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
-        $form = new \XoopsThemeForm(\_MA_WGEVENTS_CONTACT_ALL, 'formContactAll', $action, 'post', true);
+        $form = new \XoopsThemeForm(\_MD_WGEVENTS_CONTACT_ALL, 'formContactAll', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
         // Form Text mailFrom
-        $emailTray = new Forms\FormElementTray(\_MA_WGEVENTS_CONTACT_MAILFROM, '<br>');
+        $emailTray = new Forms\FormElementTray(\_MD_WGEVENTS_CONTACT_MAILFROM, '<br>');
         $email = new Forms\FormText('', 'mail_from', 50, 255, $mailFrom);
-        $email->setPlaceholder(\_MA_WGEVENTS_REGISTRATION_EMAIL_PLACEHOLDER);
+        $email->setPlaceholder(\_MD_WGEVENTS_REGISTRATION_EMAIL_PLACEHOLDER);
         $emailTray->addElement($email, true);
         // Form select mailCopy
-        $emailRadio = new \XoopsFormRadioYN(\_MA_WGEVENTS_CONTACT_MAILCOPY, 'mail_copy', $mailCopy);
+        $emailRadio = new \XoopsFormRadioYN(\_MD_WGEVENTS_CONTACT_MAILCOPY, 'mail_copy', $mailCopy);
         $emailTray->addElement($emailRadio);
         $form->addElement($emailTray);
         // Form Editor TextArea mailTo
@@ -543,12 +546,12 @@ class Event extends \XoopsObject
         foreach ($mailToArr as $mail) {
             $mailTo .= $mail . PHP_EOL;
         }
-        $mailToTextarea = new \XoopsFormTextArea(\_MA_WGEVENTS_CONTACT_MAILTO, 'mail_to', $mailTo, 5, 47);
+        $mailToTextarea = new \XoopsFormTextArea(\_MD_WGEVENTS_CONTACT_MAILTO, 'mail_to', $mailTo, 5, 47);
         $mailToTextarea->setExtra(" disabled='disabled'");
         $form->addElement($mailToTextarea);
         // From Text Subject
-        $subject = \sprintf(\_MA_WGEVENTS_CONTACT_ALL_MAILSUBJECT_TEXT, $mailSubject);
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_CONTACT_MAILSUBJECT, 'mail_subject', 50, 255, $subject), true);
+        $subject = \sprintf(\_MD_WGEVENTS_CONTACT_ALL_MAILSUBJECT_TEXT, $mailSubject);
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_CONTACT_MAILSUBJECT, 'mail_subject', 50, 255, $subject), true);
         // Form Editor DhtmlTextArea mailBody
         $editorConfigs = [];
         $editor = $helper->getConfig('editor_user');
@@ -559,12 +562,12 @@ class Event extends \XoopsObject
         $editorConfigs['width'] = '100%';
         $editorConfigs['height'] = '400px';
         $editorConfigs['editor'] = $editor;
-        $form->addElement(new \XoopsFormEditor(\_MA_WGEVENTS_CONTACT_MAILBODY, 'mail_body', $editorConfigs));
+        $form->addElement(new \XoopsFormEditor(\_MD_WGEVENTS_CONTACT_MAILBODY, 'mail_body', $editorConfigs));
         // To Save
         $form->addElement(new \XoopsFormHidden('evid', $this->getVar('id')));
         $form->addElement(new \XoopsFormHidden('op', 'exec_contactall'));
-        $form->addElement(new \XoopsFormButtonTray('', \_MA_WGEVENTS_SEND_ALL, 'submit', '', false));
-        $form->addElement(new \XoopsFormButton(\_MA_WGEVENTS_CONTACT_ALL_TEST, 'exec_contactall_test', \sprintf(\_MA_WGEVENTS_CONTACT_ALL_TEST_BTN , $mailFrom), 'submit'));
+        $form->addElement(new \XoopsFormButtonTray('', \_MD_WGEVENTS_SEND_ALL, 'submit', '', false));
+        $form->addElement(new \XoopsFormButton(\_MD_WGEVENTS_CONTACT_ALL_TEST, 'exec_contactall_test', \sprintf(\_MD_WGEVENTS_CONTACT_ALL_TEST_BTN , $mailFrom), 'submit'));
         return $form;
     }
 
@@ -574,8 +577,9 @@ class Event extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesEvents($keys = null, $format = null, $maxDepth = null)
+    public function getValuesEvents($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $utility = new \XoopsModules\Wgevents\Utility();
@@ -625,13 +629,13 @@ class Event extends \XoopsObject
         if ($evAllday > 0) {
             $datefrom_text = \formatTimestamp($this->getVar('datefrom'), 's');
             $dateto_text   = \formatTimestamp($this->getVar('dateto'), 's');
-            $ret['datefrom_text'] = $datefrom_text . ' ' . \_MA_WGEVENTS_EVENT_ALLDAY;
+            $ret['datefrom_text'] = $datefrom_text . ' ' . \_MD_WGEVENTS_EVENT_ALLDAY;
             if ($datefrom_text === $dateto_text) {
                 //single allday
                 $ret['allday_single'] = 1;
                 $ret['dateto_text']   = ' ';
             } else {
-                $ret['dateto_text']   = $dateto_text . ' ' . \_MA_WGEVENTS_EVENT_ALLDAY;
+                $ret['dateto_text']   = $dateto_text . ' ' . \_MD_WGEVENTS_EVENT_ALLDAY;
             }
         } else {
             $ret['datefrom_text']    = \formatTimestamp($this->getVar('datefrom'), 'm');
@@ -658,7 +662,7 @@ class Event extends \XoopsObject
         switch ($evFeeType) {
             case Constants::FEETYPE_DECLARED:
             default:
-                $feetypeText = \_MA_WGEVENTS_EVENT_FEETYPE_DECLARED;
+                $feetypeText = \_MD_WGEVENTS_EVENT_FEETYPE_DECLARED;
                 $evFee = \json_decode($this->getVar('fee'), true);
                 foreach($evFee as $fee) {
                     $evFeeText .= Utility::FloatToString((float)$fee[0]) . ' ' . $fee[1] . '<br>';
@@ -666,12 +670,12 @@ class Event extends \XoopsObject
                 $evFeeShow = true;
                 break;
             case Constants::FEETYPE_FREE:
-                $feetypeText = \_MA_WGEVENTS_EVENT_FEETYPE_FREE;
-                $evFeeText   = \_MA_WGEVENTS_EVENT_FEETYPE_FREE;
+                $feetypeText = \_MD_WGEVENTS_EVENT_FEETYPE_FREE;
+                $evFeeText   = \_MD_WGEVENTS_EVENT_FEETYPE_FREE;
                 $evFeeShow   = true;
                 break;
             case Constants::FEETYPE_NONDECL:
-                $feetypeText = \_MA_WGEVENTS_EVENT_FEETYPE_NONDECL;
+                $feetypeText = \_MD_WGEVENTS_EVENT_FEETYPE_NONDECL;
                 break;
         }
         $ret['feetype_text']          = $feetypeText;
@@ -692,7 +696,7 @@ class Event extends \XoopsObject
             $ret['register_to_dayname']   = $this->getDayname($eventDayname, \formatTimestamp($this->getVar('register_to'), 'w'));
         }
         $regMax = $this->getVar('register_max');
-        $ret['register_max_text']        = $regMax > 0 ? $this->getVar('register_max') : \_MA_WGEVENTS_EVENT_REGISTER_MAX_UNLIMITED;
+        $ret['register_max_text']        = $regMax > 0 ? $this->getVar('register_max') : \_MD_WGEVENTS_EVENT_REGISTER_MAX_UNLIMITED;
         $ret['register_listwait_text']   = (int)$this->getVar('register_listwait') > 0 ? \_YES : \_NO;
         $ret['register_autoaccept_text'] = (int)$this->getVar('register_autoaccept') > 0 ? \_YES : \_NO;
         $evRegisterNotify                = $this->getVar('register_notify', 'e');
@@ -720,7 +724,7 @@ class Event extends \XoopsObject
         $evGroups                        = $this->getVar('groups', 'e');
         $groups_text                     = '';
         if (0 === (int)$evGroups) {
-            $groups_text = \_MA_WGEVENTS_EVENT_GROUPS_ALL;
+            $groups_text = \_MD_WGEVENTS_EVENT_GROUPS_ALL;
         } else {
             // Get groups
             $groups_text .= '<ul>';
@@ -733,7 +737,7 @@ class Event extends \XoopsObject
             $groups_text .= '</ul>';
         }
         $ret['groups_text']      = $groups_text;
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 's');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));
         return $ret;
@@ -744,26 +748,27 @@ class Event extends \XoopsObject
      * @param $day          (= weekday of date)
      * @return string
      */
-    private function getDayname ($eventDayname, $day) {
+    private function getDayname ($eventDayname, $day): string
+    {
         switch ($eventDayname) {
             case 0:
             default:
                 $ret = '';
                 break;
             case Constants::DAYNAME_SHORT:
-                $daynames_short = [\_MA_WGEVENTS_CAL_MIN_SUNDAY, \_MA_WGEVENTS_CAL_MIN_MONDAY, \_MA_WGEVENTS_CAL_MIN_TUESDAY, \_MA_WGEVENTS_CAL_MIN_WEDNESDAY, \_MA_WGEVENTS_CAL_MIN_THURSDAY, \_MA_WGEVENTS_CAL_MIN_FRIDAY, \_MA_WGEVENTS_CAL_MIN_SATURDAY];
+                $daynames_short = [\_MD_WGEVENTS_CAL_MIN_SUNDAY, \_MD_WGEVENTS_CAL_MIN_MONDAY, \_MD_WGEVENTS_CAL_MIN_TUESDAY, \_MD_WGEVENTS_CAL_MIN_WEDNESDAY, \_MD_WGEVENTS_CAL_MIN_THURSDAY, \_MD_WGEVENTS_CAL_MIN_FRIDAY, \_MD_WGEVENTS_CAL_MIN_SATURDAY];
                 $ret = $daynames_short[$day] . ' ';
                 break;
             case Constants::DAYNAME_SHORTDOT:
-                $daynames_short = [\_MA_WGEVENTS_CAL_MIN_SUNDAY, \_MA_WGEVENTS_CAL_MIN_MONDAY, \_MA_WGEVENTS_CAL_MIN_TUESDAY, \_MA_WGEVENTS_CAL_MIN_WEDNESDAY, \_MA_WGEVENTS_CAL_MIN_THURSDAY, \_MA_WGEVENTS_CAL_MIN_FRIDAY, \_MA_WGEVENTS_CAL_MIN_SATURDAY];
+                $daynames_short = [\_MD_WGEVENTS_CAL_MIN_SUNDAY, \_MD_WGEVENTS_CAL_MIN_MONDAY, \_MD_WGEVENTS_CAL_MIN_TUESDAY, \_MD_WGEVENTS_CAL_MIN_WEDNESDAY, \_MD_WGEVENTS_CAL_MIN_THURSDAY, \_MD_WGEVENTS_CAL_MIN_FRIDAY, \_MD_WGEVENTS_CAL_MIN_SATURDAY];
                 $ret = $daynames_short[$day] . '. ';
                 break;
             case Constants::DAYNAME_SHORTCOMMA:
-                $daynames_short = [\_MA_WGEVENTS_CAL_MIN_SUNDAY, \_MA_WGEVENTS_CAL_MIN_MONDAY, \_MA_WGEVENTS_CAL_MIN_TUESDAY, \_MA_WGEVENTS_CAL_MIN_WEDNESDAY, \_MA_WGEVENTS_CAL_MIN_THURSDAY, \_MA_WGEVENTS_CAL_MIN_FRIDAY, \_MA_WGEVENTS_CAL_MIN_SATURDAY];
+                $daynames_short = [\_MD_WGEVENTS_CAL_MIN_SUNDAY, \_MD_WGEVENTS_CAL_MIN_MONDAY, \_MD_WGEVENTS_CAL_MIN_TUESDAY, \_MD_WGEVENTS_CAL_MIN_WEDNESDAY, \_MD_WGEVENTS_CAL_MIN_THURSDAY, \_MD_WGEVENTS_CAL_MIN_FRIDAY, \_MD_WGEVENTS_CAL_MIN_SATURDAY];
                 $ret = $daynames_short[$day] . ', ';
                 break;
             case Constants::DAYNAME_LONG:
-                $daynames_long = [\_MA_WGEVENTS_CAL_SUNDAY, \_MA_WGEVENTS_CAL_MONDAY, \_MA_WGEVENTS_CAL_TUESDAY, \_MA_WGEVENTS_CAL_WEDNESDAY, \_MA_WGEVENTS_CAL_THURSDAY, \_MA_WGEVENTS_CAL_FRIDAY, \_MA_WGEVENTS_CAL_SATURDAY];
+                $daynames_long = [\_MD_WGEVENTS_CAL_SUNDAY, \_MD_WGEVENTS_CAL_MONDAY, \_MD_WGEVENTS_CAL_TUESDAY, \_MD_WGEVENTS_CAL_WEDNESDAY, \_MD_WGEVENTS_CAL_THURSDAY, \_MD_WGEVENTS_CAL_FRIDAY, \_MD_WGEVENTS_CAL_SATURDAY];
                 $ret = $daynames_long[$day] . ' ';
                 break;
         }

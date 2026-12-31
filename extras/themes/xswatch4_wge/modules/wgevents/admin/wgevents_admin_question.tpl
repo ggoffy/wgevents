@@ -9,9 +9,9 @@
     <table id="sortTable" class="tablesorter-<{$tablesorter_theme}>" cellspacing="1" cellpadding="0"  width="100%">
         <thead>
         <tr class='head'>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_NAME}></th>
-            <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTIONS_CURR}></th>
-            <th class="center sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_NAME}></th>
+            <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTIONS_CURR}></th>
+            <th class="center sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
         </tr>
         </thead>
         <tbody>
@@ -21,7 +21,7 @@
                 <td class='center'><{$event.questions}></td>
                 <td class="center ">
                     <{if $event.questions|default:0 > 0}>
-                        <a href="question.php?op=list&amp;evid=<{$event.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>" title="<{$smarty.const._MA_WGEVENTS_DETAILS}>"><img src="<{xoModuleIcons16 'view.png'}>" alt="<{$smarty.const._MA_WGEVENTS_DETAILS}> events" ></a>
+                        <a href="question.php?op=list&amp;evid=<{$event.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>" title="<{$smarty.const._MD_WGEVENTS_DETAILS}>"><img src="<{xoModuleIcons16 'view.png'}>" alt="<{$smarty.const._MD_WGEVENTS_DETAILS}> events" ></a>
                     <{/if}>
                 </td>
             </tr>
@@ -38,19 +38,19 @@
     <table id="sortTable" class="tablesorter-<{$tablesorter_theme}>" cellspacing="1" cellpadding="0"  width="100%">
         <thead>
             <tr class='head'>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_EVID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_TYPE}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_CAPTION}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_DESC}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_VALUE}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_PLACEHOLDER}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_REQUIRED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_QUESTION_PRINT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_WEIGHT}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_DATECREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_SUBMITTER}></th>
-                <th class="center width5 sorter-false filter-false"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_EVID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_TYPE}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_CAPTION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_DESC}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_VALUE}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_PLACEHOLDER}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_REQUIRED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_QUESTION_PRINT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_WEIGHT}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_DATECREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_SUBMITTER}></th>
+                <th class="center width5 sorter-false filter-false"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <{if $questionCount|default:''}>

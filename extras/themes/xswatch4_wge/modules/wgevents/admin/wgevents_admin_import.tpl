@@ -8,7 +8,7 @@
                 <{if $showData|default:''}>
                     <th class="center"><{$smarty.const._AM_WGEVENTS_IMPORT_RESULT}></th>
                 <{/if}>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_ACTION}></th>
             </tr>
         </thead>
         <tbody>

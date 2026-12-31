@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $atId  = Request::getInt('id');
@@ -46,10 +46,10 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_FIELD, 'field.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_FIELD_CREATE_DEFAULT, 'field.php?op=default_set');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $fieldCount = $fieldHandler->getCountFields();
         if (0 === $fieldCount) {
             // load default set
@@ -73,9 +73,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_FIELDS, 'field.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $fieldObj = $fieldHandler->create();
         $form = $fieldObj->getForm();
@@ -83,10 +83,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_FIELDS, 'field.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_FIELD, 'field.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $atIdSource = Request::getInt('id_source');
         // Get Form
@@ -136,7 +136,7 @@ switch ($op) {
         $fieldObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($fieldHandler->insert($fieldObj)) {
-                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('field.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $fieldObj->getHtmlErrors());
@@ -145,10 +145,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_FIELD, 'field.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_FIELDS, 'field.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $fieldObj = $fieldHandler->get($atId);
         $fieldObj->start = $start;
@@ -158,15 +158,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $fieldObj = $fieldHandler->get($atId);
         $atName = $fieldObj->getVar('caption');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('field.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($fieldHandler->delete($fieldObj)) {
-                \redirect_header('field.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('field.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $fieldObj->getHtmlErrors());
             }
@@ -174,15 +174,15 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $atId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $fieldObj->getVar('caption')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $fieldObj->getVar('caption')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     case 'default_set':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('field.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -220,7 +220,7 @@ switch ($op) {
                 // Insert Data
                 $fieldHandler->insert($fieldObj);
             }
-            \redirect_header('field.php', 3, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('field.php', 3, \_MD_WGEVENTS_FORM_OK);
         } else {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'op' => 'default_set'],
@@ -236,12 +236,12 @@ switch ($op) {
             $fieldObj->setVar(Request::getString('field'), Request::getInt('value'));
             // Insert Data
             if ($fieldHandler->insert($fieldObj, true)) {
-                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('field.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         break;
     case 'order':
-        $order = $_POST['order'];
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $fieldObj = $fieldHandler->get($order[$i]);
             $fieldObj->setVar('weight', $i + 1);
@@ -249,16 +249,17 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
 
 /**
  * @return array
  */
-function BuildDefaultSet () {
+function BuildDefaultSet (): array
+{
     $defaultSet = [];
     $defaultSet[] = [
         'type' => Constants::FIELD_LABEL,
-        'caption' => \_MA_WGEVENTS_FIELD_LABEL,
+        'caption' => \_MD_WGEVENTS_FIELD_LABEL,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -272,7 +273,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_TEXTBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_TEXTBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_TEXTBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -286,7 +287,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_TEXTAREA,
-        'caption' => \_MA_WGEVENTS_FIELD_TEXTAREA,
+        'caption' => \_MD_WGEVENTS_FIELD_TEXTAREA,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -301,7 +302,7 @@ function BuildDefaultSet () {
     /*
     $defaultSet[] = [
         'type' => Constants::FIELD_TEXTEDITOR,
-        'caption' => \_MA_WGEVENTS_FIELD_TEXTEDITOR,
+        'caption' => \_MD_WGEVENTS_FIELD_TEXTEDITOR,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -316,7 +317,7 @@ function BuildDefaultSet () {
     */
     $defaultSet[] = [
         'type' => Constants::FIELD_SELECTBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_SELECTBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_SELECTBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -330,7 +331,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_COMBOBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_COMBOBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_COMBOBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -344,7 +345,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_CHECKBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_CHECKBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_CHECKBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -358,7 +359,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_RADIO,
-        'caption' => \_MA_WGEVENTS_FIELD_RADIO,
+        'caption' => \_MD_WGEVENTS_FIELD_RADIO,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -372,7 +373,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_RADIOYN,
-        'caption' => \_MA_WGEVENTS_FIELD_RADIOYN,
+        'caption' => \_MD_WGEVENTS_FIELD_RADIOYN,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -386,7 +387,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_DATE,
-        'caption' => \_MA_WGEVENTS_FIELD_DATE,
+        'caption' => \_MD_WGEVENTS_FIELD_DATE,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -401,7 +402,7 @@ function BuildDefaultSet () {
     /*
     $defaultSet[] = [
         'type' => Constants::FIELD_DATETIME,
-        'caption' => \_MA_WGEVENTS_FIELD_DATETIME,
+        'caption' => \_MD_WGEVENTS_FIELD_DATETIME,
         'desc' => '',
         'values' => '',
         'required' => 0,

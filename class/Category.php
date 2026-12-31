@@ -37,12 +37,12 @@ class Category extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -50,6 +50,8 @@ class Category extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('pid', \XOBJ_DTYPE_INT);
         $this->initVar('name', \XOBJ_DTYPE_TXTBOX);
@@ -82,24 +84,25 @@ class Category extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedIdCategories()
+    public function getNewInsertedIdCategories(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin = (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
         $title = $this->isNew() ? \_AM_WGEVENTS_CATEGORY_ADD : \_AM_WGEVENTS_CATEGORY_EDIT;
@@ -196,9 +199,9 @@ class Category extends \XoopsObject
         $form->addElement($catIdentifier);
         // Form Radio catStatus
         $catStatus = $this->isNew() ? Constants::STATUS_OFFLINE : $this->getVar('status');
-        $catStatusRadio = new \XoopsFormRadio(\_MA_WGEVENTS_STATUS, 'status', $catStatus);
-        $catStatusRadio->addOption(Constants::STATUS_OFFLINE, \_MA_WGEVENTS_STATUS_OFFLINE);
-        $catStatusRadio->addOption(Constants::STATUS_ONLINE, \_MA_WGEVENTS_STATUS_ONLINE);
+        $catStatusRadio = new \XoopsFormRadio(\_MD_WGEVENTS_STATUS, 'status', $catStatus);
+        $catStatusRadio->addOption(Constants::STATUS_OFFLINE, \_MD_WGEVENTS_STATUS_OFFLINE);
+        $catStatusRadio->addOption(Constants::STATUS_ONLINE, \_MD_WGEVENTS_STATUS_ONLINE);
         $form->addElement($catStatusRadio);
         // Form Radio catType
         $catType = $this->isNew() ? Constants::CATEGORY_TYPE_BOTH : (int)$this->getVar('type');
@@ -212,14 +215,14 @@ class Category extends \XoopsObject
         if ($this->isNew()) {
             $catWeight = $categoryHandler->getNextWeight();
         }
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_WEIGHT, 'weight', 50, 255, $catWeight));
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_WEIGHT, 'weight', 50, 255, $catWeight));
         // Form Text Date Select catDatecreated
         $catDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $catDatecreated));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $catDatecreated));
         // Form Select User catSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $catSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $catSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $catSubmitter));
         /*
         // Permission
         $memberHandler = \xoops_getHandler('member');
@@ -282,12 +285,13 @@ class Category extends \XoopsObject
 
     /**
      * Get Values
-     * @param null $keys
-     * @param null $format
-     * @param null $maxDepth
+     * @param mixed $keys
+     * @param string|null $format
+     * @param int|null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesCategories($keys = null, $format = null, $maxDepth = null)
+    public function getValuesCategories(mixed $keys = null, ?string $format = null, ?int $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $utility = new \XoopsModules\Wgevents\Utility();
@@ -302,20 +306,13 @@ class Category extends \XoopsObject
         $ret['desc_text']        = $this->getVar('desc', 'e');
         $editorMaxchar = $helper->getConfig('admin_maxchar');
         $ret['desc_short']       = $utility::truncateHtml($ret['desc_text'], $editorMaxchar);
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $catType = (int)$this->getVar('type');
-        switch ($catType) {
-            case Constants::CATEGORY_TYPE_MAIN:
-                $catTypeText = \_AM_WGEVENTS_CATEGORY_TYPE_MAIN;
-                break;
-            case Constants::CATEGORY_TYPE_SUB:
-                $catTypeText = \_AM_WGEVENTS_CATEGORY_TYPE_SUB;
-                break;
-            case Constants::CATEGORY_TYPE_BOTH:
-            default:
-                $catTypeText = \_AM_WGEVENTS_CATEGORY_TYPE_BOTH;
-                break;
-        }
+        $catTypeText = match ($catType) {
+            Constants::CATEGORY_TYPE_MAIN => \_AM_WGEVENTS_CATEGORY_TYPE_MAIN,
+            Constants::CATEGORY_TYPE_SUB => \_AM_WGEVENTS_CATEGORY_TYPE_SUB,
+            default => \_AM_WGEVENTS_CATEGORY_TYPE_BOTH,
+        };
         $ret['type_text']        = $catTypeText;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 's');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));

@@ -42,16 +42,12 @@ class ImportHandler
     }
 
     /**
-     * @param bool $action
      *
      * @return \XoopsThemeForm
      */
-    public function getFormApcal($action = false)
+    public function getFormApcal(): \XoopsThemeForm
     {
-
-        if (false === $action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
 
         require_once XOOPS_ROOT_PATH . '/class/xoopsformloader.php';
         $form = new \XoopsThemeForm(\_AM_WGEVENTS_IMPORT_APCAL, 'import_form', $action, 'post', true);
@@ -79,16 +75,13 @@ class ImportHandler
     }
 
     /**
-     * @param bool $action
      *
      * @return \XoopsThemeForm
      */
-    public function getFormExtcal($action = false)
+    public function getFormExtcal(): \XoopsThemeForm
     {
 
-        if (false === $action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
 
         require_once XOOPS_ROOT_PATH . '/class/xoopsformloader.php';
         $form = new \XoopsThemeForm(\_AM_WGEVENTS_IMPORT_EXTCAL, 'import_form', $action, 'post', true);

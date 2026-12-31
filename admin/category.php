@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $catId = Request::getInt('id');
@@ -46,9 +46,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_CATEGORY, 'category.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $categoryCount = $categoryHandler->getCountCategories();
         $categoryAll = $categoryHandler->getAllCategories();
         $GLOBALS['xoopsTpl']->assign('categoryCount', $categoryCount);
@@ -68,9 +68,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_CATEGORIES, 'category.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $categoryObj = $categoryHandler->create();
         $form = $categoryObj->getForm();
@@ -78,10 +78,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_CATEGORIES, 'category.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_CATEGORY, 'category.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $catIdSource = Request::getInt('id_source');
         // Get Form
@@ -105,19 +105,21 @@ switch ($op) {
         $categoryObj->setVar('pid', Request::getInt('pid'));
         $categoryObj->setVar('name', Request::getString('name'));
         $categoryObj->setVar('desc', Request::getText('desc'));
-        // Set Var cat_logo
+
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+        $xoopsUploadFiles = Request::getArray('xoops_upload_file');
+
+        // Set Var cat_logo
         $logoname       = $_FILES['logo']['name'];
         $logoMimetype    = $_FILES['logo']['type'];
         $logoNameDef     = Request::getString('name');
         $uploader = new \XoopsMediaUploader(\WGEVENTS_UPLOAD_CATLOGOS_PATH . '/',
                                                     $helper->getConfig('mimetypes_image'), 
                                                     $helper->getConfig('maxsize_image'), null, null);
-        if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+        if ($uploader->fetchMedia($xoopsUploadFiles[0])) {
             $extension = \preg_replace('/^.+\.([^.]+)$/sU', '', $logoname);
             $imgName = \str_replace(' ', '', $logoNameDef) . '.' . $extension;
             $uploader->setPrefix($imgName);
-            $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
             if ($uploader->upload()) {
                 $savedLogoname = $uploader->getSavedFileName();
                 $maxwidth  = (int)$helper->getConfig('maxwidth_image');
@@ -149,11 +151,10 @@ switch ($op) {
         $uploader = new \XoopsMediaUploader(\WGEVENTS_UPLOAD_CATIMAGES_PATH . '/',
             $helper->getConfig('mimetypes_image'),
             $helper->getConfig('maxsize_image'), null, null);
-        if ($uploader->fetchMedia($_POST['xoops_upload_file'][1])) {
+        if ($uploader->fetchMedia($xoopsUploadFiles[1])) {
             $extension = \preg_replace('/^.+\.([^.]+)$/sU', '', $filename);
             $imgName = \str_replace(' ', '', $imgNameDef) . '.' . $extension;
             $uploader->setPrefix($imgName);
-            $uploader->fetchMedia($_POST['xoops_upload_file'][1]);
             if ($uploader->upload()) {
                 $savedImagename = $uploader->getSavedFileName();
                 $maxwidth  = (int)$helper->getConfig('maxwidth_image');
@@ -192,55 +193,55 @@ switch ($op) {
         // Insert Data
         if ($categoryHandler->insert($categoryObj)) {
             $newCatId = $categoryObj->getNewInsertedIdCategories();
-            $permId = isset($_REQUEST['id']) ? $catId : $newCatId;
+            $permId = $catId > 0 ? $catId : $newCatId;
             $grouppermHandler = \xoops_getHandler('groupperm');
             $mid = $GLOBALS['xoopsModule']->getVar('mid');
             // Permission to view_cat_events
             $grouppermHandler->deleteByModule($mid, 'wgevents_view_cat_events', $permId);
-            if (isset($_POST['groups_view_cat_events'])) {
-                foreach ($_POST['groups_view_cat_events'] as $onegroupId) {
+            if (Request::hasVar('groups_view_cat_events', 'POST')) {
+                foreach (Request::getArray('groups_view_cat_events', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_view_cat_events', $permId, $onegroupId, $mid);
                 }
             }
             // Permission to submit_cat_events
             $grouppermHandler->deleteByModule($mid, 'wgevents_submit_cat_events', $permId);
-            if (isset($_POST['groups_submit_cat_events'])) {
-                foreach ($_POST['groups_submit_cat_events'] as $onegroupId) {
+            if (Request::hasVar('groups_submit_cat_events', 'POST')) {
+                foreach (Request::getArray('groups_submit_cat_events', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_submit_cat_events', $permId, $onegroupId, $mid);
                 }
             }
             // Permission to approve_cat_events
             $grouppermHandler->deleteByModule($mid, 'wgevents_approve_cat_events', $permId);
-            if (isset($_POST['groups_approve_cat_events'])) {
-                foreach ($_POST['groups_approve_cat_events'] as $onegroupId) {
+            if (Request::hasVar('groups_approve_cat_events', 'POST')) {
+                foreach (Request::getArray('groups_approve_cat_events', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_approve_cat_events', $permId, $onegroupId, $mid);
                 }
             }
             // Permission to view_cat_regs
             $grouppermHandler->deleteByModule($mid, 'wgevents_view_cat_regs', $permId);
-            if (isset($_POST['groups_view_cat_regs'])) {
-                foreach ($_POST['groups_view_cat_regs'] as $onegroupId) {
+            if (Request::hasVar('groups_view_cat_regs', 'POST')) {
+                foreach (Request::getArray('groups_view_cat_regs', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_view_cat_regs', $permId, $onegroupId, $mid);
                 }
             }
             // Permission to submit_cat_regs
             $grouppermHandler->deleteByModule($mid, 'wgevents_submit_cat_regs', $permId);
-            if (isset($_POST['groups_submit_cat_regs'])) {
-                foreach ($_POST['groups_submit_cat_regs'] as $onegroupId) {
+            if (Request::hasVar('groups_submit_cat_regs', 'POST')) {
+                foreach (Request::getArray('groups_submit_cat_regs', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_submit_cat_regs', $permId, $onegroupId, $mid);
                 }
             }
             // Permission to approve_cat_regs
             $grouppermHandler->deleteByModule($mid, 'wgevents_approve_cat_regs', $permId);
-            if (isset($_POST['groups_approve_cat_regs'])) {
-                foreach ($_POST['groups_approve_cat_regs'] as $onegroupId) {
+            if (Request::hasVar('groups_approve_cat_regs', 'POST')) {
+                foreach (Request::getArray('groups_approve_cat_regs', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_approve_cat_regs', $permId, $onegroupId, $mid);
                 }
             }
             if ('' !== $uploaderErrors) {
                 \redirect_header('category.php?op=edit&id=' . $catId, 5, $uploaderErrors);
             } else {
-                \redirect_header('category.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('category.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form
@@ -250,10 +251,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_CATEGORY, 'category.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_CATEGORIES, 'category.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $categoryObj = $categoryHandler->get($catId);
         $categoryObj->start = $start;
@@ -263,15 +264,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $categoryObj = $categoryHandler->get($catId);
         $catName = $categoryObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('category.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($categoryHandler->delete($categoryObj)) {
-                \redirect_header('category.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('category.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $categoryObj->getHtmlErrors());
             }
@@ -279,13 +280,13 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $catId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $categoryObj->getVar('name')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $categoryObj->getVar('name')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     case 'order':
-        $order = $_POST['order'];
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $categoryObj = $categoryHandler->get($order[$i]);
             $categoryObj->setVar('weight', $i + 1);
@@ -293,4 +294,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

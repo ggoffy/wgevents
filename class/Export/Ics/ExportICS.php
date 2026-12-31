@@ -49,7 +49,8 @@ class ExportICS {
      * @param $eventsAll
      * @return void
      */
-    public function setEvents ($eventsAll) {
+    public function setEvents ($eventsAll): void
+    {
         $this->events = $eventsAll;
     }
 
@@ -59,7 +60,8 @@ class ExportICS {
      * @param $filecontent
      * @return bool
      */
-    public function downloadAsIcs($filename, $filecontent ) {
+    public function downloadAsIcs($filename, $filecontent ): bool
+    {
         $fileres = \fopen('php://memory','wb');
         if (!$fileres) {
             return false;
@@ -92,7 +94,8 @@ class ExportICS {
      * function to generate ics file header
      * @return false|string
      */
-    public function createIcsHeader () {
+    public function createIcsHeader (): false|string
+    {
 
         if (!$this->setTimeZone()) {
             echo 'invalid timezone';
@@ -134,7 +137,8 @@ class ExportICS {
      * function to generate ics events
      * @return string
      */
-    public function createIcsEvent() {
+    public function createIcsEvent(): string
+    {
 
         $eventLine = '';
         foreach ($this->events as $event) {
@@ -178,7 +182,8 @@ class ExportICS {
      * function to generate ics file footer
      * @return string
      */
-    public function createIcsFooter () {
+    public function createIcsFooter (): string
+    {
 
         return 'END:VCALENDAR';
 
@@ -188,7 +193,8 @@ class ExportICS {
      * function to get timezone name and timezone offset depending on $GLOBALS['xoopsConfig']['server_TZ']
      * @return bool
      */
-    private function setTimeZone () {
+    private function setTimeZone (): bool
+    {
 
         $timezoneList = [];
         $timezoneList['-12'] = [
@@ -351,7 +357,8 @@ class ExportICS {
      * @param $text
      * @return string
      */
-    private function cleanUpText ($text) {
+    private function cleanUpText ($text): string
+    {
 
         $textclean = \str_replace ( "\\n", "\n", $text );
         $textclean = \str_replace ( "\\'", "'", $textclean );

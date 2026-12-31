@@ -28,7 +28,7 @@ use XoopsModules\Wgevents\ {
     MailHandler
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_event.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -71,7 +71,7 @@ $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_INDEX, 'link' => 'index.php'];
 
 //preferences
 $gmapsEnableEvent = false;
@@ -135,7 +135,7 @@ switch ($op) {
                 $eventsCountArchieve = $eventHandler->getCount($crEventArchieve);
                 unset($crEventArchieve);
                 $GLOBALS['xoopsTpl']->assign('showBtnPast', $eventsCountArchieve > 0);
-                $listDescr = \_MA_WGEVENTS_EVENTS_LISTCOMING;
+                $listDescr = \_MD_WGEVENTS_EVENTS_LISTCOMING;
                 if ('form' === $eventDisplayCats) {
                     $formCatsCb = $categoryHandler->getFormCatsCb($filterCats, $op, $filter);
                     $GLOBALS['xoopsTpl']->assign('formCatsCb', $formCatsCb->render());
@@ -143,7 +143,7 @@ switch ($op) {
                 break;
             case 'past':
                 $GLOBALS['xoopsTpl']->assign('showBtnComing', true);
-                $listDescr = \_MA_WGEVENTS_EVENTS_LISTPAST;
+                $listDescr = \_MD_WGEVENTS_EVENTS_LISTPAST;
                 if ('form' === $eventDisplayCats) {
                     $formCatsCb = $categoryHandler->getFormCatsCb($filterCats, $op, $filter);
                     $GLOBALS['xoopsTpl']->assign('formCatsCb', $formCatsCb->render());
@@ -156,7 +156,7 @@ switch ($op) {
         $crEvent = new \CriteriaCompo();
         if ($showItem) {
             $GLOBALS['xoopsTpl']->assign('showList', false);
-            $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENT_DETAILS];
+            $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENT_DETAILS];
         } else {
             $GLOBALS['xoopsTpl']->assign('showList', true);
             $xoBreadcrumbs[] = ['title' => $listDescr];
@@ -191,11 +191,11 @@ switch ($op) {
                     $events[$i]['regmax'] = $registerMax;
                     $proportion = $numberRegCurr / $registerMax;
                     if ($proportion >= 1) {
-                        $events[$i]['regcurrent'] = \_MA_WGEVENTS_REGISTRATIONS_FULL;
+                        $events[$i]['regcurrent'] = \_MD_WGEVENTS_REGISTRATIONS_FULL;
                     } elseif (0 === $numberRegCurr) {
-                        $events[$i]['regcurrent'] = \_MA_WGEVENTS_REGISTRATIONS_NBCURR_0;
+                        $events[$i]['regcurrent'] = \_MD_WGEVENTS_REGISTRATIONS_NBCURR_0;
                     } else {
-                        $events[$i]['regcurrent'] = \sprintf(\_MA_WGEVENTS_REGISTRATIONS_NBCURR_INDEX, $numberRegCurr, $registerMax);
+                        $events[$i]['regcurrent'] = \sprintf(\_MD_WGEVENTS_REGISTRATIONS_NBCURR_INDEX, $numberRegCurr, $registerMax);
                     }
                     $events[$i]['regcurrent_text'] = $events[$i]['regcurrent'];
                     $events[$i]['regcurrent_tip'] = true;
@@ -259,9 +259,9 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('xoops_pagetitle', \strip_tags($evName . ' - ' . $GLOBALS['xoopsModule']->getVar('name')));
             }
         } elseif (\count($filterCats) > 0) {
-            $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MA_WGEVENTS_INDEX_THEREARENT_EVENTS_FILTER);
+            $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MD_WGEVENTS_INDEX_THEREARENT_EVENTS_FILTER);
         } else {
-            $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MA_WGEVENTS_INDEX_THEREARENT_EVENTS);
+            $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MD_WGEVENTS_INDEX_THEREARENT_EVENTS);
         }
 
         break;
@@ -294,8 +294,11 @@ switch ($op) {
         $subCats = \serialize(Request::getArray('subcats'));
         $eventObj->setVar('subcats', $subCats);
         $eventObj->setVar('name', Request::getString('name'));
-        // Set Var logo
+
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+        $xoopsUploadFiles = Request::getArray('xoops_upload_file');
+
+        // Set Var logo
         $filename    = $_FILES['logo']['name'];
         $imgMimetype = $_FILES['logo']['type'];
         $imgNameDef  = Request::getString('name');
@@ -303,11 +306,10 @@ switch ($op) {
         $uploader    = new \XoopsMediaUploader($uploadPath,
                                                     $helper->getConfig('mimetypes_image'), 
                                                     $helper->getConfig('maxsize_image'), null, null);
-        if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+        if ($uploader->fetchMedia($xoopsUploadFiles[0])) {
             $extension = \preg_replace('/^.+\.([^.]+)$/sU', '', $filename);
             $imgName = \str_replace(' ', '', $imgNameDef) . '.' . $extension;
             $uploader->setPrefix($imgName);
-            $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
             if ($uploader->upload()) {
                 $savedFilename = $uploader->getSavedFileName();
                 $maxwidth  = (int)$helper->getConfig('maxwidth_image');
@@ -363,7 +365,7 @@ switch ($op) {
         $eventDateto = $eventDatetoObj->getTimestamp() + (int)$eventDatetoArr['time'];
         if ($eventDateto < $eventDatefrom) {
             $eventDateto = $eventDatefrom;
-            $dateErrors .= '<br>' . \_MA_WGEVENTS_EVENT_DATE_ERROR1;
+            $dateErrors .= '<br>' . \_MD_WGEVENTS_EVENT_DATE_ERROR1;
         }
         $eventObj->setVar('dateto', $eventDateto);
         $eventObj->setVar('allday', Request::getInt('allday'));
@@ -381,7 +383,7 @@ switch ($op) {
             $evFeeDescArr = Request::getArray('feedesc');
             $evFeeArr = [];
             foreach ($evFeeAmountArr as $key => $evFeeAmount) {
-                $evFeeArr[] = [Utility::StringToFloat($evFeeAmount), $evFeeDescArr[$key]];
+                $evFeeArr[] = [Utility::StringToFloat((string)$evFeeAmount), $evFeeDescArr[$key]];
             }
             // remove last array item, as this is from hidden group
             \array_pop($evFeeArr);
@@ -406,7 +408,7 @@ switch ($op) {
             $eventObj->setVar('register_to', $evRegisterto);
             if ($evRegisterto < $evRegisterfrom) {
                 $evRegisterto = $evRegisterfrom;
-                $dateErrors .= '<br>' . \_MA_WGEVENTS_EVENT_DATE_ERROR2;
+                $dateErrors .= '<br>' . \_MD_WGEVENTS_EVENT_DATE_ERROR2;
             }
             $eventObj->setVar('register_max', Request::getInt('register_max'));
             $eventObj->setVar('register_listwait', Request::getInt('register_listwait'));
@@ -416,7 +418,7 @@ switch ($op) {
             $evRegisterSendermail = Request::getString('register_sendermail');
             if ('' === $evRegisterSendermail) {
                 // Get Form Error
-                $GLOBALS['xoopsTpl']->assign('error', \_MA_WGEVENTS_EVENT_REGISTER_SENDERMAIL_ERR);
+                $GLOBALS['xoopsTpl']->assign('error', \_MD_WGEVENTS_EVENT_REGISTER_SENDERMAIL_ERR);
                 $form = $eventObj->getForm();
                 $GLOBALS['xoopsTpl']->assign('form', $form->render());
                 break;
@@ -467,7 +469,7 @@ switch ($op) {
                 if ('' === $identifier) {
                     $identifier .= $eventDatefromObj->format('Y') . '_';
                 } else {
-                    if (\substr($identifier, -1) !== '_') {
+                    if (!str_ends_with($identifier, '_')) {
                         $identifier .= '_';
                     }
                 }
@@ -476,14 +478,12 @@ switch ($op) {
                 $eventsCount = $eventHandler->getCount($crEvent) + 1;
                 $eventIdentifierObj = $eventHandler->get($newEvId);
                 $eventIdentifierObj->setVar('identifier', $identifier . ($eventsCount));
-                $eventHandler->insert($eventIdentifierObj);
-                unset($eventIdentifierObj);
             } else {
                 $eventIdentifierObj = $eventHandler->get($evId);
                 $eventIdentifierObj->setVar('identifier', Request::getString('identifier'));
-                $eventHandler->insert($eventIdentifierObj);
-                unset($eventIdentifierObj);
             }
+            $eventHandler->insert($eventIdentifierObj);
+            unset($eventIdentifierObj);
 
             // Handle notification
             /*
@@ -555,7 +555,7 @@ switch ($op) {
                         $mailParams['evRegister_sendername'] = $eventObj->getVar('register_sendername');
                         $mailParams['evRegister_signature'] = $eventObj->getVar('register_signature');
                         $mailParams['mailFrom'] = $eventObj->getVar('register_sendermail');
-                        $mailParams['mailSubject'] = \sprintf(_MA_WGEVENTS_CONTACT_ALL_MAILSUBJECT_TEXT, $eventObj->getVar('name'));
+                        $mailParams['mailSubject'] = \sprintf(_MD_WGEVENTS_CONTACT_ALL_MAILSUBJECT_TEXT, $eventObj->getVar('name'));
                         $mailParams['mailBody'] = $infotext;
 
                         foreach ($mailToArr as $mail) {
@@ -609,25 +609,25 @@ switch ($op) {
                         }
                     }
                 }
-                $textFormOK = \_MA_WGEVENTS_FORM_OK . $dateErrors;
+                $textFormOK = \_MD_WGEVENTS_FORM_OK . $dateErrors;
                 if ($counterDone > 0) {
-                    $textFormOK .= '<br>' . sprintf( \_MA_WGEVENTS_CONTACT_ALL_SUCCESS, $counterDone);
+                    $textFormOK .= '<br>' . sprintf( \_MD_WGEVENTS_CONTACT_ALL_SUCCESS, $counterDone);
                 }
                 if (Request::hasVar('continue_questions')) {
-                    \redirect_header('question.php?op=list&amp;evid=' . $newEvId . '&amp;start=' . $start . '&amp;limit=' . $limit. '&amp;cats=' . $urlCats, 2, $textFormOK);
+                    \redirect_header('question.php?op=list&evid=' . $newEvId . '&start=' . $start . '&limit=' . $limit. '&cats=' . $urlCats, 2, $textFormOK);
                 }
                 if ($evId > 0 || !$cloneQuestions) {
-                    \redirect_header('event.php?op=show&amp;id=' . $evId . '&amp;start=' . $start . '&amp;limit=' . $limit. '&amp;cats=' . $urlCats, 2, $textFormOK);
+                    \redirect_header('event.php?op=show&id=' . $evId . '&start=' . $start . '&limit=' . $limit. '&cats=' . $urlCats, 2, $textFormOK);
                 } else {
                     // check whether there are already question infos
                     $crQuestion = new \CriteriaCompo();
                     $crQuestion->add(new \Criteria('evid', $newEvId));
                     if ($questionHandler->getCount($crQuestion) > 0) {
                         // set of questions already existing
-                        \redirect_header('question.php?op=list&amp;evid=' . $newEvId, 2, $textFormOK);
+                        \redirect_header('question.php?op=list&evid=' . $newEvId, 2, $textFormOK);
                     } else {
                         // redirect to question.php in order to add default set of questions
-                        \redirect_header('question.php?op=newset&amp;evid=' . $newEvId, 0, $textFormOK);
+                        \redirect_header('question.php?op=newset&evid=' . $newEvId, 0, $textFormOK);
                     }
                 }
             } else {
@@ -636,7 +636,7 @@ switch ($op) {
                     $questionHandler->cleanupQuestions($evId);
                     $answerHandler->cleanupAnswers($evId);
                 }
-                \redirect_header('event.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit. '&amp;cats=' . $urlCats, 2, \_MA_WGEVENTS_FORM_OK . $dateErrors);
+                \redirect_header('event.php?op=list&start=' . $start . '&limit=' . $limit. '&cats=' . $urlCats, 2, \_MD_WGEVENTS_FORM_OK . $dateErrors);
             }
         }
         // Get Form Error
@@ -646,7 +646,7 @@ switch ($op) {
         break;
     case 'new':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENT_ADD];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENT_ADD];
         // Check permissions
         if (!$permissionsHandler->getPermEventsSubmit()) {
             \redirect_header('event.php?op=list', 3, \_NOPERM);
@@ -668,10 +668,10 @@ switch ($op) {
         break;
     case 'edit':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENT_EDIT];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENT_EDIT];
         // Check params
         if (0 === $evId) {
-            \redirect_header('event.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('event.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $eventObj = $eventHandler->get($evId);
         // Check permissions
@@ -701,10 +701,10 @@ switch ($op) {
         $evIdSource = Request::getInt('id_source');
         // Check params
         if (0 === $evIdSource) {
-            \redirect_header('event.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('event.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENT_CLONE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENT_CLONE];
 
         if ($useGMaps) {
             $GLOBALS['xoopsTpl']->assign('gmapsModalSave', $permissionsHandler->getPermEventsSubmit());
@@ -725,24 +725,24 @@ switch ($op) {
         break;
     case 'delete':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENT_DELETE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENT_DELETE];
         // Check permissions
         if (!$permissionsHandler->getPermEventsSubmit()) {
             \redirect_header('event.php?op=list', 3, \_NOPERM);
         }
         // Check params
         if (0 === $evId) {
-            \redirect_header('event.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('event.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $crRegistration = new \CriteriaCompo();
         $crRegistration->add(new \Criteria('evid', $evId));
         $registrationsCount = $registrationHandler->getCount($crRegistration);
         if ($registrationsCount > 0) {
-            \redirect_header('event.php?op=list', 3, \_MA_WGEVENTS_EVENT_DELETE_ERR);
+            \redirect_header('event.php?op=list', 3, \_MD_WGEVENTS_EVENT_DELETE_ERR);
         }
         $eventObj = $eventHandler->get($evId);
         $evName = $eventObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('event.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -758,7 +758,7 @@ switch ($op) {
                 $notificationHandler->triggerEvent('global', 0, 'global_delete', $tags);
                 $notificationHandler->triggerEvent('events', $evId, 'event_delete', $tags);
                 */
-                \redirect_header('event.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('event.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $eventObj->getHtmlErrors());
             }
@@ -766,25 +766,25 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $evId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_CONFIRMDELETE_EVENT, $eventObj->getVar('name')), \_MA_WGEVENTS_CONFIRMDELETE_TITLE, \_MA_WGEVENTS_CONFIRMDELETE_LABEL);
+                \sprintf(\_MD_WGEVENTS_CONFIRMDELETE_EVENT, $eventObj->getVar('name')), \_MD_WGEVENTS_CONFIRMDELETE_TITLE, \_MD_WGEVENTS_CONFIRMDELETE_LABEL);
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     case 'cancel':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_EVENT_CANCEL];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_EVENT_CANCEL];
         // Check permissions
         if (!$permissionsHandler->getPermEventsSubmit()) {
             \redirect_header('event.php?op=list', 3, \_NOPERM);
         }
         // Check params
         if (0 === $evId) {
-            \redirect_header('event.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('event.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $eventObj = $eventHandler->get($evId);
         $evName = $eventObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('event.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -805,7 +805,7 @@ switch ($op) {
                 $notificationHandler->triggerEvent('global', 0, 'global_delete', $tags);
                 $notificationHandler->triggerEvent('events', $evId, 'event_delete', $tags);
                 */
-                \redirect_header('event.php', 3, \_MA_WGEVENTS_FORM_CANCEL_OK);
+                \redirect_header('event.php', 3, \_MD_WGEVENTS_FORM_CANCEL_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $eventObj->getHtmlErrors());
             }
@@ -813,7 +813,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $evId, 'start' => $start, 'limit' => $limit, 'op' => 'cancel'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_CONFIRMCANCEL_EVENT, $eventObj->getVar('name')), \_MA_WGEVENTS_CONFIRMCANCEL_TITLE, \_MA_WGEVENTS_CONFIRMCANCEL_LABEL);
+                \sprintf(\_MD_WGEVENTS_CONFIRMCANCEL_EVENT, $eventObj->getVar('name')), \_MD_WGEVENTS_CONFIRMCANCEL_TITLE, \_MD_WGEVENTS_CONFIRMCANCEL_LABEL);
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -825,8 +825,8 @@ wgeventsMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keyw
 unset($keywords);
 
 // Description
-//wgeventsMetaDescription(\_MA_WGEVENTS_EVENTS_DESC);
+//wgeventsMetaDescription(\_MD_WGEVENTS_EVENTS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/event.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

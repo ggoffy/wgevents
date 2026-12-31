@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $ansId = Request::getInt('id');
@@ -44,7 +44,7 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_answerhist.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('answerhists.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('answerhists.php'));
         if ($evId > 0) {
             // get all questions for this event
             $questionsArr = $questionHandler->getQuestionsByEvent($evId);
@@ -102,7 +102,7 @@ switch ($op) {
                 \redirect_header('answer.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($answerHandler->delete($answerObj)) {
-                \redirect_header('answer.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('answer.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $answerObj->getHtmlErrors());
             }
@@ -110,11 +110,11 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $ansId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $answerObj->getVar('evid')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $answerObj->getVar('evid')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     */
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

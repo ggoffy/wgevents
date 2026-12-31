@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $accId = Request::getInt('id');
@@ -44,18 +44,18 @@ switch ($op) {
         $imgOK = WGEVENTS_ICONS_URL_16 . '/1.png';
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_account.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_ACCOUNTS, 'account.php?op=list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 
         $GLOBALS['xoopsTpl']->assign('account_check', true);
 
         if (0 === $accId) {
-            redirect_header('account.php', 3, _MA_WGEVENTS_INVALID_PARAM);
+            redirect_header('account.php', 3, _MD_WGEVENTS_INVALID_PARAM);
         } else {
             $accountObj = $helper->getHandler('Account')->get($accId);
             if (!\is_object($accountObj)) {
-                redirect_header('account.php', 3, _MA_WGEVENTS_INVALID_PARAM);
+                redirect_header('account.php', 3, _MD_WGEVENTS_INVALID_PARAM);
             }
         }
 
@@ -63,19 +63,11 @@ switch ($op) {
         $account_port_in   = $accountObj->getVar('port_in');
         $account_type      = $accountObj->getVar('type');
         $logDetails = 'account_type:' . $account_type;
-        switch ($account_type) {
-            case Constants::ACCOUNT_TYPE_VAL_POP3:
-                $service = 'pop3';
-                break;
-            case Constants::ACCOUNT_TYPE_VAL_SMTP:
-            case Constants::ACCOUNT_TYPE_VAL_GMAIL:
-                $service = 'imap';
-                break;
-            case 'default':
-            default:
-                $service = '';
-                break;
-        }
+        $service = match ((int)$account_type) {
+            Constants::ACCOUNT_TYPE_VAL_POP3 => 'pop3',
+            Constants::ACCOUNT_TYPE_VAL_SMTP, Constants::ACCOUNT_TYPE_VAL_GMAIL => 'imap',
+            default => '',
+        };
         $account_securetype_in = $accountObj->getVar('securetype_in');
         $account_password      = $accountObj->getVar('password');
         $account_username      = $accountObj->getVar('username');
@@ -247,9 +239,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_account.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_ACCOUNT, 'account.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $accountCount = $accountHandler->getCountAccounts();
         $GLOBALS['xoopsTpl']->assign('accountCount', $accountCount);
         $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
@@ -272,9 +264,9 @@ switch ($op) {
     case 'new':
         $templateMain = 'wgevents_admin_account.tpl';
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms_admin.js');
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_ACCOUNTS, 'account.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $accountObj = $accountHandler->create();
         $form = $accountObj->getForm();
@@ -324,9 +316,9 @@ switch ($op) {
         if ($accountHandler->insert($accountObj)) {
             $newAccId = $accId > 0 ? $accId : $accountObj->getNewInsertedId();
             if ('none' === $save_and_check) {
-                redirect_header('?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MA_WGEVENTS_FORM_OK);
+                redirect_header('?op=list&start=' . $start . '&limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
             } else {
-                redirect_header('account.php?op=check_account&id=' . $newAccId . '&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MA_WGEVENTS_FORM_OK);
+                redirect_header('account.php?op=check_account&id=' . $newAccId . '&start=' . $start . '&limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form
@@ -337,10 +329,10 @@ switch ($op) {
     case 'edit':
         $templateMain = 'wgevents_admin_account.tpl';
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms_admin.js');
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_ACCOUNT, 'account.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_ACCOUNTS, 'account.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $accountObj = $accountHandler->get($accId);
         $accountObj->start = $start;
@@ -350,15 +342,15 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_account.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $accountObj = $accountHandler->get($accId);
         $accType = $accountObj->getVar('type');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('account.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($accountHandler->delete($accountObj)) {
-                \redirect_header('account.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('account.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $accountObj->getHtmlErrors());
             }
@@ -366,7 +358,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $accId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $accountObj->getVar('name')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $accountObj->getVar('name')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -383,9 +375,9 @@ switch ($op) {
             $accountObj->setVar(Request::getString('field'), Request::getInt('value'));
             // Insert Data
             if ($accountHandler->insert($accountObj, true)) {
-                \redirect_header('account.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('account.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -21,6 +21,8 @@
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 
 
@@ -33,8 +35,9 @@ use XoopsModules\Wgevents;
  * @param $offset
  * @param $userid
  * @return array $itemIds
+ * @throws Exception
  */
-function wgevents_search($queryarray, $andor, $limit, $offset, $userid)
+function wgevents_search($queryarray, $andor, $limit, $offset, $userid): array
 {
     $ret = [];
     $helper = \XoopsModules\Wgevents\Helper::getInstance();

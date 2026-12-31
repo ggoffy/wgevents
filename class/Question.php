@@ -35,12 +35,12 @@ class Question extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -48,6 +48,8 @@ class Question extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('evid', \XOBJ_DTYPE_INT);
         $this->initVar('fdid', \XOBJ_DTYPE_INT);
@@ -77,45 +79,45 @@ class Question extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
 
         $eventHandler = $helper->getHandler('Event');
         $questionHandler = $helper->getHandler('Question');
 
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin = (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
-        $title = $this->isNew() ? \_MA_WGEVENTS_QUESTION_ADD : \_MA_WGEVENTS_QUESTION_EDIT;
+        $title = $this->isNew() ? \_MD_WGEVENTS_QUESTION_ADD : \_MD_WGEVENTS_QUESTION_EDIT;
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
         $form = new \XoopsThemeForm($title, 'formQuestion', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
         // Form Table events
         $evId = ($this->getVar('evid')) ?? 0;
-        $addEvidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_QUESTION_EVID, 'evid', $evId);
+        $addEvidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_QUESTION_EVID, 'evid', $evId);
         $addEvidSelect->addOptionArray($eventHandler->getList());
         $form->addElement($addEvidSelect);
         // Form Select queType
         $queType = (int)$this->getVar('fdid') > 0 ? (int)$this->getVar('fdid') : 1; //set default for new as 'Infofield
         $enableValues = true;
         $enablePlaceholder = true;
-        $queTypeSelect = new \XoopsFormSelect(\_MA_WGEVENTS_QUESTION_TYPE, 'type', $queType);
+        $queTypeSelect = new \XoopsFormSelect(\_MD_WGEVENTS_QUESTION_TYPE, 'type', $queType);
         $fieldHandler = $helper->getHandler('Field');
         $fieldObj = $fieldHandler->get($queType);
         $fieldType = $fieldObj->getVar('type');
@@ -146,8 +148,8 @@ class Question extends \XoopsObject
         $queTypeSelect->setExtra(" onchange='fillInQuestions()' ");
         $form->addElement($queTypeSelect);
         // Form Text queCaption
-        $queCaptionField = new \XoopsFormText(\_MA_WGEVENTS_QUESTION_CAPTION, 'caption', 50, 255, (string)$this->getVar('caption'));
-        $queCaptionField->setDescription(\_MA_WGEVENTS_QUESTION_CAPTION_DESC);
+        $queCaptionField = new \XoopsFormText(\_MD_WGEVENTS_QUESTION_CAPTION, 'caption', 50, 255, (string)$this->getVar('caption'));
+        $queCaptionField->setDescription(\_MD_WGEVENTS_QUESTION_CAPTION_DESC);
         $form->addElement($queCaptionField, true);
         // Form Editor TextArea queDesc
         $editorConfigs = [];
@@ -163,9 +165,9 @@ class Question extends \XoopsObject
         $editorConfigs['width'] = '100%';
         $editorConfigs['height'] = '400px';
         $editorConfigs['editor'] = $editor;
-        $queDescField = new \XoopsFormEditor(\_MA_WGEVENTS_QUESTION_DESC, 'desc', $editorConfigs);
-        //$queDescField = new \XoopsFormTextArea(\_MA_WGEVENTS_QUESTION_DESC, 'desc', $this->getVar('desc', 'e'), 3, 47);
-        $queDescField->setDescription(\_MA_WGEVENTS_QUESTION_DESC_DESC);
+        $queDescField = new \XoopsFormEditor(\_MD_WGEVENTS_QUESTION_DESC, 'desc', $editorConfigs);
+        //$queDescField = new \XoopsFormTextArea(\_MD_WGEVENTS_QUESTION_DESC, 'desc', $this->getVar('desc', 'e'), 3, 47);
+        $queDescField->setDescription(\_MD_WGEVENTS_QUESTION_DESC_DESC);
         if (!$enableDesc) {
             $queDescField->setExtra('disabled="disabled"');
         }
@@ -176,33 +178,33 @@ class Question extends \XoopsObject
         if ('' !== $queValues) {
             $queValuesText = \implode("\n", \unserialize($queValues, ['allowed_classes' => false]));
         }
-        $queValuesField = new \XoopsFormTextArea(\_MA_WGEVENTS_QUESTION_VALUE, 'values', $queValuesText, 5, 47);
-        $queValuesField->setDescription(\_MA_WGEVENTS_QUESTION_VALUE_DESC);
+        $queValuesField = new \XoopsFormTextArea(\_MD_WGEVENTS_QUESTION_VALUE, 'values', $queValuesText, 5, 47);
+        $queValuesField->setDescription(\_MD_WGEVENTS_QUESTION_VALUE_DESC);
         if (!$enableValues) {
             $queValuesField->setExtra('disabled="disabled"');
         }
         $form->addElement($queValuesField);
         // Form Text quePlaceholder
-        $quePlaceholderField = new \XoopsFormText(\_MA_WGEVENTS_QUESTION_PLACEHOLDER, 'placeholder', 50, 255, $this->getVar('placeholder'));
-        $quePlaceholderField->setDescription(\_MA_WGEVENTS_QUESTION_PLACEHOLDER_DESC);
+        $quePlaceholderField = new \XoopsFormText(\_MD_WGEVENTS_QUESTION_PLACEHOLDER, 'placeholder', 50, 255, $this->getVar('placeholder'));
+        $quePlaceholderField->setDescription(\_MD_WGEVENTS_QUESTION_PLACEHOLDER_DESC);
         if (!$enablePlaceholder) {
             $quePlaceholderField->setExtra('disabled="disabled"');
         }
         $form->addElement($quePlaceholderField);
         // Form Radio Yes/No queRequired
         $queRequired = (int)$this->getVar('required');
-        $queRequiredField = new \XoopsFormRadioYN(\_MA_WGEVENTS_QUESTION_REQUIRED, 'required', $queRequired);
-        $queRequiredField->setDescription(\_MA_WGEVENTS_QUESTION_REQUIRED_DESC);
+        $queRequiredField = new \XoopsFormRadioYN(\_MD_WGEVENTS_QUESTION_REQUIRED, 'required', $queRequired);
+        $queRequiredField->setDescription(\_MD_WGEVENTS_QUESTION_REQUIRED_DESC);
         $form->addElement($queRequiredField);
         // Form Radio Yes/No quePrint
         $quePrint = (int)$this->getVar('print');
-        $quePrintField = new \XoopsFormRadioYN(\_MA_WGEVENTS_QUESTION_PRINT, 'print', $quePrint);
-        $quePrintField->setDescription(\_MA_WGEVENTS_QUESTION_PRINT_DESC);
+        $quePrintField = new \XoopsFormRadioYN(\_MD_WGEVENTS_QUESTION_PRINT, 'print', $quePrint);
+        $quePrintField->setDescription(\_MD_WGEVENTS_QUESTION_PRINT_DESC);
         $form->addElement($quePrintField);
         // Form Text queWeight
         $queWeight = $this->isNew() ? $questionHandler->getNextWeight($evId) : $this->getVar('weight');
         if ($isAdmin) {
-            $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_WEIGHT, 'weight', 50, 255, $queWeight));
+            $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_WEIGHT, 'weight', 50, 255, $queWeight));
         } else {
             $form->addElement(new \XoopsFormHidden('weight', $queWeight));
         }
@@ -212,8 +214,8 @@ class Question extends \XoopsObject
         if ($isAdmin) {
             // Form Text Date Select queDatecreated
             $queDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-            $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $queDatecreated));
-            $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $queSubmitter));
+            $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $queDatecreated));
+            $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $queSubmitter));
         } else {
             $form->addElement(new \XoopsFormHidden('datecreated_int', \time()));
             $form->addElement(new \XoopsFormHidden('submitter', $queSubmitter));
@@ -232,8 +234,9 @@ class Question extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesQuestions($keys = null, $format = null, $maxDepth = null)
+    public function getValuesQuestions($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $utility = new \XoopsModules\Wgevents\Utility();

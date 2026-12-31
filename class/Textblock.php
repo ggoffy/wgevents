@@ -36,12 +36,12 @@ class Textblock extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -49,6 +49,8 @@ class Textblock extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('catid', \XOBJ_DTYPE_INT);
         $this->initVar('name', \XOBJ_DTYPE_TXTBOX);
@@ -73,42 +75,42 @@ class Textblock extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = Helper::getInstance();
         //$categoryHandler = $helper->getHandler('Category');
         $textblockHandler = $helper->getHandler('Textblock');
 
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin = (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
-        $title = $this->isNew() ? \_MA_WGEVENTS_TEXTBLOCK_ADD : \_MA_WGEVENTS_TEXTBLOCK_EDIT;
+        $title = $this->isNew() ? \_MD_WGEVENTS_TEXTBLOCK_ADD : \_MD_WGEVENTS_TEXTBLOCK_EDIT;
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
         $form = new \XoopsThemeForm($title, 'formTextblock', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
         // Form Table categories
         /*  for the moment textblocks are valid for all categories
-        $evCatidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENT_CATID, 'catid', $this->getVar('catid'));
+        $evCatidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENT_CATID, 'catid', $this->getVar('catid'));
         $evCatidSelect->addOptionArray($categoryHandler->getList());
         $form->addElement($evCatidSelect);
         */
         // Form Text tbName
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_TEXTBLOCK_NAME, 'name', 50, 255, $this->getVar('name')));
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_TEXTBLOCK_NAME, 'name', 50, 255, $this->getVar('name')));
         // Form Editor DhtmlTextArea tbText
         $editorConfigs = [];
         if ($isAdmin) {
@@ -123,23 +125,23 @@ class Textblock extends \XoopsObject
         $editorConfigs['width'] = '100%';
         $editorConfigs['height'] = '400px';
         $editorConfigs['editor'] = $editor;
-        $form->addElement(new \XoopsFormEditor(\_MA_WGEVENTS_TEXTBLOCK_TEXT, 'text', $editorConfigs));
+        $form->addElement(new \XoopsFormEditor(\_MD_WGEVENTS_TEXTBLOCK_TEXT, 'text', $editorConfigs));
         // Form select tbClass
         $tbClass = $this->isNew() ? Constants::TEXTBLOCK_CLASS_PRIVATE : $this->getVar('class');
-        $tbclassSelect = new \XoopsFormSelect(\_MA_WGEVENTS_TEXTBLOCK_CLASS, 'class', $tbClass);
-        $tbclassSelect->addOption(Constants::TEXTBLOCK_CLASS_PRIVATE, \_MA_WGEVENTS_TEXTBLOCK_CLASS_PRIVATE);
-        $tbclassSelect->addOption(Constants::TEXTBLOCK_CLASS_PUBLIC, \_MA_WGEVENTS_TEXTBLOCK_CLASS_PUBLIC);
+        $tbclassSelect = new \XoopsFormSelect(\_MD_WGEVENTS_TEXTBLOCK_CLASS, 'class', $tbClass);
+        $tbclassSelect->addOption(Constants::TEXTBLOCK_CLASS_PRIVATE, \_MD_WGEVENTS_TEXTBLOCK_CLASS_PRIVATE);
+        $tbclassSelect->addOption(Constants::TEXTBLOCK_CLASS_PUBLIC, \_MD_WGEVENTS_TEXTBLOCK_CLASS_PUBLIC);
         $form->addElement($tbclassSelect);
         // Form Text tbWeight
         $tbWeight = $this->isNew() ? $textblockHandler->getNextWeight() : $this->getVar('weight');
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_WEIGHT, 'weight', 50, 255, $tbWeight));
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_WEIGHT, 'weight', 50, 255, $tbWeight));
         // Form Text Date Select tbDatecreated
         $tbDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $tbDatecreated));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $tbDatecreated));
         // Form Select User tbSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $tbSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $tbSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $tbSubmitter));
 
         // To Save
         $form->addElement(new \XoopsFormHidden('op', 'save'));
@@ -155,8 +157,9 @@ class Textblock extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesTextblocks($keys = null, $format = null, $maxDepth = null)
+    public function getValuesTextblocks($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $utility = new \XoopsModules\Wgevents\Utility();
@@ -172,7 +175,7 @@ class Textblock extends \XoopsObject
         $ret['text_text']        = $this->getVar('text', 'e');
         $ret['text_short']       = $utility::truncateHtml($ret['text'], $editorMaxchar);
         $ret['cat_text']         = $this->getVar('catid');
-        $ret['class_text']       = Constants::TEXTBLOCK_CLASS_PUBLIC == $this->getVar('class') ? \_MA_WGEVENTS_TEXTBLOCK_CLASS_PUBLIC : \_MA_WGEVENTS_TEXTBLOCK_CLASS_PRIVATE;
+        $ret['class_text']       = Constants::TEXTBLOCK_CLASS_PUBLIC == $this->getVar('class') ? \_MD_WGEVENTS_TEXTBLOCK_CLASS_PUBLIC : \_MD_WGEVENTS_TEXTBLOCK_CLASS_PRIVATE;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 's');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));
         return $ret;

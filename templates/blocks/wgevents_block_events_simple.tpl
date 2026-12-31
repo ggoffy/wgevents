@@ -9,7 +9,7 @@
             <div class='col-xs-8 col-8 left'>
                 <p><{$event.name}></p>
                 <p><{$event.datefrom_text}></p>
-                <p><a href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}></a></p>
+                <p><a href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}></a></p>
             </div>
         </div>
     <{/foreach}>

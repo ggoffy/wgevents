@@ -27,7 +27,7 @@ use XoopsModules\Wgevents\{
     Common\Resizer
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $templateMain = 'wgevents_admin_import.tpl';
 $moduleDirName = \basename(\dirname(__DIR__));
 
@@ -81,9 +81,12 @@ switch ($op) {
         if ($cats) {
             // delete all existing data
             $categoryHandler->deleteAll();
-            $GLOBALS['xoopsDB']->queryF('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_category') . ' AUTO_INCREMENT = 1');
+            $GLOBALS['xoopsDB']->exec('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_category') . ' AUTO_INCREMENT = 1');
             // read categories
-            $result = $GLOBALS['xoopsDB']->queryF('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('apcal_cat'));
+            $result = $GLOBALS['xoopsDB']->query('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('apcal_cat'));
+            if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+                return;
+            }
             while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
                 $catsCount++;
                 $categoryObj = $categoryHandler->create();
@@ -116,9 +119,12 @@ switch ($op) {
         $delSource      = Request::getBool('del_source');
         // delete all existing data
         $eventHandler->deleteAll();
-        $GLOBALS['xoopsDB']->queryF('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' AUTO_INCREMENT = 1');
+        $GLOBALS['xoopsDB']->exec('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' AUTO_INCREMENT = 1');
         // read events
-        $result  = $GLOBALS['xoopsDB']->queryF('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('apcal_event') . ' WHERE start<=' . $dateTo . ' AND end>=' . $dateFrom . ' ORDER BY start ASC');
+        $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('apcal_event') . ' WHERE start<=' . $dateTo . ' AND end>=' . $dateFrom . ' ORDER BY start ASC');
+        if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+            return;
+        }
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
             $eventsCount++;
             $eventObj = $eventHandler->create();
@@ -136,7 +142,10 @@ switch ($op) {
                 $dest = $imgTarget . '/blank.gif';
                 Utility::copyFile($fileBlank, $dest);
             }
-            $resultPics  = $GLOBALS['xoopsDB']->queryF('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('apcal_pictures') . ' WHERE event_id=' . $row['id'] . ' AND main_pic=1');
+            $resultPics  = $GLOBALS['xoopsDB']->query('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('apcal_pictures') . ' WHERE event_id=' . $row['id'] . ' AND main_pic=1');
+            if (!$GLOBALS['xoopsDB']->isResultSet($resultPics)) {
+                return;
+            }
             while ($rowPic = $GLOBALS['xoopsDB']->fetchArray($resultPics)) {
                 // copy image into wgevents upload folder
                 $imgSource = XOOPS_ROOT_PATH . '/uploads/apcal/' . $rowPic['picture'];
@@ -196,7 +205,7 @@ switch ($op) {
         }
         if ($delSource && \count($deleteArr) > 0) {
             foreach ($deleteArr as $idSource) {
-                $GLOBALS['xoopsDB']->queryF('DELETE FROM `' . $GLOBALS['xoopsDB']->prefix('apcal_event') . '` WHERE `' . $GLOBALS['xoopsDB']->prefix('apcal_event') . '`.`id` = ' . $idSource);
+                $GLOBALS['xoopsDB']->exec('DELETE FROM `' . $GLOBALS['xoopsDB']->prefix('apcal_event') . '` WHERE `' . $GLOBALS['xoopsDB']->prefix('apcal_event') . '`.`id` = ' . $idSource);
             }
         }
         $modulesList[] = ['name' => \_AM_WGEVENTS_IMPORT_APCAL, 'catsResult' => \sprintf(_AM_WGEVENTS_IMPORT_RESULT_OF, $catsImported, $catsCount), 'eventsResult'=> \sprintf(_AM_WGEVENTS_IMPORT_RESULT_OF, $eventsImported, $eventsCount)];
@@ -219,9 +228,12 @@ switch ($op) {
         if ($cats) {
             // delete all existing data
             $categoryHandler->deleteAll();
-            $GLOBALS['xoopsDB']->queryF('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_category') . ' AUTO_INCREMENT = 1');
+            $GLOBALS['xoopsDB']->exec('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_category') . ' AUTO_INCREMENT = 1');
             // read categories
-            $result = $GLOBALS['xoopsDB']->queryF('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('extcal_cat'));
+            $result = $GLOBALS['xoopsDB']->query('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('extcal_cat'));
+            if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+                return;
+            }
             while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
                 $catsCount++;
                 $categoryObj = $categoryHandler->create();
@@ -276,9 +288,12 @@ switch ($op) {
         $delSource      = Request::getBool('del_source');
         // delete all existing data
         $eventHandler->deleteAll();
-        $GLOBALS['xoopsDB']->queryF('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' AUTO_INCREMENT = 1');
+        $GLOBALS['xoopsDB']->exec('ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' AUTO_INCREMENT = 1');
         // read events
-        $result  = $GLOBALS['xoopsDB']->queryF('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('extcal_event') . ' WHERE event_start<=' . $dateTo . ' AND event_end>=' . $dateFrom . ' ORDER BY event_start ASC');
+        $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('extcal_event') . ' WHERE event_start<=' . $dateTo . ' AND event_end>=' . $dateFrom . ' ORDER BY event_start ASC');
+        if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+            return;
+        }
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
             $eventsCount++;
             $eventObj = $eventHandler->create();
@@ -324,7 +339,10 @@ switch ($op) {
             $eventObj->setVar('email', $row['event_email']);
             //TODO
             $location = '';
-            $resultLoc  = $GLOBALS['xoopsDB']->queryF('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('extcal_location') . ' WHERE id=' . $row['event_location']);
+            $resultLoc  = $GLOBALS['xoopsDB']->query('SELECT * FROM ' . $GLOBALS['xoopsDB']->prefix('extcal_location') . ' WHERE id=' . $row['event_location']);
+            if (!$GLOBALS['xoopsDB']->isResultSet($resultLoc)) {
+                return;
+            }
             while ($rowLoc = $GLOBALS['xoopsDB']->fetchArray($resultLoc)) {
                 $location .= $rowLoc['nom'] . PHP_EOL;
                 if ('' !== (string)$rowLoc['adresse']) {
@@ -385,7 +403,7 @@ switch ($op) {
         }
         if ($delSource && \count($deleteArr) > 0) {
             foreach ($deleteArr as $idSource) {
-                $GLOBALS['xoopsDB']->queryF('DELETE FROM `' . $GLOBALS['xoopsDB']->prefix('extcal_event') . '` WHERE `' . $GLOBALS['xoopsDB']->prefix('extcal_event') . '`.`event_id` = ' . $idSource);
+                $GLOBALS['xoopsDB']->exec('DELETE FROM `' . $GLOBALS['xoopsDB']->prefix('extcal_event') . '` WHERE `' . $GLOBALS['xoopsDB']->prefix('extcal_event') . '`.`event_id` = ' . $idSource);
             }
         }
         $modulesList[] = ['name' => \_AM_WGEVENTS_IMPORT_EXTCAL, 'catsResult' => \sprintf(_AM_WGEVENTS_IMPORT_RESULT_OF, $catsImported, $catsCount), 'eventsResult'=> \sprintf(_AM_WGEVENTS_IMPORT_RESULT_OF, $eventsImported, $eventsCount)];
@@ -393,4 +411,4 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('showData', true);
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

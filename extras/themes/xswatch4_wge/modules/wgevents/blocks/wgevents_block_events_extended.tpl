@@ -10,7 +10,7 @@
                 <h4><{$event.name}></h4>
                 <p class="wge-block-date"><{$event.datefrom_text|default:''}></p>
                 <p class="wge-block-desc"><{$event.desc_short_user|default:''}></p>
-                <p><a class="wge-block-btn-show" href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MA_WGEVENTS_EVENT_DETAILS}></a></p>
+                <p><a class="wge-block-btn-show" href='<{$wgevents_url|default:false}>/event.php?op=show&amp;id=<{$event.id}>' title='<{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}>'><{$smarty.const._MD_WGEVENTS_EVENT_DETAILS}></a></p>
             </div>
         </div>
     <{/foreach}>

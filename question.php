@@ -26,7 +26,7 @@ use XoopsModules\Wgevents\{
     Common
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_question.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -46,7 +46,7 @@ $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_INDEX, 'link' => 'index.php'];
 
 $GLOBALS['xoopsTpl']->assign('addEvid', $queEvid);
 
@@ -69,26 +69,26 @@ switch ($op) {
         // get default fields
         $regdefaults = [];
         $regdefaults[] = [
-            'type_text' => \_MA_WGEVENTS_FIELD_TEXTBOX,
-            'caption' => \_MA_WGEVENTS_REGISTRATION_FIRSTNAME,
+            'type_text' => \_MD_WGEVENTS_FIELD_TEXTBOX,
+            'caption' => \_MD_WGEVENTS_REGISTRATION_FIRSTNAME,
             'value_list' => '',
-            'placeholder' => \_MA_WGEVENTS_REGISTRATION_FIRSTNAME_PLACEHOLDER,
+            'placeholder' => \_MD_WGEVENTS_REGISTRATION_FIRSTNAME_PLACEHOLDER,
             'required' => \_YES,
             'print' => \_YES
         ];
         $regdefaults[] = [
-            'type_text' => \_MA_WGEVENTS_FIELD_TEXTBOX,
-            'caption' => \_MA_WGEVENTS_REGISTRATION_LASTNAME,
+            'type_text' => \_MD_WGEVENTS_FIELD_TEXTBOX,
+            'caption' => \_MD_WGEVENTS_REGISTRATION_LASTNAME,
             'value_list' => '',
-            'placeholder' => \_MA_WGEVENTS_REGISTRATION_LASTNAME_PLACEHOLDER,
+            'placeholder' => \_MD_WGEVENTS_REGISTRATION_LASTNAME_PLACEHOLDER,
             'required' => \_YES,
             'print' => \_YES
         ];
         $regdefaults[] = [
-            'type_text' => \_MA_WGEVENTS_FIELD_TEXTBOX,
-            'caption' => \_MA_WGEVENTS_REGISTRATION_EMAIL,
+            'type_text' => \_MD_WGEVENTS_FIELD_TEXTBOX,
+            'caption' => \_MD_WGEVENTS_REGISTRATION_EMAIL,
             'value_list' => '',
-            'placeholder' => \_MA_WGEVENTS_REGISTRATION_EMAIL_PLACEHOLDER,
+            'placeholder' => \_MD_WGEVENTS_REGISTRATION_EMAIL_PLACEHOLDER,
             'required' => \_YES,
             'print' => \_YES
         ];
@@ -105,7 +105,7 @@ switch ($op) {
         if ('' !== $evName) {
             $xoBreadcrumbs[] = ['title' => $evName];
         }
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_QUESTIONS_LIST];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_QUESTIONS_LIST];
 
         // get question fields
         $crQuestion = new \CriteriaCompo();
@@ -191,7 +191,7 @@ switch ($op) {
         // Insert Data
         if ($questionHandler->insert($questionObj)) {
             // redirect after insert
-            \redirect_header('question.php?op=list&amp;evid=' . $queEvid . '&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('question.php?op=list&evid=' . $queEvid . '&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form Error
         $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
@@ -238,7 +238,7 @@ switch ($op) {
         }
         if ('' === $errors) {
             // redirect after insert
-            \redirect_header('question.php?op=list&amp;evid=' . $queEvid . '&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('question.php?op=list&evid=' . $queEvid . '&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         } else {
             $GLOBALS['xoopsTpl']->assign('error', $errors);
         }
@@ -250,7 +250,7 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
         }
         $questionHandler->createQuestionsDefaultset($queEvid);
-        \redirect_header('question.php?op=list&amp;evid=' . $queEvid . '&amp;start=' . $start . '&amp;limit=' . $limit, 0, \_MA_WGEVENTS_FORM_OK);
+        \redirect_header('question.php?op=list&evid=' . $queEvid . '&start=' . $start . '&limit=' . $limit, 0, \_MD_WGEVENTS_FORM_OK);
         break;
     case 'add_textblock':
         $eventObj = $eventHandler->get($queEvid);
@@ -258,7 +258,7 @@ switch ($op) {
         if (!$permissionsHandler->getPermQuestionsAdmin($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
         }
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_TEXTBLOCK_ADD];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_TEXTBLOCK_ADD];
 
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $crTextblock = new \CriteriaCompo();
@@ -290,7 +290,7 @@ switch ($op) {
         }
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_QUESTION_ADD];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_QUESTION_ADD];
         // Form Create
         $questionObj = $questionHandler->create();
         $questionObj->setVar('evid', $queEvid);
@@ -308,7 +308,7 @@ switch ($op) {
         // Form Create
         $registrationObj = $registrationHandler->create();
         $registrationObj->setVar('evid', $queEvid);
-        $form = $registrationObj->getForm('', true);
+        $form = $registrationObj->getForm(true);
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
         break;
     case 'edit':
@@ -319,10 +319,10 @@ switch ($op) {
         }
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_QUESTION_EDIT];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_QUESTION_EDIT];
         // Check params
         if (0 === $queId) {
-            \redirect_header('question.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('question.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Get Form
         $questionObj = $questionHandler->get($queId);
@@ -333,12 +333,12 @@ switch ($op) {
         break;
     case 'clone':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_QUESTION_CLONE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_QUESTION_CLONE];
         // Request source
         $queIdSource = Request::getInt('id_source');
         // Check params
         if (0 === $queIdSource) {
-            \redirect_header('question.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('question.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Get Form
         $questionObjSource = $questionHandler->get($queIdSource);
@@ -353,25 +353,25 @@ switch ($op) {
         $questionObj->setVar('required', $questionObjSource->getVar('required'));
         $questionObj->setVar('print', $questionObjSource->getVar('print'));
         $questionObj->setVar('weight', $questionObjSource->getVar('weight'));
-        $form = $questionObj->getForm('question.php?op=save');
+        $form = $questionObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
         unset($questionObjSource);
         break;
     case 'delete':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_QUESTION_DELETE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_QUESTION_DELETE];
         // Check params
         if (0 === $queId) {
-            \redirect_header('question.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('question.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $questionObj = $questionHandler->get($queId);
         $queEvid = $questionObj->getVar('evid');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('question.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($questionHandler->delete($questionObj)) {
-                \redirect_header('question.php?list&amp;evid=' . $queEvid, 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('question.php?list&evid=' . $queEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
             }
@@ -379,13 +379,13 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $queId, 'evid' => $queEvid, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_CONFIRMDELETE_QUESTION, $questionObj->getVar('caption')), \_MA_WGEVENTS_CONFIRMDELETE_TITLE, \_MA_WGEVENTS_CONFIRMDELETE_LABEL);
+                \sprintf(\_MD_WGEVENTS_CONFIRMDELETE_QUESTION, $questionObj->getVar('caption')), \_MD_WGEVENTS_CONFIRMDELETE_TITLE, \_MD_WGEVENTS_CONFIRMDELETE_LABEL);
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     case 'order':
-        $order = $_POST['order'];
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $questionObj = $questionHandler->get($order[$i]);
             $questionObj->setVar('weight', $i + 1);
@@ -399,8 +399,8 @@ wgeventsMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keyw
 unset($keywords);
 
 // Description
-wgeventsMetaDescription(\_MA_WGEVENTS_QUESTIONS_DESC);
+wgeventsMetaDescription(\_MD_WGEVENTS_QUESTIONS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/question.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

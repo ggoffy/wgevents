@@ -2,6 +2,8 @@
 
 namespace XoopsModules\Wgevents\SimpleCalendar;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * Simple Calendar
  *
@@ -131,7 +133,7 @@ class SimpleCalendarMini {
     /**
      * @param string[]|null $weekDayNames
      */
-    public function setWeekDayNames( array $weekDayNames = null ) {
+    public function setWeekDayNames( ?array $weekDayNames = null ) {
         if( \is_array($weekDayNames) && \count($weekDayNames) !== 7 ) {
             throw new \InvalidArgumentException('week array must have exactly 7 values');
         }

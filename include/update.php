@@ -16,19 +16,15 @@
  * @param mixed      $module
  * @param null|mixed $prev_version
  * @package        Wgevents
- * @since          1.0
- * @min_xoops      2.5.11
  * @author         Wedega - Email:<webmaster@wedega.com> - Website:<https://wedega.com>
- * @version        $Id: 1.0 update.php 1 Mon 2018-03-19 10:04:53Z XOOPS Project (www.xoops.org) $
  * @copyright      module for xoops
  * @license        GPL 2.0 or later
  */
 
-use XoopsModules\Wgevents\Common\ {
-    Configurator,
-    Migrate,
-    MigrateHelper
-};
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
+use XoopsModules\Wgevents\Common\MigrateHelper;
+use Xmf\Database\Migrate;
 
 /**
  * @param      $module
@@ -53,8 +49,7 @@ function xoops_module_update_wgevents($module, $prev_version = null)
     //wgevents_check_db($module);
     
     // update DB corresponding to sql/mysql.sql
-    $configurator = new Configurator();
-    $migrate = new Migrate($configurator);
+    $migrate = new Migrate($moduleDirName);
     //$migrate->saveCurrentSchema();
 
     $fileSql = \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/sql/mysql.sql';
@@ -77,10 +72,6 @@ function xoops_module_update_wgevents($module, $prev_version = null)
         return false;
     }
 
-    //create copy for XOOPS 2.5.11 Beta 1 and older versions
-    $fileYaml2 = \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . "/sql/{$moduleDirName}_{$moduleVersionOld}_migrate.yml";
-    \copy($fileYaml, $fileYaml2);
-
     // run standard procedure for db migration
     $migrate->getTargetDefinitions();
     $migrate->synchronizeSchema();
@@ -102,6 +93,11 @@ function xoops_module_update_wgevents($module, $prev_version = null)
         \print_r($errors);
     }
 
+    // remove temporary files again
+    if (file_exists($fileYaml)) {
+        unlink($fileYaml);
+    }
+
     return true;
 
 }
@@ -115,13 +111,16 @@ function wgevents_update_fee($module)
 {
     // transform float value into json
     $table   = $GLOBALS['xoopsDB']->prefix('wgevents_event');
-    $result  = $GLOBALS['xoopsDB']->queryF('SELECT * FROM `' . $table . '`');
+    $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM `' . $table . '`');
+    if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+        return null;
+    }
     $numRows = $GLOBALS['xoopsDB']->getRowsNum($result);
     if ($numRows > 0) {
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
             $newValue = \json_encode([[$row['fee'], '']]);
             $sql = 'UPDATE `' . $table . "` SET `fee` = '" . $newValue . "' WHERE `" . $table . '`.`id` = ' . $row['id'];
-            if (!$GLOBALS['xoopsDB']->queryF($sql)) {
+            if (!$GLOBALS['xoopsDB']->exec($sql)) {
                 xoops_error($GLOBALS['xoopsDB']->error() . '<br>' . $sql);
                 $module->setErrors("Error when updating 'fee' in table '$table'.");
             }
@@ -138,14 +137,17 @@ function wgevents_update_subcats($module)
 {
     // fix wrong default value
     $table   = $GLOBALS['xoopsDB']->prefix('wgevents_event');
-    $result  = $GLOBALS['xoopsDB']->queryF('SELECT * FROM `' . $table . '`');
+    $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM `' . $table . '`');
     $numRows = $GLOBALS['xoopsDB']->getRowsNum($result);
     if ($numRows > 0) {
+        if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+            return null;
+        }
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
             if ("'" === (string)$row['subcats']) {
                 $newValue = \serialize([]);
                 $sql = 'UPDATE `' . $table . "` SET `subcats` = '" . $newValue . "' WHERE `" . $table . '`.`id` = ' . $row['id'];
-                if (!$GLOBALS['xoopsDB']->queryF($sql)) {
+                if (!$GLOBALS['xoopsDB']->exec($sql)) {
                     xoops_error($GLOBALS['xoopsDB']->error() . '<br>' . $sql);
                     $module->setErrors("Error when updating 'fee' in table '$table'.");
                 }

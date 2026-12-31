@@ -38,8 +38,8 @@
                 ['<div class="info_content">' +
                     '<h3><{$evmap.name|default:''}></h3>' +
                     '<p><{$evmap.location|default:''}></p>' +
-                    '<p><{$smarty.const._MA_WGEVENTS_EVENT_DATEFROM}>: <{$evmap.from|default:0}></p>' +
-                    '<p><a class="btn btn-primary" href="<{$evmap.url|default:''}>"><{$smarty.const._MA_WGEVENTS_DETAILS}></a></p>' +
+                    '<p><{$smarty.const._MD_WGEVENTS_EVENT_DATEFROM}>: <{$evmap.from|default:0}></p>' +
+                    '<p><a class="btn btn-primary" href="<{$evmap.url|default:''}>"><{$smarty.const._MD_WGEVENTS_DETAILS}></a></p>' +
                 '</div>'],
             <{/foreach}>
         ];

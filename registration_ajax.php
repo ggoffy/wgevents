@@ -28,7 +28,7 @@ use XoopsModules\Wgevents\{
     Utility
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
 $op       = Request::getCmd('op', 'list');
@@ -50,13 +50,13 @@ switch ($op) {
     case 'change_financial':
         if (0 === $regEvid) {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         $eventObj = $eventHandler->get($regEvid);
         if (!is_object($eventObj)) {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         if (!$permissionsHandler->getPermRegistrationsApprove($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
@@ -70,7 +70,7 @@ switch ($op) {
             $registrationObjOld = $registrationHandler->get($regId);
         } else {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         $regFinancial = Request::getInt('changeto');
@@ -100,7 +100,7 @@ switch ($op) {
             $code = base64_encode(implode('||', $codeArr));
             $infotextReg = $registrationHandler->getRegistrationsCompare($registrationObjOld, $regId);
             $singleRegLink = \WGEVENTS_URL . '/registration.php?op=show&verifkey=' . $code;
-            $infotextReg .= PHP_EOL . \sprintf(\_MA_WGEVENTS_MAIL_REG_SINGLE, $singleRegLink) . PHP_EOL;
+            $infotextReg .= PHP_EOL . \sprintf(\_MD_WGEVENTS_MAIL_REG_SINGLE, $singleRegLink) . PHP_EOL;
             $mailParams['infotext'] = $infotextReg;
 
             // send notifications/confirmation emails
@@ -127,13 +127,13 @@ switch ($op) {
     case 'listwait_takeover':
         if (0 === $regEvid) {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         $eventObj = $eventHandler->get($regEvid);
         if (!is_object($eventObj)) {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         if (!$permissionsHandler->getPermRegistrationsApprove($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
@@ -149,7 +149,7 @@ switch ($op) {
             $registrationhistHandler->createHistory($registrationObj, 'update');
         } else {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         $registrationObj->setVar('listwait', 0);
@@ -187,13 +187,13 @@ switch ($op) {
     case 'approve_status':
         if (0 === $regEvid) {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         $eventObj = $eventHandler->get($regEvid);
         if (!is_object($eventObj)) {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         if (!$permissionsHandler->getPermRegistrationsApprove($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
@@ -209,7 +209,7 @@ switch ($op) {
             $registrationhistHandler->createHistory($registrationObj, 'update');
         } else {
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGEVENTS_INVALID_PARAM]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGEVENTS_INVALID_PARAM]);
             break;
         }
         $registrationObj->setVar('listwait', 0);

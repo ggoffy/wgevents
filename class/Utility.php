@@ -26,7 +26,9 @@ namespace XoopsModules\Wgevents;
  * @since
  */
 
-use XoopsModules\Wgevents;
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
+use Xoops\ModuleTools\Common;
 
 /**
  * Class Utility
@@ -50,16 +52,18 @@ class Utility
      * www.gsdesign.ro/blog/cut-html-string-without-breaking-the-tags
      * www.cakephp.org
      *
-     * @param string $text         String to truncate.
-     * @param int    $length       Length of returned string, including ellipsis.
+     * @param null|string $text         String to truncate.
+     * @param int $length       Length of returned string, including ellipsis.
      * @param string $ending       Ending to be appended to the trimmed string.
-     * @param bool   $exact        If false, $text will not be cut mid-word
-     * @param bool   $considerHtml If true, HTML tags would be handled correctly
+     * @param bool $exact        If false, $text will not be cut mid-word
+     * @param bool $considerHtml If true, HTML tags would be handled correctly
      *
      * @return string Trimmed string.
      */
-    public static function truncateHtml($text, $length = 100, $ending = '...', $exact = false, $considerHtml = true)
+    public static function truncateHtml(?string $text, int $length = 100, string $ending = '...', bool $exact = false, bool $considerHtml = true): string
     {
+        $text ??= '';
+
         if ($considerHtml) {
             // if the plain text is shorter than the maximum length, return the whole text
             if (\mb_strlen(\preg_replace('/<.*?' . '>/', '', $text)) <= $length) {
@@ -156,7 +160,8 @@ class Utility
      * @param  float $float
      * @return string
      */
-    public static function FloatToString($float) {
+    public static function FloatToString(float $float): string
+    {
 
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         $dec = $helper->getConfig('sep_comma');
@@ -171,7 +176,8 @@ class Utility
      * @param  string $str
      * @return float
      */
-    public static function StringToFloat($str) {
+    public static function StringToFloat(string $str): float
+    {
 
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         $dec = $helper->getConfig('sep_comma');
@@ -187,48 +193,48 @@ class Utility
 
     /**
      * @public function to get text of status
-     * @param $status
+     * @param int $status
      * @return string
      */
-    public static function getStatusText($status)
+    public static function getStatusText(int $status): string
     {
         switch ($status) {
-            case '':
+            case 0:
             default:
                 $status_text = 'invalid status';
                 break;
             case Constants::STATUS_NONE:
-                $status_text = \_MA_WGEVENTS_STATUS_NONE;
+                $status_text = \_MD_WGEVENTS_STATUS_NONE;
                 break;
             case Constants::STATUS_OFFLINE:
-                $status_text = \_MA_WGEVENTS_STATUS_OFFLINE;
+                $status_text = \_MD_WGEVENTS_STATUS_OFFLINE;
                 break;
             case Constants::STATUS_ONLINE:
-                $status_text = \_MA_WGEVENTS_STATUS_ONLINE;
+                $status_text = \_MD_WGEVENTS_STATUS_ONLINE;
                 break;
             case Constants::STATUS_SUBMITTED:
-                $status_text = \_MA_WGEVENTS_STATUS_SUBMITTED;
+                $status_text = \_MD_WGEVENTS_STATUS_SUBMITTED;
                 break;
             case Constants::STATUS_VERIFIED:
-                $status_text = \_MA_WGEVENTS_STATUS_VERIFIED;
+                $status_text = \_MD_WGEVENTS_STATUS_VERIFIED;
                 break;
             case Constants::STATUS_APPROVED:
-                $status_text = \_MA_WGEVENTS_STATUS_APPROVED;
+                $status_text = \_MD_WGEVENTS_STATUS_APPROVED;
                 break;
             case Constants::STATUS_LOCKED:
-                $status_text = \_MA_WGEVENTS_STATUS_LOCKED;
+                $status_text = \_MD_WGEVENTS_STATUS_LOCKED;
                 break;
             case Constants::STATUS_CANCELED:
-                $status_text = \_MA_WGEVENTS_STATUS_CANCELED;
+                $status_text = \_MD_WGEVENTS_STATUS_CANCELED;
                 break;
             case Constants::STATUS_PENDING:
-                $status_text = \_MA_WGEVENTS_STATUS_PENDING;
+                $status_text = \_MD_WGEVENTS_STATUS_PENDING;
                 break;
             case Constants::STATUS_PROCESSING:
-                $status_text = \_MA_WGEVENTS_STATUS_PROCESSING;
+                $status_text = \_MD_WGEVENTS_STATUS_PROCESSING;
                 break;
             case Constants::STATUS_DONE:
-                $status_text = \_MA_WGEVENTS_STATUS_DONE;
+                $status_text = \_MD_WGEVENTS_STATUS_DONE;
                 break;
         }
 
@@ -238,10 +244,10 @@ class Utility
 
     /**
      * @public function to get text of salutation
-     * @param $salutation
+     * @param int $salutation
      * @return string
      */
-    public static function getSalutationText($salutation)
+    public static function getSalutationText(int $salutation): string
     {
         switch ($salutation) {
             case Constants::SALUTATION_NONE:
@@ -249,10 +255,10 @@ class Utility
                 $salutation_text = '';
                 break;
             case Constants::SALUTATION_MEN:
-                $salutation_text = \_MA_WGEVENTS_REGISTRATION_SALUTATION_MEN;
+                $salutation_text = \_MD_WGEVENTS_REGISTRATION_SALUTATION_MEN;
                 break;
             case Constants::SALUTATION_WOMEN:
-                $salutation_text = \_MA_WGEVENTS_REGISTRATION_SALUTATION_WOMEN;
+                $salutation_text = \_MD_WGEVENTS_REGISTRATION_SALUTATION_WOMEN;
                 break;
         }
 
@@ -262,46 +268,30 @@ class Utility
 
     /**
      * @public function to get text of salutation
-     * @param $financial
+     * @param int $financial
      * @return string
      */
-    public static function getFinancialText($financial)
+    public static function getFinancialText(int $financial): string
     {
-        switch ($financial) {
-            case Constants::FINANCIAL_UNPAID:
-                $financial_text = \_MA_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID;
-                break;
-            case Constants::FINANCIAL_PAID:
-                $financial_text = \_MA_WGEVENTS_REGISTRATION_FINANCIAL_PAID;
-                break;
-            case -1:
-            default:
-                $financial_text = 'Invalid financial';
-                break;
-        }
-
-        return $financial_text;
+        return match ($financial) {
+            Constants::FINANCIAL_UNPAID => \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID,
+            Constants::FINANCIAL_PAID => \_MD_WGEVENTS_REGISTRATION_FINANCIAL_PAID,
+            default => 'Invalid financial',
+        };
 
     }
 
     /**
      * @public function to get text of waiting list
-     * @param $listwait
+     * @param int $listwait
      * @return string
      */
-    public static function getListWaitText($listwait)
+    public static function getListWaitText(int $listwait): string
     {
-        switch ($listwait) {
-            case 1:
-                $listwait_text = \_MA_WGEVENTS_REGISTRATION_LISTWAIT_Y;
-                break;
-            case 0:
-            default:
-            $listwait_text = \_MA_WGEVENTS_REGISTRATION_LISTWAIT_N;
-                break;
-        }
-
-        return $listwait_text;
+        return match ($listwait) {
+            1 => \_MD_WGEVENTS_REGISTRATION_LISTWAIT_Y,
+            default => \_MD_WGEVENTS_REGISTRATION_LISTWAIT_N,
+        };
 
     }
 }

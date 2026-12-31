@@ -6,10 +6,10 @@
     $(document).ready(function() {
         var opts = {
             slicePoint: <{$user_maxchar|default:100}>,
-                expandText:'<{$smarty.const._MA_WGEVENTS_READMORE}>',
+                expandText:'<{$smarty.const._MD_WGEVENTS_READMORE}>',
                     moreLinkClass:'btn btn-success btn-sm',
                     expandSpeed: 500,
-                    userCollapseText:'<{$smarty.const._MA_WGEVENTS_READLESS}>',
+                    userCollapseText:'<{$smarty.const._MD_WGEVENTS_READLESS}>',
                         lessLinkClass:'btn btn-success btn-sm',
                         expandEffect: 'slideDown',
                         collapseEffect: 'slideUp',

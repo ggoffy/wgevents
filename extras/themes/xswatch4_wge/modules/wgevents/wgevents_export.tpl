@@ -24,13 +24,13 @@
             <thead>
             <tr class='head wge-export-thead-tr'>
                 <th class="center">&nbsp;</th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_CATID}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_NAME}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOGO}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DESC}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DATEFROM}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_DATETO}></th>
-                <th class="center"><{$smarty.const._MA_WGEVENTS_EVENT_LOCATION}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_CATID}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_NAME}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOGO}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DESC}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DATEFROM}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_DATETO}></th>
+                <th class="center"><{$smarty.const._MD_WGEVENTS_EVENT_LOCATION}></th>
             </tr>
             </thead>
             <tbody>
@@ -54,10 +54,10 @@
                     <td class='center wge-export-checkbox'>
                         <input type="checkbox" name="all_events" id="all_events" title="all_events" value="1" checked="" onclick="toggleAllEvents()">
                     </td>
-                    <td colspan="2" class='left'><{$smarty.const._MA_WGEVENTS_SELECT_ALL}></td>
+                    <td colspan="2" class='left'><{$smarty.const._MD_WGEVENTS_SELECT_ALL}></td>
                     <td colspan="5" class='right'>
-                        <input type="submit" onclick="submit();" class="btn btn-primary" name="export_excel" id="export_excel" value="<{$smarty.const._MA_WGEVENTS_OUTPUT_EXCEL}>" title="<{$smarty.const._MA_WGEVENTS_OUTPUT_EXCEL}>">
-                        <input type="submit" onclick="submit();" class="btn btn-primary" name="export_ics" id="export_ics" value="<{$smarty.const._MA_WGEVENTS_OUTPUT_ICS}>" title="<{$smarty.const._MA_WGEVENTS_OUTPUT_ICS}>">
+                        <input type="submit" onclick="submit();" class="btn btn-primary" name="export_excel" id="export_excel" value="<{$smarty.const._MD_WGEVENTS_OUTPUT_EXCEL}>" title="<{$smarty.const._MD_WGEVENTS_OUTPUT_EXCEL}>">
+                        <input type="submit" onclick="submit();" class="btn btn-primary" name="export_ics" id="export_ics" value="<{$smarty.const._MD_WGEVENTS_OUTPUT_ICS}>" title="<{$smarty.const._MD_WGEVENTS_OUTPUT_ICS}>">
                     </td>
                 </tr>
             </tfoot>

@@ -26,6 +26,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\{
     Constants,
@@ -64,7 +66,7 @@ class TaskHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -74,20 +76,20 @@ class TaskHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Task in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountTasks($start = 0, $limit = 0, $sort = 'id', $order = 'ASC')
+    public function getCountTasks(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'ASC'): int
     {
         $crCountTasks = new \CriteriaCompo();
         $crCountTasks = $this->getTasksCriteria($crCountTasks, $start, $limit, $sort, $order);
@@ -96,13 +98,13 @@ class TaskHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Task in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllTasks($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllTasks(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): array
     {
         $crAllTasks = new \CriteriaCompo();
         $crAllTasks = $this->getTasksCriteria($crAllTasks, $start, $limit, $sort, $order);
@@ -111,14 +113,14 @@ class TaskHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Task
-     * @param        $crTasks
-     * @param int    $start
-     * @param int    $limit
+     * @param \CriteriaCompo $crTasks
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getTasksCriteria($crTasks, $start, $limit, $sort, $order)
+    private function getTasksCriteria(\CriteriaCompo $crTasks, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crTasks->setStart($start);
         $crTasks->setLimit($limit);
@@ -131,7 +133,7 @@ class TaskHandler extends \XoopsPersistableObjectHandler
      * Get count open tasks for cron.php
      * @return int
      */
-    public function getCountTasksOpen()
+    public function getCountTasksOpen(): int
     {
         $crTask = new \CriteriaCompo();
         $crTask->add(new \Criteria('status', Constants::STATUS_DONE, '<'));
@@ -146,7 +148,7 @@ class TaskHandler extends \XoopsPersistableObjectHandler
      * @param $params
      * @return bool
      */
-    public function createTask($type, $recipient, $params)
+    public function createTask($type, $recipient, $params): bool
     {
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? (int)$GLOBALS['xoopsUser']->uid() : 0;
 
@@ -165,10 +167,11 @@ class TaskHandler extends \XoopsPersistableObjectHandler
 
     /**
      * process all task if limit is not exceeded
-     * @param $log_level
+     * @param int $log_level
      * @return array
+     * @throws \Exception
      */
-    public function processTasks($log_level = 0)
+    public function processTasks(int $log_level = 0): array
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
 

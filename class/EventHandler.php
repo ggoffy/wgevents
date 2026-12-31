@@ -24,6 +24,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\MailHandler;
 
@@ -60,7 +62,7 @@ class EventHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -70,20 +72,20 @@ class EventHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Event in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountEvents($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getCountEvents(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): int
     {
         $crCountEvents = new \CriteriaCompo();
         $crCountEvents = $this->getEventsCriteria($crCountEvents, $start, $limit, $sort, $order);
@@ -92,13 +94,13 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Event in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllEvents($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllEvents(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): array
     {
         $crAllEvents = new \CriteriaCompo();
         $crAllEvents = $this->getEventsCriteria($crAllEvents, $start, $limit, $sort, $order);
@@ -107,14 +109,14 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Event
-     * @param        $crEvent
+     * @param \CriteriaCompo $crEvent
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getEventsCriteria($crEvent, int $start, int $limit, string $sort, string $order)
+    private function getEventsCriteria(\CriteriaCompo $crEvent, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crEvent->setStart($start);
         $crEvent->setLimit($limit);
@@ -125,22 +127,23 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getFormEventSelect($action = false)
+    public function getFormEventSelect(): \XoopsThemeForm
     {
         $helper = Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
-        $form = new \XoopsThemeForm(\_MA_WGEVENTS_EVENT_SELECT, 'form', $action, 'post', true);
+        $form = new \XoopsThemeForm(\_MD_WGEVENTS_EVENT_SELECT, 'form', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
         // Form Table categories
         $eventHandler = $helper->getHandler('Event');
-        $evidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENT_ID, 'evid', 0);
+        $evidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENT_ID, 'evid', 0);
         $evidSelect->addOption('');
         $evidSelect->addOptionArray($eventHandler->getList());
         $evidSelect->setExtra("onchange='submit()'");
@@ -154,11 +157,11 @@ class EventHandler extends \XoopsPersistableObjectHandler
     /**
      * TODO: not in use currently
      * @public function getForm
-     * @param array  $params
+     * @param array $params
      * @param string $action
      * @return Forms\FormInline
      */
-    public function getFormPageNavCounter($params = [], $action = '')
+    public function getFormPageNavCounter(array $params = [], string $action = ''): Forms\FormInline
     {
         if (!$action) {
             $action = $_SERVER['REQUEST_URI'];
@@ -169,7 +172,7 @@ class EventHandler extends \XoopsPersistableObjectHandler
         $form->setExtra('enctype="multipart/form-data"');
         // Form Table categories
         $pageNavTray = new Forms\FormElementTray('', '');
-        $evidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENT_ID, 'limit', $params['limit']);
+        $evidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENT_ID, 'limit', $params['limit']);
         $evidSelect->addOption(10);
         $evidSelect->addOption(20);
         $evidSelect->addOption(30);
@@ -192,20 +195,20 @@ class EventHandler extends \XoopsPersistableObjectHandler
     /**
      * @public function to get events for given params
      *
-     * @param int    $start
-     * @param int    $limit
-     * @param int    $dateFrom      // filter date created from (timestamp)
-     * @param int    $dateTo        // filter date created to (timestamp)
+     * @param int $start
+     * @param int $limit
+     * @param int $dateFrom      // filter date created from (timestamp)
+     * @param int $dateTo        // filter date created to (timestamp)
      * @param string $sortBy
      * @param string $orderBy
      * @param string $op
-     * @param int    $evId
+     * @param int $evId
      * @param string $filter
-     * @param array  $filterCats
-     * @param int    $dateCreated
+     * @param array $filterCats
+     * @param int $dateCreated
      * @return array
      */
-    public function getEvents($start = 0, $limit = 0, $dateFrom = 0, $dateTo = 0, $sortBy = 'datefrom', $orderBy = 'ASC', $op = 'list', $evId = 0, $filter = '', $filterCats = [], $dateCreated = 0)
+    public function getEvents(int $start = 0, int $limit = 0, int $dateFrom = 0, int $dateTo = 0, string $sortBy = 'datefrom', string $orderBy = 'ASC', string $op = 'list', int $evId = 0, string $filter = '', array $filterCats = [], int $dateCreated = 0): array
     {
         $helper = Helper::getInstance();
 
@@ -333,25 +336,26 @@ class EventHandler extends \XoopsPersistableObjectHandler
      * @param  $versionOld
      * @param  $versionNew
      * @return string
+     * @throws \SmartyException
      */
-    public function getEventsCompare($versionOld, $versionNew)
+    public function getEventsCompare($versionOld, $versionNew): string
     {
         $changedValues = [];
         // find changes in important fields of table events
         $fields = [];
-        $fields[] = ['name' => 'name', 'caption' => \_MA_WGEVENTS_EVENT_NAME, 'type' => 'text'];
-        $fields[] = ['name' => 'desc', 'caption' => \_MA_WGEVENTS_EVENT_DESC, 'type' => 'text'];
-        $fields[] = ['name' => 'datefrom', 'caption' => \_MA_WGEVENTS_EVENT_DATEFROM, 'type' => 'datetime'];
-        $fields[] = ['name' => 'dateto', 'caption' => \_MA_WGEVENTS_EVENT_DATETO, 'type' => 'datetime'];
-        $fields[] = ['name' => 'location', 'caption' => \_MA_WGEVENTS_EVENT_LOCATION, 'type' => 'text'];
-        $fields[] = ['name' => 'fee', 'caption' => \_MA_WGEVENTS_EVENT_FEE, 'type' => 'fee'];
+        $fields[] = ['name' => 'name', 'caption' => \_MD_WGEVENTS_EVENT_NAME, 'type' => 'text'];
+        $fields[] = ['name' => 'desc', 'caption' => \_MD_WGEVENTS_EVENT_DESC, 'type' => 'text'];
+        $fields[] = ['name' => 'datefrom', 'caption' => \_MD_WGEVENTS_EVENT_DATEFROM, 'type' => 'datetime'];
+        $fields[] = ['name' => 'dateto', 'caption' => \_MD_WGEVENTS_EVENT_DATETO, 'type' => 'datetime'];
+        $fields[] = ['name' => 'location', 'caption' => \_MD_WGEVENTS_EVENT_LOCATION, 'type' => 'text'];
+        $fields[] = ['name' => 'fee', 'caption' => \_MD_WGEVENTS_EVENT_FEE, 'type' => 'fee'];
 
         foreach ($fields as $field) {
             $valueOld = (string)$versionOld->getVar($field['name']);
             $valueNew = (string)$versionNew->getVar($field['name']);
             if ($valueOld !== $valueNew) {
                 if ('' === $valueNew) {
-                    $valueNew = _MA_WGEVENTS_MAIL_REG_MODIFICATION_DELETED;
+                    $valueNew = _MD_WGEVENTS_MAIL_REG_MODIFICATION_DELETED;
                 }
                 switch ($field['type']) {
                     case 'datetime':
@@ -427,9 +431,8 @@ class EventHandler extends \XoopsPersistableObjectHandler
      * @param  bool $allday
      * @return string
      */
-    public function getDateFromToText($datefrom, $dateto, $allday)
+    public function getDateFromToText($datefrom, $dateto, $allday): string
     {
-        $text       = '';
         $today      = date('d.m.Y', time()) === date('d.m.Y', $datefrom);
         $multiday   = (int)date('j', $dateto) !== (int)date('j', $datefrom);
         /*
@@ -438,9 +441,9 @@ class EventHandler extends \XoopsPersistableObjectHandler
             $days = (1 + date_create(date('d.m.Y', $dateto))->diff(date_create(date('d.m.Y', $datefrom)))->format("%a"));
         }
         */
-        $lng_until  = ' ' . \_MA_WGEVENTS_EVENT_DATEUNTIL . ' ';
-        $lng_today  = \_MA_WGEVENTS_EVENT_TODAY;
-        $lng_allday = \_MA_WGEVENTS_EVENT_ALLDAY;
+        $lng_until  = ' ' . \_MD_WGEVENTS_EVENT_DATEUNTIL . ' ';
+        $lng_today  = \_MD_WGEVENTS_EVENT_TODAY;
+        $lng_allday = \_MD_WGEVENTS_EVENT_ALLDAY;
 
         if ($today) {
             // get all types of today
@@ -478,11 +481,15 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * @public function getFormFilterExport: form for selecting cats and number of lines for export of events
-     * @param bool  $eventDisplayCats
+     * @param $limit
+     * @param $dateFrom
+     * @param $dateTo
+     * @param bool $eventDisplayCats
      * @param array $filterCats
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getFormFilterExport($limit, $dateFrom, $dateTo, $eventDisplayCats = false, $filterCats = [])
+    public function getFormFilterExport($limit, $dateFrom, $dateTo, $eventDisplayCats = false, $filterCats = []): \XoopsThemeForm
     {
         $helper = Helper::getInstance();
 
@@ -503,7 +510,7 @@ class EventHandler extends \XoopsPersistableObjectHandler
             } elseif (\count($filterCats) < \count($catsOnline)) {
                 $cbAll = 0;
             }
-            $catTray = new \XoopsFormElementTray(\_MA_WGEVENTS_CATEGORY_FILTER);
+            $catTray = new \XoopsFormElementTray(\_MD_WGEVENTS_CATEGORY_FILTER);
             // checkbox for(de)select all
             $catAllSelect = new Forms\FormCheckboxInline('', 'all_cats', $cbAll);
             $catAllSelect->addOption(1, _ALL);
@@ -516,11 +523,11 @@ class EventHandler extends \XoopsPersistableObjectHandler
             $form->addElement($catTray);
         }
         // Form Text Date Select evDateto
-        $form->addElement(new \XoopsFormDateTime(\_MA_WGEVENTS_EVENT_DATEFROM, 'datefrom', 15, $dateFrom), true);
+        $form->addElement(new \XoopsFormDateTime(\_MD_WGEVENTS_EVENT_DATEFROM, 'datefrom', 15, $dateFrom), true);
         // Form Text Date Select evDateto
-        $form->addElement(new \XoopsFormDateTime(\_MA_WGEVENTS_EVENT_DATETO, 'dateto', 15, $dateTo));
+        $form->addElement(new \XoopsFormDateTime(\_MD_WGEVENTS_EVENT_DATETO, 'dateto', 15, $dateTo));
         // Form Select for setting limit of events
-        $eventCountSelect = new \XoopsFormSelect(\_MA_WGEVENTS_EVENTS_FILTER_NB, 'limit', $limit);
+        $eventCountSelect = new \XoopsFormSelect(\_MD_WGEVENTS_EVENTS_FILTER_NB, 'limit', $limit);
         $eventCountSelect->addOption(10, 10);
         $eventCountSelect->addOption(20, 20);
         $eventCountSelect->addOption(30, 30);
@@ -528,7 +535,7 @@ class EventHandler extends \XoopsPersistableObjectHandler
         $eventCountSelect->addOption(50, 50);
         $eventCountSelect->addOption(0, _ALL);
         $form->addElement($eventCountSelect);
-        $btnFilter = new \XoopsFormButton('', 'submit', \_MA_WGEVENTS_APPLY_FILTER, 'submit');
+        $btnFilter = new \XoopsFormButton('', 'submit', \_MD_WGEVENTS_APPLY_FILTER, 'submit');
         $btnFilter->setClass('btn btn-success');
         $form->addElement($btnFilter);
 

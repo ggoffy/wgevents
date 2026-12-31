@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_textblock.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -43,7 +43,7 @@ $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_INDEX, 'link' => 'index.php'];
 // Permission
 $permSubmit = $permissionsHandler->getPermTextblocksSubmit();
 $GLOBALS['xoopsTpl']->assign('permSubmit', $permSubmit);
@@ -54,7 +54,7 @@ switch ($op) {
     case 'list':
     default:
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_TEXTBLOCKS_LIST];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_TEXTBLOCKS_LIST];
         $crTextblock = new \CriteriaCompo();
         if ($tbId > 0) {
             $crTextblock->add(new \Criteria('id', $tbId));
@@ -93,7 +93,7 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('xoops_pagetitle', \strip_tags($tbName . ' - ' . $GLOBALS['xoopsModule']->getVar('name')));
             }
         } else {
-            $GLOBALS['xoopsTpl']->assign('error', \_MA_WGEVENTS_TEXTBLOCKS_THEREARENT);
+            $GLOBALS['xoopsTpl']->assign('error', \_MD_WGEVENTS_TEXTBLOCKS_THEREARENT);
             if ($permSubmit) {
                 $GLOBALS['xoopsTpl']->assign('permSubmitFirst', true);
             }
@@ -130,27 +130,27 @@ switch ($op) {
             $mid = $GLOBALS['xoopsModule']->getVar('mid');
             // Permission to view_textblocks
             $grouppermHandler->deleteByModule($mid, 'wgevents_view_textblocks', $newTbId);
-            if (isset($_POST['groups_view_textblocks'])) {
-                foreach ($_POST['groups_view_textblocks'] as $onegroupId) {
+            if (Request::hasVar('groups_view_textblocks', 'POST')) {
+                foreach (Request::getArray('groups_view_textblocks', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_view_textblocks', $newTbId, $onegroupId, $mid);
                 }
             }
             // Permission to submit_textblocks
             $grouppermHandler->deleteByModule($mid, 'wgevents_submit_textblocks', $newTbId);
-            if (isset($_POST['groups_submit_textblocks'])) {
-                foreach ($_POST['groups_submit_textblocks'] as $onegroupId) {
+            if (Request::hasVar('groups_submit_textblocks', 'POST')) {
+                foreach (Request::getArray('groups_submit_textblocks', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_submit_textblocks', $newTbId, $onegroupId, $mid);
                 }
             }
             // Permission to approve_textblocks
             $grouppermHandler->deleteByModule($mid, 'wgevents_approve_textblocks', $newTbId);
-            if (isset($_POST['groups_approve_textblocks'])) {
-                foreach ($_POST['groups_approve_textblocks'] as $onegroupId) {
+            if (Request::hasVar('groups_approve_textblocks', 'POST')) {
+                foreach (Request::getArray('groups_approve_textblocks', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_approve_textblocks', $newTbId, $onegroupId, $mid);
                 }
             }
             // redirect after insert
-            \redirect_header('textblock.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('textblock.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form Error
         $GLOBALS['xoopsTpl']->assign('error', $textblockObj->getHtmlErrors());
@@ -159,7 +159,7 @@ switch ($op) {
         break;
     case 'new':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_TEXTBLOCK_ADD];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_TEXTBLOCK_ADD];
         // Check permissions
         if (!$permissionsHandler->getPermTextblocksSubmit()) {
             \redirect_header('textblock.php?op=list', 3, \_NOPERM);
@@ -171,10 +171,10 @@ switch ($op) {
         break;
     case 'edit':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_TEXTBLOCK_EDIT];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_TEXTBLOCK_EDIT];
         // Check params
         if (0 === $tbId) {
-            \redirect_header('textblock.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('textblock.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Get Form
         $textblockObj = $textblockHandler->get($tbId);
@@ -189,7 +189,7 @@ switch ($op) {
         break;
     case 'clone':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_TEXTBLOCK_CLONE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_TEXTBLOCK_CLONE];
         // Check permissions
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('textblock.php?op=list', 3, \_NOPERM);
@@ -198,7 +198,7 @@ switch ($op) {
         $tbIdSource = Request::getInt('id_source');
         // Check params
         if (0 === $tbIdSource) {
-            \redirect_header('textblock.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('textblock.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Get Form
         $textblockObjSource = $textblockHandler->get($tbIdSource);
@@ -208,23 +208,23 @@ switch ($op) {
         break;
     case 'delete':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_TEXTBLOCK_DELETE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_TEXTBLOCK_DELETE];
         // Check permissions
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('textblock.php?op=list', 3, \_NOPERM);
         }
         // Check params
         if (0 === $tbId) {
-            \redirect_header('textblock.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('textblock.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $textblockObj = $textblockHandler->get($tbId);
         $tbName = $textblockObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('textblock.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($textblockHandler->delete($textblockObj)) {
-                \redirect_header('textblock.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('textblock.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $textblockObj->getHtmlErrors());
             }
@@ -232,7 +232,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $tbId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_CONFIRMDELETE_TEXTBLOCK, $textblockObj->getVar('name')), \_MA_WGEVENTS_CONFIRMDELETE_TITLE, \_MA_WGEVENTS_CONFIRMDELETE_LABEL);
+                \sprintf(\_MD_WGEVENTS_CONFIRMDELETE_TEXTBLOCK, $textblockObj->getVar('name')), \_MD_WGEVENTS_CONFIRMDELETE_TITLE, \_MD_WGEVENTS_CONFIRMDELETE_LABEL);
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -244,8 +244,8 @@ wgeventsMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keyw
 unset($keywords);
 
 // Description
-wgeventsMetaDescription(\_MA_WGEVENTS_TEXTBLOCKS_DESC);
+wgeventsMetaDescription(\_MD_WGEVENTS_TEXTBLOCKS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/textblock.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

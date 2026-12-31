@@ -36,22 +36,22 @@ class Registration extends \XoopsObject
     /**
      * @var int
      */
-    private $start = 0;
+    private int $start = 0;
 
     /**
      * @var int
      */
-    private $limit = 0;
+    private int $limit = 0;
 
     /**
      * @var string
      */
-    private $redir = 'list';
+    private string $redir = 'list';
 
     /**
      * @var string
      */
-    private $verifkeyEdit = '';
+    private string $verifkeyEdit = '';
 
     /**
      * Constructor
@@ -59,6 +59,8 @@ class Registration extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('evid', \XOBJ_DTYPE_INT);
         $this->initVar('salutation', \XOBJ_DTYPE_INT);
@@ -91,20 +93,20 @@ class Registration extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
-        return $GLOBALS['xoopsDB']->getInsertId();
+        return (int) $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
      * @param bool $test
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false, $test = false)
+    public function getForm(bool $test = false): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
 
@@ -113,9 +115,8 @@ class Registration extends \XoopsObject
         $answerHandler = $helper->getHandler('Answer');
         $permissionsHandler = $helper->getHandler('Permission');
 
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin = false;
         if (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) {
             $isAdmin = $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
@@ -123,10 +124,10 @@ class Registration extends \XoopsObject
         $answersExist = true;
         // Title
         if ($this->isNew()) {
-            $title = $test ? \_MA_WGEVENTS_QUESTIONS_PREVIEW : \_MA_WGEVENTS_REGISTRATION_ADD;
+            $title = $test ? \_MD_WGEVENTS_QUESTIONS_PREVIEW : \_MD_WGEVENTS_REGISTRATION_ADD;
             $answersExist = false;
         } else {
-            $title =\_MA_WGEVENTS_REGISTRATION_EDIT;
+            $title =\_MD_WGEVENTS_REGISTRATION_EDIT;
         }
 
         $regEvid = $this->getVar('evid');
@@ -141,34 +142,34 @@ class Registration extends \XoopsObject
         $form = new \XoopsThemeForm($title, 'formRegistration', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
         // Form Table events
-        $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_REGISTRATION_EVID, $eventObj->getVar('name')));
+        $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_REGISTRATION_EVID, $eventObj->getVar('name')));
         $form->addElement(new \XoopsFormHidden('evid', $this->getVar('evid')));
         // Form select regSalutation
-        $regSalutationSelect = new \XoopsFormSelect(\_MA_WGEVENTS_REGISTRATION_SALUTATION, 'salutation', $this->getVar('salutation'));
+        $regSalutationSelect = new \XoopsFormSelect(\_MD_WGEVENTS_REGISTRATION_SALUTATION, 'salutation', $this->getVar('salutation'));
         $regSalutationSelect->addOption(Constants::SALUTATION_NONE, ' ');
-        $regSalutationSelect->addOption(Constants::SALUTATION_MEN, \_MA_WGEVENTS_REGISTRATION_SALUTATION_MEN);
-        $regSalutationSelect->addOption(Constants::SALUTATION_WOMEN, \_MA_WGEVENTS_REGISTRATION_SALUTATION_WOMEN);
+        $regSalutationSelect->addOption(Constants::SALUTATION_MEN, \_MD_WGEVENTS_REGISTRATION_SALUTATION_MEN);
+        $regSalutationSelect->addOption(Constants::SALUTATION_WOMEN, \_MD_WGEVENTS_REGISTRATION_SALUTATION_WOMEN);
         $form->addElement($regSalutationSelect);
         // Form select regFirstname
-        $regFirstname = new Forms\FormText(\_MA_WGEVENTS_REGISTRATION_FIRSTNAME, 'firstname', 50, 255, $this->getVar('firstname'));
-        $regFirstname->setPlaceholder(\_MA_WGEVENTS_REGISTRATION_FIRSTNAME_PLACEHOLDER);
+        $regFirstname = new Forms\FormText(\_MD_WGEVENTS_REGISTRATION_FIRSTNAME, 'firstname', 50, 255, $this->getVar('firstname'));
+        $regFirstname->setPlaceholder(\_MD_WGEVENTS_REGISTRATION_FIRSTNAME_PLACEHOLDER);
         $form->addElement($regFirstname);
         // Form select regLastname
-        $regLastname = new Forms\FormText(\_MA_WGEVENTS_REGISTRATION_LASTNAME, 'lastname', 50, 255, $this->getVar('lastname'));
-        $regLastname->setPlaceholder(\_MA_WGEVENTS_REGISTRATION_LASTNAME_PLACEHOLDER);
+        $regLastname = new Forms\FormText(\_MD_WGEVENTS_REGISTRATION_LASTNAME, 'lastname', 50, 255, $this->getVar('lastname'));
+        $regLastname->setPlaceholder(\_MD_WGEVENTS_REGISTRATION_LASTNAME_PLACEHOLDER);
         $form->addElement($regLastname, true);
         // Form select regEmail
-        $regEmailTray = new Forms\FormElementTray(\_MA_WGEVENTS_REGISTRATION_EMAIL, '<br>');
+        $regEmailTray = new Forms\FormElementTray(\_MD_WGEVENTS_REGISTRATION_EMAIL, '<br>');
         $regEmail = new Forms\FormText('', 'email', 50, 255, $this->getVar('email'));
-        $regEmail->setPlaceholder(\_MA_WGEVENTS_REGISTRATION_EMAIL_PLACEHOLDER);
+        $regEmail->setPlaceholder(\_MD_WGEVENTS_REGISTRATION_EMAIL_PLACEHOLDER);
         if ($eventRegisterForceverif) {
-            $regEmail->setDescription(_MA_WGEVENTS_EVENT_REGISTER_FORCEVERIF_INFO);
+            $regEmail->setDescription(_MD_WGEVENTS_EVENT_REGISTER_FORCEVERIF_INFO);
         }
-        $regEmail->setExtra("onfocusout='emailValidation(\"email\", \"" . \sprintf(\_MA_WGEVENTS_INVALID_EMAIL, \_MA_WGEVENTS_REGISTRATION_EMAIL) . "\")'");
+        $regEmail->setExtra("onfocusout='emailValidation(\"email\", \"" . \sprintf(\_MD_WGEVENTS_INVALID_EMAIL, \_MD_WGEVENTS_REGISTRATION_EMAIL) . "\")'");
         $regEmailTray->addElement($regEmail, $eventRegisterForceverif);
         // Form select regEmailSend
         $regEmailSend = $this->isNew() ? 1 : $this->getVar('email_send');
-        $regEmailRadio = new \XoopsFormRadioYN(\_MA_WGEVENTS_REGISTRATION_EMAIL_CONFIRM, 'email_send', $regEmailSend);
+        $regEmailRadio = new \XoopsFormRadioYN(\_MD_WGEVENTS_REGISTRATION_EMAIL_CONFIRM, 'email_send', $regEmailSend);
         $regEmailTray->addElement($regEmailRadio);
         $form->addElement($regEmailTray);
         // get all questions
@@ -225,7 +226,8 @@ class Registration extends \XoopsObject
                     //Constants::FIELD_SELECTBOX == $queType ||
                     Constants::FIELD_CHECKBOX == $queType ||
                     Constants::FIELD_COMBOBOX == $queType) {
-                        $formelementsHandler->optionsArr = \unserialize($addValue, ['allowed_classes' => false]);
+                        $optionsArr = \unserialize($addValue, ['allowed_classes' => false]);
+                        $formelementsHandler->optionsArr = \is_array($optionsArr) ? $optionsArr : [];
                 }
                 /**/
                 $required = (bool)$questionsAll[$queId]->getVar('required');
@@ -258,24 +260,24 @@ class Registration extends \XoopsObject
         }
         // Form checkbox regGdpr
         $valueGdpr = $permRegistrationsApprove ? 1 : '';
-        $regGdpr = new \XoopsFormCheckBox(\_MA_WGEVENTS_REGISTRATION_GDPR, 'gdpr', $valueGdpr);
-        $regGdpr->addOption(1, \_MA_WGEVENTS_REGISTRATION_GDPR_VALUE);
+        $regGdpr = new \XoopsFormCheckBox(\_MD_WGEVENTS_REGISTRATION_GDPR, 'gdpr', $valueGdpr);
+        $regGdpr->addOption(1, \_MD_WGEVENTS_REGISTRATION_GDPR_VALUE);
         $form->addElement($regGdpr, true);
         // Form Text Date Select regFinancial
         // Form Text Date Select regPaidamount
         $regFinancial = $this->isNew() ? Constants::FINANCIAL_UNPAID : $this->getVar('financial');
         $default0 = '0' . $helper->getConfig('sep_comma') . '00';
-        $regPaidamount = $this->isNew() ? $default0 : Utility::FloatToString($this->getVar('paidamount'));
+        $regPaidamount = $this->isNew() ? $default0 : Utility::FloatToString((float) $this->getVar('paidamount'));
         if ($eventFee > 0 && $permRegistrationsApprove && !$test) {
-            $regFinancialRadio = new \XoopsFormRadio(\_MA_WGEVENTS_REGISTRATION_FINANCIAL, 'financial', $regFinancial);
-            $regFinancialRadio->addOption(Constants::FINANCIAL_UNPAID, \_MA_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID);
-            $regFinancialRadio->addOption(Constants::FINANCIAL_PAID, \_MA_WGEVENTS_REGISTRATION_FINANCIAL_PAID);
+            $regFinancialRadio = new \XoopsFormRadio(\_MD_WGEVENTS_REGISTRATION_FINANCIAL, 'financial', $regFinancial);
+            $regFinancialRadio->addOption(Constants::FINANCIAL_UNPAID, \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID);
+            $regFinancialRadio->addOption(Constants::FINANCIAL_PAID, \_MD_WGEVENTS_REGISTRATION_FINANCIAL_PAID);
             $form->addElement($regFinancialRadio, true);
-            $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_REGISTRATION_PAIDAMOUNT, 'paidamount', 20, 150, $regPaidamount));
+            $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_REGISTRATION_PAIDAMOUNT, 'paidamount', 20, 150, $regPaidamount));
         } else {
             if (!$this->isNew() && $eventFee > 0  && $test) {
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText($regFinancial)));
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_REGISTRATION_PAIDAMOUNT, $regPaidamount));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText((int)$regFinancial)));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_REGISTRATION_PAIDAMOUNT, $regPaidamount));
             }
             $form->addElement(new \XoopsFormHidden('financial', $regFinancial));
             $form->addElement(new \XoopsFormHidden('paidamount', $regPaidamount));
@@ -283,10 +285,10 @@ class Registration extends \XoopsObject
         // Form Radio Yes/No regListwait
         $regListwait = $this->isNew() ? 0 : (int)$this->getVar('listwait');
         if ($eventRegisterMax > 0 && $permRegistrationsApprove && !$test) {
-            $form->addElement(new \XoopsFormRadioYN(\_MA_WGEVENTS_REGISTRATION_LISTWAIT, 'listwait', $regListwait));
+            $form->addElement(new \XoopsFormRadioYN(\_MD_WGEVENTS_REGISTRATION_LISTWAIT, 'listwait', $regListwait));
         } else {
             if ($eventRegisterMax > 0 && $regListwait > 0 && $test) {
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_REGISTRATION_LISTWAIT, \_YES));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_REGISTRATION_LISTWAIT, \_YES));
             }
             $form->addElement(new \XoopsFormHidden('listwait', $regListwait));
         }
@@ -311,33 +313,33 @@ class Registration extends \XoopsObject
         // Form Select User resSubmitter
         $regSubmitter = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         if ($permRegistrationsApprove && !$test) {
-            $regStatusSelect = new \XoopsFormSelect(\_MA_WGEVENTS_STATUS, 'status', $regStatus);
-            $regStatusSelect->addOption(Constants::STATUS_NONE, \_MA_WGEVENTS_STATUS_NONE);
-            $regStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MA_WGEVENTS_STATUS_OFFLINE);
-            $regStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_MA_WGEVENTS_STATUS_SUBMITTED);
-            $regStatusSelect->addOption(Constants::STATUS_VERIFIED, \_MA_WGEVENTS_STATUS_VERIFIED);
-            $regStatusSelect->addOption(Constants::STATUS_APPROVED, \_MA_WGEVENTS_STATUS_APPROVED);
+            $regStatusSelect = new \XoopsFormSelect(\_MD_WGEVENTS_STATUS, 'status', $regStatus);
+            $regStatusSelect->addOption(Constants::STATUS_NONE, \_MD_WGEVENTS_STATUS_NONE);
+            $regStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MD_WGEVENTS_STATUS_OFFLINE);
+            $regStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_MD_WGEVENTS_STATUS_SUBMITTED);
+            $regStatusSelect->addOption(Constants::STATUS_VERIFIED, \_MD_WGEVENTS_STATUS_VERIFIED);
+            $regStatusSelect->addOption(Constants::STATUS_APPROVED, \_MD_WGEVENTS_STATUS_APPROVED);
             $form->addElement($regStatusSelect, true);
         } else {
             if (!$this->isNew() && !$test) {
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_STATUS, Utility::getStatusText($regStatus)));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_STATUS, Utility::getStatusText((int)$regStatus)));
             }
             $form->addElement(new \XoopsFormHidden('status', $regStatus));
         }
         if ($isAdmin) {
-            $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_REGISTRATION_IP, 'ip', 20, 150, $this->getVar('ip')));
-            $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_REGISTRATION_VERIFKEY, 'verifkey', 20, 150, $resVerifkey));
+            $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_REGISTRATION_IP, 'ip', 20, 150, $this->getVar('ip')));
+            $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_REGISTRATION_VERIFKEY, 'verifkey', 20, 150, $resVerifkey));
             // Form Text Date Select queDatecreated
-            $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $regDatecreated));
-            $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $regSubmitter));
+            $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $regDatecreated));
+            $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $regSubmitter));
         } else {
             $form->addElement(new \XoopsFormHidden('ip', $regIp));
             $form->addElement(new \XoopsFormHidden('verifkey', $resVerifkey));
             $form->addElement(new \XoopsFormHidden('datecreated_int', \time()));
             $form->addElement(new \XoopsFormHidden('submitter', $regSubmitter));
             if (!$this->isNew() && !$test) {
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_DATECREATED, \formatTimestamp($regDatecreated, 's')));
-                $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_SUBMITTER, \XoopsUser::getUnameFromId($regSubmitter)));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_DATECREATED, \formatTimestamp($regDatecreated, 's')));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_SUBMITTER, \XoopsUser::getUnameFromId($regSubmitter)));
             }
         }
         // To Save
@@ -357,7 +359,7 @@ class Registration extends \XoopsObject
             $buttonReset = new Forms\FormButton('', 'reset', \_RESET, 'reset');
             $buttonReset->setClass('btn-warning');
             $buttonTray->addElement($buttonReset);
-            $buttonSubmit = new Forms\FormButton('', '_submit', \_MA_WGEVENTS_SAVE, 'submit');
+            $buttonSubmit = new Forms\FormButton('', '_submit', \_MD_WGEVENTS_SAVE, 'submit');
             $buttonSubmit->setClass('btn-primary');
             $buttonTray->addElement($buttonSubmit);
         }
@@ -371,18 +373,19 @@ class Registration extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesRegistrations($keys = null, $format = null, $maxDepth = null)
+    public function getValuesRegistrations($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $ret = $this->getValues($keys, $format, $maxDepth);
         $eventHandler = $helper->getHandler('Event');
         $eventObj = $eventHandler->get($this->getVar('evid'));
         $ret['eventname']        = $eventObj->getVar('name');
-        $ret['salutation_text']  = Utility::getSalutationText($this->getVar('salutation'));
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
-        $ret['financial_text']   = Utility::getFinancialText($this->getVar('financial'));
-        $ret['paidamount_text']  = Utility::FloatToString($this->getVar('paidamount'));
+        $ret['salutation_text']  = Utility::getSalutationText((int) $this->getVar('salutation'));
+        $ret['status_text']      = Utility::getStatusText((int) $this->getVar('status'));
+        $ret['financial_text']   = Utility::getFinancialText((int) $this->getVar('financial'));
+        $ret['paidamount_text']  = Utility::FloatToString((float) $this->getVar('paidamount'));
         $ret['listwait_text']    = (int)$this->getVar('listwait') > 0 ? \_YES : \_NO;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));
@@ -394,7 +397,7 @@ class Registration extends \XoopsObject
      * @param $start
      * @return void
      */
-    public function setStart($start)
+    public function setStart($start): void
     {
         $this->start = $start;
     }
@@ -404,7 +407,7 @@ class Registration extends \XoopsObject
      * @param $limit
      * @return void
      */
-    public function setLimit($limit)
+    public function setLimit($limit): void
     {
         $this->limit = $limit;
     }
@@ -414,7 +417,7 @@ class Registration extends \XoopsObject
      * @param $redir
      * @return void
      */
-    public function setRedir($redir)
+    public function setRedir($redir): void
     {
         $this->redir = $redir;
     }
@@ -424,7 +427,7 @@ class Registration extends \XoopsObject
      * @param $verifkey
      * @return void
      */
-    public function setVerifkeyEdit($verifkey)
+    public function setVerifkeyEdit($verifkey): void
     {
         $this->verifkeyEdit = $verifkey;
     }

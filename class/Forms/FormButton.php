@@ -28,7 +28,8 @@ use XoopsFormButton;
 /**
  * base class
  */
-\xoops_load('\XoopsFormButton');
+\xoops_load('XoopsFormButton');
+\xoops_load('XoopsFormLoader');
 
 /**
  * Create hidden form button
@@ -40,7 +41,7 @@ class FormButton extends \XoopsFormButton
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
         $ret = "<input type='" . $this->getType() . "' class='btn " . $this->getClass() . "' ";
         if ($this->_hidden) {

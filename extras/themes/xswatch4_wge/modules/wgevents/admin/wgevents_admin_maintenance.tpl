@@ -49,7 +49,7 @@
                 <th class='center' style='width:30%'><{$smarty.const._AM_WGEVENTS_MAINTENANCE_DESC}></th>
                 <{if $show_result|default:false}><th class='center' style='width:35%'><{$smarty.const._AM_WGEVENTS_MAINTENANCE_RESULTS}></th>
                 <{else}>
-                <th class='center' style='width:25%'><{$smarty.const._MA_WGEVENTS_ACTION}></th>
+                <th class='center' style='width:25%'><{$smarty.const._MD_WGEVENTS_ACTION}></th>
 				<{/if}>
             </tr>
         </thead>
@@ -65,7 +65,7 @@
 					</td>
 					<{else}>
 					<td class='center'>
-						<p class='maintenance-btn center'><a class='btn' href='maintenance.php?op=invalid_adds_exec' title='<{$smarty.const._MA_WGEVENTS_EXEC}>'><{$smarty.const._MA_WGEVENTS_EXEC}></a></p>
+						<p class='maintenance-btn center'><a class='btn' href='maintenance.php?op=invalid_adds_exec' title='<{$smarty.const._MD_WGEVENTS_EXEC}>'><{$smarty.const._MD_WGEVENTS_EXEC}></a></p>
 					</td>
 					<{/if}>
 				</tr>
@@ -81,7 +81,7 @@
 					</td>
 					<{else}>
 					<td class='center'>
-						<p class='maintenance-btn center'><a class='btn' href='maintenance.php?op=invalid_answers_exec' title='<{$smarty.const._MA_WGEVENTS_EXEC}>'><{$smarty.const._MA_WGEVENTS_EXEC}></a></p>
+						<p class='maintenance-btn center'><a class='btn' href='maintenance.php?op=invalid_answers_exec' title='<{$smarty.const._MD_WGEVENTS_EXEC}>'><{$smarty.const._MD_WGEVENTS_EXEC}></a></p>
 					</td>
 					<{/if}>
 				</tr>
@@ -97,7 +97,7 @@
 					</td>
 					<{else}>
 					<td class='center'>
-						<p class='maintenance-btn center'><a class='btn' href='maintenance.php?op=invalid_regs_exec' title='<{$smarty.const._MA_WGEVENTS_EXEC}>'><{$smarty.const._MA_WGEVENTS_EXEC}></a></p>
+						<p class='maintenance-btn center'><a class='btn' href='maintenance.php?op=invalid_regs_exec' title='<{$smarty.const._MD_WGEVENTS_EXEC}>'><{$smarty.const._MD_WGEVENTS_EXEC}></a></p>
 					</td>
 					<{/if}>
 				</tr>

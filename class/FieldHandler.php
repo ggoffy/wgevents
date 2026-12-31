@@ -23,6 +23,8 @@ namespace XoopsModules\Wgevents;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents;
 
 
@@ -58,7 +60,7 @@ class FieldHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -68,20 +70,20 @@ class FieldHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Field in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountFields($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getCountFields(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): int
     {
         $crCountFields = new \CriteriaCompo();
         $crCountFields = $this->getFieldsCriteria($crCountFields, $start, $limit, $sort, $order);
@@ -90,13 +92,13 @@ class FieldHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Field in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllFields($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getAllFields(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): array
     {
         $crAllFields = new \CriteriaCompo();
         $crAllFields = $this->getFieldsCriteria($crAllFields, $start, $limit, $sort, $order);
@@ -105,14 +107,14 @@ class FieldHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Field
-     * @param        $crField
+     * @param \CriteriaCompo $crField
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getFieldsCriteria($crField, int $start, int $limit, string $sort, string $order)
+    private function getFieldsCriteria(\CriteriaCompo $crField, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crField->setStart($start);
         $crField->setLimit($limit);
@@ -126,7 +128,7 @@ class FieldHandler extends \XoopsPersistableObjectHandler
      *
      * @return int
      */
-    public function getNextWeight()
+    public function getNextWeight(): int
     {
         $nextValue = 0;
 

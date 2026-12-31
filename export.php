@@ -25,7 +25,7 @@ use XoopsModules\Wgevents\ {
     Export\Ics
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_export.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -80,11 +80,11 @@ $new = Request::hasVar('new');
 $data = [];
 if ('xlsx' === $outType) {
     //add field names
-    $data[0] = [\_MA_WGEVENTS_EVENT_CATID, \_MA_WGEVENTS_EVENT_NAME, \_MA_WGEVENTS_EVENT_DESC, \_MA_WGEVENTS_EVENT_DATEFROM, \_MA_WGEVENTS_EVENT_DATETO, \_MA_WGEVENTS_EVENT_LOCATION];
+    $data[0] = [\_MD_WGEVENTS_EVENT_CATID, \_MD_WGEVENTS_EVENT_NAME, \_MD_WGEVENTS_EVENT_DESC, \_MD_WGEVENTS_EVENT_DATEFROM, \_MD_WGEVENTS_EVENT_DATETO, \_MD_WGEVENTS_EVENT_LOCATION];
 }
 $filename = '';
 if ('xlsx' === $outType || 'ics' === $outType) {
-    $filename = \date('Ymd_H_i_s_') . \_MA_WGEVENTS_EVENTS . '.' . $outType;
+    $filename = \date('Ymd_H_i_s_') . \_MD_WGEVENTS_EVENTS . '.' . $outType;
 }
 
 // Define Stylesheet
@@ -96,11 +96,11 @@ $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
 $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
 // Keywords
 $keywords = [];
-$keywords[] = \_MA_WGEVENTS_EVENTS_EXPORT;
-$keywords[] = \_MA_WGEVENTS_OUTPUT_EXCEL;
-$keywords[] = \_MA_WGEVENTS_OUTPUT_ICS;
+$keywords[] = \_MD_WGEVENTS_EVENTS_EXPORT;
+$keywords[] = \_MD_WGEVENTS_OUTPUT_EXCEL;
+$keywords[] = \_MD_WGEVENTS_OUTPUT_ICS;
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_INDEX, 'link' => 'index.php'];
 
 //preferences
 $eventDisplayCats = (string)$helper->getConfig('event_displaycats');
@@ -174,12 +174,12 @@ if ($eventsCount > 0) {
     $GLOBALS['xoopsTpl']->assign('start', $start);
     $GLOBALS['xoopsTpl']->assign('limit', $limit);
 
-    $GLOBALS['xoopsTpl']->assign('xoops_pagetitle', \_MA_WGEVENTS_EVENTS_EXPORT . ' - ' . $GLOBALS['xoopsModule']->getVar('name'));
+    $GLOBALS['xoopsTpl']->assign('xoops_pagetitle', \_MD_WGEVENTS_EVENTS_EXPORT . ' - ' . $GLOBALS['xoopsModule']->getVar('name'));
 
 } elseif (\count($filterCats) > 0) {
-    $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MA_WGEVENTS_INDEX_THEREARENT_EVENTS_FILTER);
+    $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MD_WGEVENTS_INDEX_THEREARENT_EVENTS_FILTER);
 } else {
-    $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MA_WGEVENTS_INDEX_THEREARENT_EVENTS);
+    $GLOBALS['xoopsTpl']->assign('noEventsReason', \_MD_WGEVENTS_INDEX_THEREARENT_EVENTS);
 }
 
 // Keywords
@@ -187,8 +187,8 @@ wgeventsMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keyw
 unset($keywords);
 
 // Description
-wgeventsMetaDescription(\_MA_WGEVENTS_EVENTS_DESC);
+wgeventsMetaDescription(\_MD_WGEVENTS_EVENTS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/event.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

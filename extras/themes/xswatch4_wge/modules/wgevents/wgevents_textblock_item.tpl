@@ -8,7 +8,7 @@
 <div class='panel-foot'>
     <div class='col-sm-12 right wge-spacer2'>
         <{if !$showItem|default:false}>
-            <a class='btn btn-success right wge-btn' href='textblock.php?op=show&amp;id=<{$textblock.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>' title='<{$smarty.const._MA_WGEVENTS_DETAILS}>'><{$smarty.const._MA_WGEVENTS_DETAILS}></a>
+            <a class='btn btn-success right wge-btn' href='textblock.php?op=show&amp;id=<{$textblock.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>' title='<{$smarty.const._MD_WGEVENTS_DETAILS}>'><{$smarty.const._MD_WGEVENTS_DETAILS}></a>
         <{/if}>
         <{if $textblock.permEdit|default:''}>
             <a class='btn btn-primary right wge-btn' href='textblock.php?op=edit&amp;id=<{$textblock.id}>&amp;start=<{$start}>&amp;limit=<{$limit}>' title='<{$smarty.const._EDIT}>'><{$smarty.const._EDIT}></a>
