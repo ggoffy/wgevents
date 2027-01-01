@@ -152,6 +152,11 @@ switch ($op) {
         }
         if ($queId > 0) {
             $questionObj = $questionHandler->get($queId);
+            // a question can be moved to another event, if the user has the right for both events
+            $eventObjOld = \is_object($questionObj) ? $eventHandler->get($questionObj->getVar('evid')) : null;
+            if (!\is_object($eventObjOld) || !$permissionsHandler->getPermQuestionsAdmin($eventObjOld->getVar('submitter'), $eventObjOld->getVar('status'))) {
+                \redirect_header('index.php?op=list', 3, \_NOPERM);
+            }
         } else {
             $questionObj = $questionHandler->create();
         }
@@ -215,6 +220,11 @@ switch ($op) {
         $errors = '';
         foreach (\array_keys($cbTextblocks) as $i) {
             $textblockObj = $textblockHandler->get($i);
+            // use only text blocks which are public or which the user may edit
+            if (!\is_object($textblockObj)
+                || (Constants::TEXTBLOCK_CLASS_PUBLIC !== (int)$textblockObj->getVar('class') && !$permissionsHandler->getPermTextblocksEdit($textblockObj->getVar('submitter')))) {
+                continue;
+            }
 
             $questionObj = $questionHandler->create();
             $questionObj->setVar('evid', $queEvid);
@@ -326,6 +336,9 @@ switch ($op) {
         }
         // Get Form
         $questionObj = $questionHandler->get($queId);
+        if (!\is_object($questionObj) || (int)$questionObj->getVar('evid') !== $queEvid) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
         $questionObj->start = $start;
         $questionObj->limit = $limit;
         $form = $questionObj->getForm();
@@ -342,6 +355,10 @@ switch ($op) {
         }
         // Get Form
         $questionObjSource = $questionHandler->get($queIdSource);
+        $eventObj = \is_object($questionObjSource) ? $eventHandler->get($questionObjSource->getVar('evid')) : null;
+        if (!\is_object($eventObj) || !$permissionsHandler->getPermQuestionsAdmin($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
         $questionObj = $questionHandler->create();
         $questionObj->setVar('evid', $questionObjSource->getVar('evid'));
         $questionObj->setVar('fdid', $questionObjSource->getVar('fdid'));
@@ -365,6 +382,10 @@ switch ($op) {
             \redirect_header('question.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $questionObj = $questionHandler->get($queId);
+        $eventObj = \is_object($questionObj) ? $eventHandler->get($questionObj->getVar('evid')) : null;
+        if (!\is_object($eventObj) || !$permissionsHandler->getPermQuestionsAdmin($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
         $queEvid = $questionObj->getVar('evid');
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
@@ -385,9 +406,18 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = Request::getArray('order', [], 'POST');
-        for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
-            $questionObj = $questionHandler->get($order[$i]);
+        $order = \array_values(Request::getArray('order', [], 'POST'));
+        // check all questions before the first one is changed
+        $questionsOrder = [];
+        foreach ($order as $queIdOrder) {
+            $questionObj = $questionHandler->get((int)$queIdOrder);
+            $eventObj = \is_object($questionObj) ? $eventHandler->get($questionObj->getVar('evid')) : null;
+            if (!\is_object($eventObj) || !$permissionsHandler->getPermQuestionsAdmin($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+                \redirect_header('index.php?op=list', 3, \_NOPERM);
+            }
+            $questionsOrder[] = $questionObj;
+        }
+        foreach ($questionsOrder as $i => $questionObj) {
             $questionObj->setVar('weight', $i + 1);
             $questionHandler->insert($questionObj);
         }

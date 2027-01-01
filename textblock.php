@@ -202,6 +202,9 @@ switch ($op) {
         }
         // Get Form
         $textblockObjSource = $textblockHandler->get($tbIdSource);
+        if (!\is_object($textblockObjSource) || !$permissionsHandler->getPermTextblocksEdit($textblockObjSource->getVar('submitter'))) {
+            \redirect_header('textblock.php?op=list', 3, \_NOPERM);
+        }
         $textblockObj = $textblockObjSource->xoopsClone();
         $form = $textblockObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
@@ -218,6 +221,9 @@ switch ($op) {
             \redirect_header('textblock.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $textblockObj = $textblockHandler->get($tbId);
+        if (!\is_object($textblockObj) || !$permissionsHandler->getPermTextblocksEdit($textblockObj->getVar('submitter'))) {
+            \redirect_header('textblock.php?op=list', 3, \_NOPERM);
+        }
         $tbName = $textblockObj->getVar('name');
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {

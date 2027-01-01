@@ -51,7 +51,7 @@ $modversion = [
     'min_php'             => '8.4',
     'min_xoops'           => '2.7.4 Stable',
     'min_admin'           => '1.2',
-    'min_db'              => ['mysql' => '5.7.8', 'mysqli' => '5.7.8', 'mariadb' => '10.6'],
+    'min_db'              => ['mysql' => '5.5', 'mysqli' => '5.5'],
     'image'               => 'assets/images/logoModule.png',
     'dirname'             => \basename(__DIR__),
     'dirmoduleadmin'      => 'Frameworks/moduleclasses/moduleadmin',

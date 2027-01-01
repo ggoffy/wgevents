@@ -110,7 +110,7 @@ switch ($op) {
         $feeObj->setVar('datecreated', $feeDatecreatedObj->getTimestamp());
         // Insert Data
         if ($feeHandler->insert($feeObj)) {
-                \redirect_header('fee.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGEVENTS_FORM_OK);
+                \redirect_header('fee.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $feeObj->getHtmlErrors());

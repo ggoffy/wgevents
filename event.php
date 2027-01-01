@@ -176,7 +176,7 @@ switch ($op) {
             foreach (\array_keys($eventsAll) as $i) {
                 $events[$i] = $eventsAll[$i]->getValuesEvents();
 
-                $permEdit = $permissionsHandler->getPermEventsEdit($eventsAll[$i]->getVar('submitter'), $eventsAll[$i]->getVar('status')) || $uidCurrent == $eventsAll[$i]->getVar('submitter');
+                $permEdit = $permissionsHandler->getPermEventsEdit($eventsAll[$i]->getVar('submitter'), $eventsAll[$i]->getVar('status')) || ($uidCurrent > 0 && $uidCurrent == $eventsAll[$i]->getVar('submitter'));
                 $events[$i]['permEdit'] = $permEdit;
                 $crQuestion = new \CriteriaCompo();
                 $crQuestion->add(new \Criteria('evid', $i));
@@ -284,11 +284,22 @@ switch ($op) {
         } else {
             $eventObj = $eventHandler->create();
         }
+        // questions can be copied only from an event which the user may copy
+        $idEvSource = Request::getInt('id_source');
+        if ($idEvSource > 0 && Request::getBool('clone_question')) {
+            $eventObjSource = $eventHandler->get($idEvSource);
+            if (!\is_object($eventObjSource) || !$permissionsHandler->getPermEventsClone($eventObjSource->getVar('submitter'))) {
+                \redirect_header('event.php?op=list', 3, \_NOPERM);
+            }
+        }
 
         $uploaderErrors = '';
         $dateErrors = '';
         $catId = Request::getInt('catid');
         $evSubmitter = Request::getInt('submitter');
+        if (!$permissionsHandler->getPermEventsApprove()) {
+            $evSubmitter = $evId > 0 ? (int)$eventObjOld->getVar('submitter') : $uidCurrent;
+        }
 
         $eventObj->setVar('catid', $catId);
         $subCats = \serialize(Request::getArray('subcats'));
@@ -333,7 +344,7 @@ switch ($op) {
             if ($filename > '') {
                 $uploaderErrors .= '<br>' . $uploader->getErrors();
             }
-            $filename = Request::getString('logo');
+            $filename = \basename(Request::getString('logo'));
             if ('' !== $filename) {
                 $eventObj->setVar('logo', $filename);
             }
@@ -444,7 +455,13 @@ switch ($op) {
             $urlRegistration = '';
         }
         $eventObj->setVar('url_registration', $urlRegistration);
-        $eventObj->setVar('status', Request::getInt('status'));
+        // only an approver decides about status and owner, everybody else keeps what the form shows
+        $evNewStatus = Request::getInt('status');
+        if (!$permissionsHandler->getPermEventsApprove()) {
+            $evNewStatus = $evId > 0 ? (int)$eventObjOld->getVar('status')
+                : ($permissionsHandler->getPermEventsApproveAuto() ? Constants::STATUS_APPROVED : Constants::STATUS_SUBMITTED);
+        }
+        $eventObj->setVar('status', $evNewStatus);
         $eventObj->setVar('galid', Request::getInt('galid'));
         $arrGroups = Request::getArray('groups');
         if (in_array('00000', $arrGroups)) {
@@ -458,7 +475,7 @@ switch ($op) {
             $eventDatecreatedObj = \DateTime::createFromFormat(\_SHORTDATESTRING, Request::getString('datecreated'));
             $eventObj->setVar('datecreated', $eventDatecreatedObj->getTimestamp());
         }
-        $eventObj->setVar('submitter', Request::getInt('submitter'));
+        $eventObj->setVar('submitter', $evSubmitter);
         // Insert Data
         if ($eventHandler->insert($eventObj)) {
             $newEvId = $evId > 0 ? $evId : $eventObj->getNewInsertedId();
@@ -575,7 +592,6 @@ switch ($op) {
                 \redirect_header('event.php?op=edit&id=' . $newEvId, 5, $uploaderErrors);
             } elseif ($evRegisterUse) {
                 // clone questions, if event is clone of other event
-                $idEvSource = Request::getInt('id_source');
                 $cloneQuestions = Request::getBool('clone_question');
                 if ($cloneQuestions) {
                     $crQuestion = new \CriteriaCompo();
@@ -714,6 +730,9 @@ switch ($op) {
 
         // Get Form
         $eventObjSource = $eventHandler->get($evIdSource);
+        if (!\is_object($eventObjSource) || !$permissionsHandler->getPermEventsClone($eventObjSource->getVar('submitter'))) {
+            \redirect_header('event.php?op=list', 3, \_NOPERM);
+        }
         $eventObjClone  = $eventHandler->create();
         $vars = $eventObjSource->getVars();
         foreach (\array_keys($vars) as $var) {
@@ -741,6 +760,9 @@ switch ($op) {
             \redirect_header('event.php?op=list', 3, \_MD_WGEVENTS_EVENT_DELETE_ERR);
         }
         $eventObj = $eventHandler->get($evId);
+        if (!\is_object($eventObj) || !$permissionsHandler->getPermEventsEdit($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+            \redirect_header('event.php?op=list', 3, \_NOPERM);
+        }
         $evName = $eventObj->getVar('name');
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
@@ -783,6 +805,9 @@ switch ($op) {
             \redirect_header('event.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $eventObj = $eventHandler->get($evId);
+        if (!\is_object($eventObj) || !$permissionsHandler->getPermEventsEdit($eventObj->getVar('submitter'), $eventObj->getVar('status'))) {
+            \redirect_header('event.php?op=list', 3, \_NOPERM);
+        }
         $evName = $eventObj->getVar('name');
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {

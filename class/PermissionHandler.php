@@ -38,9 +38,9 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      * Constructor
      *
      */
-    public function __construct(\XoopsDatabase $db)
+    public function __construct()
     {
-        parent::__construct($db);
+        parent::__construct();
     }
 
 
@@ -228,9 +228,28 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
             if (isset($xoopsModule) && \is_object($xoopsModule) && $xoopsUser->isAdmin($xoopsModule->mid())) {
                 return true;
             }
-            $currentuid = $xoopsUser->uid();
+            $currentuid = (int)$xoopsUser->uid();
         }
-        return $this->getPermEventsSubmit() && $currentuid == $evSubmitter;
+        // guests share the uid 0, so they never count as owner of an event
+        return $currentuid > 0 && $this->getPermEventsSubmit() && $currentuid === (int)$evSubmitter;
+    }
+
+    /**
+     * @public function getPermEventsClone
+     * returns right for using an event as source of a copy
+     *  - User must have perm to approve, or perm to submit and must be owner
+     *  - in contrast to edit also locked events can be copied
+     * @param $evSubmitter
+     * @return bool
+     */
+    public function getPermEventsClone($evSubmitter): bool
+    {
+        if ($this->getPermEventsApprove()) {
+            return true;
+        }
+        $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? (int)$GLOBALS['xoopsUser']->uid() : 0;
+
+        return $uidCurrent > 0 && $this->getPermEventsSubmit() && $uidCurrent === (int)$evSubmitter;
     }
 
     /**
@@ -339,11 +358,12 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
     public function getPermRegistrationsView($regIp, $regSubmitter): bool
     {
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
-        if ($regSubmitter == $uidCurrent) {
-            return true;
+        if ($uidCurrent > 0) {
+            return (int)$regSubmitter === (int)$uidCurrent;
         }
-        $ipCurrent = $_SERVER['REMOTE_ADDR'];
-        return $regIp == $ipCurrent;
+        // guests share the uid 0, so they are known by their address only
+        $ipCurrent = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+        return 0 === (int)$regSubmitter && '' !== $ipCurrent && $regIp == $ipCurrent;
     }
 
     /**
@@ -377,9 +397,9 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
             if (isset($xoopsModule) && \is_object($xoopsModule) && $xoopsUser->isAdmin($xoopsModule->mid())) {
                 return true;
             }
-            $currentuid = $xoopsUser->uid();
+            $currentuid = (int)$xoopsUser->uid();
         }
-        return $this->getPermTextblocksSubmit() && $currentuid == $tbSubmitter;
+        return $currentuid > 0 && $this->getPermTextblocksSubmit() && $currentuid === (int)$tbSubmitter;
     }
 
     /**
@@ -402,9 +422,9 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
             if (isset($xoopsModule) && \is_object($xoopsModule) && $xoopsUser->isAdmin($xoopsModule->mid())) {
                 return true;
             }
-            $currentuid = $xoopsUser->uid();
+            $currentuid = (int)$xoopsUser->uid();
         }
-        return $this->getPermTextblocksSubmit() && $currentuid == $tbSubmitter;
+        return $currentuid > 0 && $this->getPermTextblocksSubmit() && $currentuid === (int)$tbSubmitter;
     }
 
 

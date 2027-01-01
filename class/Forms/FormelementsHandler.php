@@ -99,9 +99,9 @@ class FormelementsHandler extends \XoopsPersistableObjectHandler
     /**
      * Constructor
      */
-    public function __construct(\XoopsDatabase $db)
+    public function __construct()
     {
-        parent::__construct($db);
+        parent::__construct();
     }
 
     /**

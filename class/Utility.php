@@ -63,7 +63,7 @@ class Utility
     public static function truncateHtml(?string $text, int $length = 100, string $ending = '...', bool $exact = false, bool $considerHtml = true): string
     {
         $text ??= '';
-
+        
         if ($considerHtml) {
             // if the plain text is shorter than the maximum length, return the whole text
             if (\mb_strlen(\preg_replace('/<.*?' . '>/', '', $text)) <= $length) {
